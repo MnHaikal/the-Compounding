@@ -88,6 +88,15 @@ export function compoundingEngine(passedConfig) {
         userName: config.userName || '',
         routes: config.routes || {},
 
+        activeModule: 'kalkulator',
+        modules: [
+            { id: 'kalkulator', step: '1', label: 'Kalkulator Masa Depan' },
+            { id: 'antifomo', step: '2', label: 'Anti-FOMO & Valuasi' },
+            { id: 'krisis', step: '3', label: 'Uji Krisis 30–50 Thn' },
+            { id: 'komitmen', step: '4', label: 'Pustaka, Kuis & Cetak' },
+        ],
+        showPreTestDrawer: false,
+
         age: 24,
         burdenCategory: 0,
         purposeGoal: 'pensiun',
@@ -187,6 +196,14 @@ export function compoundingEngine(passedConfig) {
             this.$watch('plannerMode', () => {
                 this.$nextTick(() => this.renderForwardCompoundingChart());
             });
+            this.$watch('activeModule', () => {
+                this.$nextTick(() => {
+                    this.renderAllCharts();
+                    if (this.activeModule === 'komitmen') {
+                        this.initSignatureCanvas();
+                    }
+                });
+            });
             this.$watch('consumptiveAmount', () => this.renderAssetVsLiabilityChart());
             this.$watch('consumptiveYears', () => this.renderAssetVsLiabilityChart());
             this.$watch('depreciationRatePct', () => this.renderAssetVsLiabilityChart());
@@ -201,6 +218,12 @@ export function compoundingEngine(passedConfig) {
                 this.renderAllCharts();
                 this.initSignatureCanvas();
             });
+
+            window.addEventListener('switch-module', (e) => {
+                if (e.detail) {
+                    this.setModule(e.detail);
+                }
+            });
         },
 
         destroy() {
@@ -212,24 +235,59 @@ export function compoundingEngine(passedConfig) {
             this.renderForwardCompoundingChart();
         },
 
-        updateFormattedBudget(raw) {
-            const parsed = parseDigits(raw);
-            this.monthlyBudget = Math.min(1000000000, Math.max(0, parsed));
+        setModule(moduleId) {
+            this.activeModule = moduleId;
+            this.$nextTick(() => {
+                this.renderAllCharts();
+                if (moduleId === 'komitmen') {
+                    this.initSignatureCanvas();
+                }
+                document.getElementById('workspace-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
         },
 
-        updateFormattedTarget(raw) {
+        updateRawBudget(raw) {
             const parsed = parseDigits(raw);
-            this.targetFutureValue = Math.min(1000000000000, Math.max(0, parsed));
+            this.monthlyBudget = Math.min(1000000000, parsed);
         },
 
-        updateFormattedConsumptive(raw) {
-            const parsed = parseDigits(raw);
-            this.consumptiveAmount = Math.min(500000000, Math.max(0, parsed));
+        normalizeBudget() {
+            if (!this.monthlyBudget || this.monthlyBudget < 10000) {
+                this.monthlyBudget = 100000;
+            }
         },
 
-        updateFormattedDisciplineDca(raw) {
+        updateRawTarget(raw) {
             const parsed = parseDigits(raw);
-            this.disciplineMonthlyDca = Math.min(500000000, Math.max(0, parsed));
+            this.targetFutureValue = Math.min(1000000000000, parsed);
+        },
+
+        normalizeTarget() {
+            if (!this.targetFutureValue || this.targetFutureValue < 1000000) {
+                this.targetFutureValue = 100000000;
+            }
+        },
+
+        updateRawConsumptive(raw) {
+            const parsed = parseDigits(raw);
+            this.consumptiveAmount = Math.min(500000000, parsed);
+        },
+
+        normalizeConsumptive() {
+            if (!this.consumptiveAmount || this.consumptiveAmount < 500000) {
+                this.consumptiveAmount = 1000000;
+            }
+        },
+
+        updateRawDisciplineDca(raw) {
+            const parsed = parseDigits(raw);
+            this.disciplineMonthlyDca = Math.min(500000000, parsed);
+        },
+
+        normalizeDisciplineDca() {
+            if (!this.disciplineMonthlyDca || this.disciplineMonthlyDca < 100000) {
+                this.disciplineMonthlyDca = 500000;
+            }
         },
 
         applyPersonaPreset(preset) {
@@ -270,8 +328,12 @@ export function compoundingEngine(passedConfig) {
         syncAllocationToCalculator() {
             this.expectedReturnPct = this.allocationProfile.weightedCagr;
             this.horizonYears = Math.max(5, Math.min(50, FORMAL_RETIREMENT_AGE - Math.min(50, this.age)));
+            this.activeModule = 'kalkulator';
             this.showToast('Alokasi profil sudah diterapkan ke Kalkulator Masa Depan.');
-            document.getElementById('kalkulator')?.scrollIntoView({ behavior: 'smooth' });
+            this.$nextTick(() => {
+                this.renderForwardCompoundingChart();
+                document.getElementById('workspace-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
         },
 
         get purposeLabel() {
@@ -483,11 +545,16 @@ export function compoundingEngine(passedConfig) {
             const totalPrincipal = requiredMonthly * months;
             const totalInterest = Math.max(0, target - totalPrincipal);
 
+            const principalSharePct = target > 0 ? Number(((totalPrincipal / target) * 100).toFixed(1)) : 100;
+            const interestShareNum = Number((100 - Math.min(100, principalSharePct)).toFixed(1));
+
             return {
                 requiredMonthly: Math.round(requiredMonthly),
                 requiredDaily: Math.round(requiredDaily),
                 totalPrincipal: Math.round(totalPrincipal),
                 totalInterest: Math.round(totalInterest),
+                principalSharePct: Math.min(100, principalSharePct),
+                interestShareNum,
                 interestSharePct: target > 0 ? ((totalInterest / target) * 100).toFixed(1).replace('.', ',') : '0,0',
             };
         },
@@ -1067,10 +1134,14 @@ export function compoundingEngine(passedConfig) {
         },
 
         renderAllCharts() {
-            this.renderForwardCompoundingChart();
-            this.renderAssetVsLiabilityChart();
-            this.renderPatientVsHastyChart();
-            this.renderCrisisChart();
+            if (this.activeModule === 'kalkulator') {
+                this.renderForwardCompoundingChart();
+            } else if (this.activeModule === 'antifomo') {
+                this.renderAssetVsLiabilityChart();
+            } else if (this.activeModule === 'krisis') {
+                this.renderPatientVsHastyChart();
+                this.renderCrisisChart();
+            }
         },
 
         renderForwardCompoundingChart() {
@@ -1319,6 +1390,11 @@ export function compoundingEngine(passedConfig) {
                     },
                 },
             }));
+        },
+
+        getQuestionBreakdown(resultObj, questionId) {
+            if (!resultObj || !Array.isArray(resultObj.breakdown)) return null;
+            return resultObj.breakdown.find((item) => item.id === questionId) || null;
         },
 
         formatIDR(v) {

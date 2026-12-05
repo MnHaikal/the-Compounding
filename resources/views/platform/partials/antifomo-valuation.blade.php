@@ -32,8 +32,10 @@
                 <div class="relative mb-2.5">
                     <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                     <input id="cons-amount" type="text" inputmode="numeric"
-                           :value="formatThousands(consumptiveAmount)"
-                           @input="updateFormattedConsumptive($event.target.value)"
+                           x-effect="if (document.activeElement !== $el) $el.value = formatThousands(consumptiveAmount)"
+                           @focus="$el.value = consumptiveAmount ? String(consumptiveAmount) : ''; $el.select()"
+                           @input="updateRawConsumptive($event.target.value)"
+                           @blur="normalizeConsumptive(); $el.value = formatThousands(consumptiveAmount)"
                            class="wealth-input num-tabular pl-10 font-semibold">
                 </div>
                 <input type="range" min="2000000" max="100000000" step="1000000" x-model.number="consumptiveAmount" class="range-slider">
@@ -194,5 +196,10 @@
                 <p class="text-sm text-slate-700 leading-relaxed" x-text="redFlagResult.detail"></p>
             </div>
         </div>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-3">
+        <button type="button" @click="setModule('kalkulator')" class="wealth-btn-secondary">&larr; Kembali ke Kalkulator</button>
+        <button type="button" @click="setModule('krisis')" class="wealth-btn-primary">Lanjut ke Langkah 4: Uji Krisis 30–50 Tahun &rarr;</button>
     </div>
 </section>

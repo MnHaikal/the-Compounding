@@ -18,14 +18,14 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="#kalkulator" class="wealth-btn-primary">
+                <a href="#workspace-nav" data-module-link="kalkulator" class="wealth-btn-primary">
                     <span>Mulai Hitung Masa Depan</span>
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14" />
                         <path d="m12 5 7 7-7 7" />
                     </svg>
                 </a>
-                <a href="#anti-fomo" class="wealth-btn-secondary">Uji Kewajaran Harga &amp; Risiko</a>
+                <a href="#workspace-nav" data-module-link="antifomo" class="wealth-btn-secondary">Uji Kewajaran Harga &amp; Risiko</a>
             </div>
 
             <div class="border-t border-slate-200 pt-5 space-y-2.5">
@@ -99,8 +99,10 @@
                     <div class="relative">
                         <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                         <input id="hero-budget-text" type="text" inputmode="numeric"
-                               :value="formatThousands(monthlyBudget)"
-                               @input="updateFormattedBudget($event.target.value)"
+                               x-effect="if (document.activeElement !== $el) $el.value = formatThousands(monthlyBudget)"
+                               @focus="$el.value = monthlyBudget ? String(monthlyBudget) : ''; $el.select()"
+                               @input="updateRawBudget($event.target.value)"
+                               @blur="normalizeBudget(); $el.value = formatThousands(monthlyBudget)"
                                class="wealth-input num-tabular pl-10 font-semibold">
                     </div>
                     <div class="mt-2.5 flex flex-wrap gap-1.5">
@@ -115,7 +117,7 @@
             <div class="wealth-subpanel p-4 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-semibold text-slate-900" x-text="allocationProfile.modeLabel"></span>
-                    <span class="num-tabular text-xs font-semibold text-[#059669]" x-text="`Historis ~${allocationProfile.weightedCagr}%/thn`"></span>
+                    <span class="num-tabular text-xs font-semibold text-[#059669]" x-text="`Rata-rata historis ~${allocationProfile.weightedCagr}%/thn`"></span>
                 </div>
 
                 <div class="space-y-2">

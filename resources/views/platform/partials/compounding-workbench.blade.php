@@ -43,8 +43,10 @@
                     <div class="relative mb-3">
                         <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                         <input id="calc-budget-text" type="text" inputmode="numeric"
-                               :value="formatThousands(monthlyBudget)"
-                               @input="updateFormattedBudget($event.target.value)"
+                               x-effect="if (document.activeElement !== $el) $el.value = formatThousands(monthlyBudget)"
+                               @focus="$el.value = monthlyBudget ? String(monthlyBudget) : ''; $el.select()"
+                               @input="updateRawBudget($event.target.value)"
+                               @blur="normalizeBudget(); $el.value = formatThousands(monthlyBudget)"
                                class="wealth-input num-tabular pl-10 font-semibold">
                     </div>
                     <input type="range" min="100000" max="20000000" step="100000" x-model.number="monthlyBudget" class="range-slider">
@@ -93,8 +95,10 @@
                     <div class="relative">
                         <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                         <input id="calc-target-text" type="text" inputmode="numeric"
-                               :value="formatThousands(targetFutureValue)"
-                               @input="updateFormattedTarget($event.target.value)"
+                               x-effect="if (document.activeElement !== $el) $el.value = formatThousands(targetFutureValue)"
+                               @focus="$el.value = targetFutureValue ? String(targetFutureValue) : ''; $el.select()"
+                               @input="updateRawTarget($event.target.value)"
+                               @blur="normalizeTarget(); $el.value = formatThousands(targetFutureValue)"
                                class="wealth-input num-tabular pl-10 font-semibold">
                     </div>
                     <div class="mt-2 flex flex-wrap gap-1.5">
@@ -194,8 +198,10 @@
                 <div class="relative">
                     <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                     <input id="rev-target-text" type="text" inputmode="numeric"
-                           :value="formatThousands(targetFutureValue)"
-                           @input="updateFormattedTarget($event.target.value)"
+                           x-effect="if (document.activeElement !== $el) $el.value = formatThousands(targetFutureValue)"
+                           @focus="$el.value = targetFutureValue ? String(targetFutureValue) : ''; $el.select()"
+                           @input="updateRawTarget($event.target.value)"
+                           @blur="normalizeTarget(); $el.value = formatThousands(targetFutureValue)"
                            class="wealth-input num-tabular pl-10 font-semibold">
                 </div>
                 <div class="mt-2.5 flex flex-wrap gap-1.5">
@@ -236,16 +242,40 @@
                 </div>
             </div>
 
+            <div class="wealth-subpanel p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                    <span>Asal Dana Akhir Targetmu</span>
+                    <span class="num-tabular" x-text="`Bunga Berbunga: ${reverseGoalResult.interestSharePct}%`"></span>
+                </div>
+                <div class="flex h-4 w-full overflow-hidden rounded-md border border-slate-200">
+                    <div class="bg-[#0F3D3E] transition-all duration-300" :style="`width: ${reverseGoalResult.principalSharePct}%`"></div>
+                    <div class="bg-[#059669] transition-all duration-300" :style="`width: ${reverseGoalResult.interestShareNum}%`"></div>
+                </div>
+                <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-700 num-tabular">
+                    <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-[#0F3D3E]"></span>Uang Setoran Sendiri: <strong x-text="formatCompactIDR(reverseGoalResult.totalPrincipal)"></strong></span>
+                    <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-[#059669]"></span>Hasil Bunga Berbunga: <strong x-text="formatCompactIDR(reverseGoalResult.totalInterest)"></strong></span>
+                </div>
+            </div>
+
             <div class="insight-box">
                 <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E] mb-1">Kesimpulan Hitung Mundur</p>
                 <p x-text="reverseInsightText"></p>
             </div>
 
-            <div class="flex justify-end">
+            <div class="flex flex-wrap justify-between gap-3">
                 <button type="button" @click="monthlyBudget = reverseGoalResult.requiredMonthly; horizonYears = reverseYears; expectedReturnPct = reverseReturnPct; plannerMode = 'forward'" class="wealth-btn-primary">
                     Simulasikan Angka Ini di Grafik Pertumbuhan
                 </button>
+                <button type="button" @click="setModule('antifomo')" class="wealth-btn-secondary">
+                    Lanjut: Anti-FOMO &amp; Valuasi &rarr;
+                </button>
             </div>
         </div>
+    </div>
+
+    <div class="flex justify-end" x-show="plannerMode === 'forward'">
+        <button type="button" @click="setModule('antifomo')" class="wealth-btn-primary">
+            Lanjut ke Langkah 3: Anti-FOMO &amp; Uji Harga Wajar &rarr;
+        </button>
     </div>
 </section>

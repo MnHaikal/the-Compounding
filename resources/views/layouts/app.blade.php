@@ -22,9 +22,9 @@
             @if (request()->routeIs('home'))
                 <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
                     <a href="#cek-profil" class="hover:text-[#0F3D3E] transition">Cek Profil</a>
-                    <a href="#kalkulator" class="hover:text-[#0F3D3E] transition">Kalkulator Masa Depan</a>
-                    <a href="#anti-fomo" class="hover:text-[#0F3D3E] transition">Anti-FOMO &amp; Valuasi</a>
-                    <a href="#uji-krisis" class="hover:text-[#0F3D3E] transition">Uji Krisis 30–50 Tahun</a>
+                    <a href="#workspace-nav" data-module-link="kalkulator" class="hover:text-[#0F3D3E] transition">Kalkulator Masa Depan</a>
+                    <a href="#workspace-nav" data-module-link="antifomo" class="hover:text-[#0F3D3E] transition">Anti-FOMO &amp; Valuasi</a>
+                    <a href="#workspace-nav" data-module-link="krisis" class="hover:text-[#0F3D3E] transition">Uji Krisis 30–50 Tahun</a>
                 </nav>
             @endif
 

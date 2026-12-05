@@ -27,8 +27,10 @@
                 <div class="relative">
                     <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                     <input id="pat-dca" type="text" inputmode="numeric"
-                           :value="formatThousands(disciplineMonthlyDca)"
-                           @input="updateFormattedDisciplineDca($event.target.value)"
+                           x-effect="if (document.activeElement !== $el) $el.value = formatThousands(disciplineMonthlyDca)"
+                           @focus="$el.value = disciplineMonthlyDca ? String(disciplineMonthlyDca) : ''; $el.select()"
+                           @input="updateRawDisciplineDca($event.target.value)"
+                           @blur="normalizeDisciplineDca(); $el.value = formatThousands(disciplineMonthlyDca)"
                            class="wealth-input num-tabular pl-10 font-semibold">
                 </div>
             </div>
@@ -126,5 +128,10 @@
                 <p x-text="crisisInsightText"></p>
             </div>
         </div>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-3">
+        <button type="button" @click="setModule('antifomo')" class="wealth-btn-secondary">&larr; Kembali ke Anti-FOMO</button>
+        <button type="button" @click="setModule('komitmen')" class="wealth-btn-primary">Lanjut ke Langkah 5: Pustaka, Kuis &amp; Cetak Peta &rarr;</button>
     </div>
 </section>

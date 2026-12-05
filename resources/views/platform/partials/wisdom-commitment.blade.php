@@ -118,6 +118,13 @@
                             </label>
                         </template>
                     </div>
+                    <template x-if="getQuestionBreakdown(preTestResult, q.id)">
+                        <div class="mt-3 rounded-lg border p-3 text-sm"
+                             :class="getQuestionBreakdown(preTestResult, q.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
+                            <p class="font-semibold" x-text="getQuestionBreakdown(preTestResult, q.id).is_correct ? 'Jawabanmu Tepat.' : `Kurang Tepat (Jawaban benar: ${getQuestionBreakdown(preTestResult, q.id).correct.toUpperCase()}).`"></p>
+                            <p class="mt-0.5 text-slate-700" x-text="getQuestionBreakdown(preTestResult, q.id).explanation"></p>
+                        </div>
+                    </template>
                 </div>
             </template>
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -141,6 +148,13 @@
                             </label>
                         </template>
                     </div>
+                    <template x-if="getQuestionBreakdown(postTestResult, q.id)">
+                        <div class="mt-3 rounded-lg border p-3 text-sm"
+                             :class="getQuestionBreakdown(postTestResult, q.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
+                            <p class="font-semibold" x-text="getQuestionBreakdown(postTestResult, q.id).is_correct ? 'Jawabanmu Tepat.' : `Kurang Tepat (Jawaban benar: ${getQuestionBreakdown(postTestResult, q.id).correct.toUpperCase()}).`"></p>
+                            <p class="mt-0.5 text-slate-700" x-text="getQuestionBreakdown(postTestResult, q.id).explanation"></p>
+                        </div>
+                    </template>
                 </div>
             </template>
             <div class="flex flex-wrap items-center justify-between gap-3">
