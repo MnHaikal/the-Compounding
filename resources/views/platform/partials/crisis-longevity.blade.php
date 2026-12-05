@@ -1,24 +1,30 @@
-<section id="uji-krisis" class="scroll-mt-24 space-y-8">
-    <div class="border-b border-slate-200 pb-4">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Langkah 4 &bull; Ketahanan Jangka Panjang</p>
-        <h2 class="mt-0.5 font-serif text-3xl font-semibold tracking-tight text-slate-900">Investor Sabar (30–50 Tahun) vs. Krisis Pasar</h2>
-        <p class="mt-1 text-sm text-slate-600">Loss aversion = dorongan panik menjual saat harga turun sementara.</p>
+<section id="uji-krisis" class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h2 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Ujian Ketahanan &amp; Krisis Pasar</h2>
+            <p class="mt-1 text-sm text-slate-600">Lihat bukti matematis keunggulan investor sabar saat menghadapi biaya transaksi dan krisis.</p>
+        </div>
+
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 gap-1">
+            <button type="button" @click="krisisTab = 'sabar'" class="h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition" :class="krisisTab === 'sabar' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Sabar 30–50 Tahun</button>
+            <button type="button" @click="krisisTab = 'mesinwaktu'" class="h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition" :class="krisisTab === 'mesinwaktu' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Mesin Waktu Krisis</button>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div x-show="krisisTab === 'sabar'" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-4 wealth-panel p-6 space-y-4">
-            <h3 class="font-serif text-xl font-semibold text-slate-900">Ujian 30–50 Tahun</h3>
+            <h3 class="text-lg font-bold text-slate-900">Sabar vs. Sering Transaksi</h3>
 
             <div>
                 <div class="flex justify-between text-sm mb-1">
-                    <label for="pat-years" class="font-medium text-slate-800">Rentang Waktu</label>
+                    <label for="pat-years" class="font-medium text-slate-700">Durasi</label>
                     <span class="num-tabular font-bold text-[#0F3D3E]" x-text="`${disciplineHorizonYears} Tahun`"></span>
                 </div>
                 <input id="pat-years" type="range" min="30" max="50" step="1" x-model.number="disciplineHorizonYears" class="range-slider">
             </div>
 
             <div>
-                <label for="pat-dca" class="block text-sm font-medium text-slate-800 mb-1">Setoran Bulanan</label>
+                <label for="pat-dca" class="block text-sm font-medium text-slate-700 mb-1">Setoran Bulanan</label>
                 <div class="relative">
                     <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
                     <input id="pat-dca" type="text" inputmode="numeric"
@@ -32,8 +38,8 @@
 
             <div>
                 <div class="flex justify-between text-sm mb-1">
-                    <label for="pat-drag" class="font-medium text-slate-800">Rugi Salah Waktu</label>
-                    <span class="num-tabular font-bold text-[#DC2626]" x-text="`-${hastyLossAversionDragPct}% / thn`"></span>
+                    <label for="pat-drag" class="font-medium text-slate-700">Rugi Salah Waktu</label>
+                    <span class="num-tabular font-bold text-[#DC2626]" x-text="`-${hastyLossAversionDragPct}%/thn`"></span>
                 </div>
                 <input id="pat-drag" type="range" min="1" max="10" step="0.5" x-model.number="hastyLossAversionDragPct" class="range-slider">
                 <div class="mt-2 flex flex-wrap gap-1.5">
@@ -51,7 +57,7 @@
         </div>
 
         <div class="lg:col-span-8 wealth-panel p-6 space-y-4">
-            <h3 class="text-sm font-semibold text-slate-800">Efek Biaya Broker (0,15% Beli / 0,25% Jual) &amp; Panik Jual-Beli</h3>
+            <h3 class="text-sm font-semibold text-slate-700">Dampak Fee Broker (0,15% Beli / 0,25% Jual) &amp; Panik Jual</h3>
             <div class="h-64 relative">
                 <canvas x-ref="patientVsHastyChart"></canvas>
             </div>
@@ -61,18 +67,15 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div x-show="krisisTab === 'mesinwaktu'" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-4 wealth-panel p-6 space-y-4">
-            <div>
-                <h3 class="font-serif text-xl font-semibold text-slate-900">Mesin Waktu Krisis IHSG</h3>
-                <p class="mt-0.5 text-xs text-slate-500">IHSG = indeks rata-rata harga seluruh saham di BEI.</p>
-            </div>
+            <h3 class="text-lg font-bold text-slate-900">Krisis Sejarah IHSG</h3>
 
             <div class="grid grid-cols-3 gap-2">
                 <template x-for="(crisis, idx) in historicalCrises" :key="crisis.id">
                     <button type="button" @click="selectCrisisPeriod(idx)"
-                            class="h-11 rounded-lg border text-xs font-semibold transition"
-                            :class="selectedCrisisIndex === idx ? 'border-[#0F3D3E] bg-[#0F3D3E] text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'"
+                            class="h-11 rounded-xl border text-xs font-semibold transition"
+                            :class="selectedCrisisIndex === idx ? 'border-[#0F3D3E] bg-[#0F3D3E] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
                             x-text="crisis.period_year"></button>
                 </template>
             </div>
@@ -85,21 +88,21 @@
             </template>
 
             <div class="space-y-2">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Saat Portofoliomu Merah, Apa Pilihanmu?</p>
+                <p class="text-xs font-semibold uppercase text-[#0F3D3E]">Jika Portofoliomu Merah, Apa Pilihanmu?</p>
                 <button type="button" @click="chooseCrisisReaction('stay_dca')"
-                        class="w-full h-11 rounded-lg border px-3 text-xs sm:text-sm font-semibold transition text-left"
-                        :class="crisisChoiceMade && crisisStrategy === 'stay_dca' ? 'border-[#059669] bg-[#ecfdf5] text-[#065f46]' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'">
-                    Tetap Tenang &amp; Lanjut Cicilan (DCA)
+                        class="w-full h-11 rounded-xl border px-3 text-xs sm:text-sm font-semibold transition text-left"
+                        :class="crisisChoiceMade && crisisStrategy === 'stay_dca' ? 'border-[#059669] bg-[#ecfdf5] text-[#065f46]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">
+                    Tetap Tenang &amp; Lanjut DCA
                 </button>
                 <button type="button" @click="chooseCrisisReaction('panic_sell')"
-                        class="w-full h-11 rounded-lg border px-3 text-xs sm:text-sm font-semibold transition text-left"
-                        :class="crisisChoiceMade && crisisStrategy === 'panic_sell' ? 'border-[#DC2626] bg-red-50 text-[#DC2626]' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'">
-                    Jual Semua Sekarang Karena Takut
+                        class="w-full h-11 rounded-xl border px-3 text-xs sm:text-sm font-semibold transition text-left"
+                        :class="crisisChoiceMade && crisisStrategy === 'panic_sell' ? 'border-[#DC2626] bg-red-50 text-[#DC2626]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">
+                    Jual Semua Karena Takut
                 </button>
                 <template x-if="crisisChoiceMade && activeCrisis">
-                    <p class="rounded-md border p-2.5 text-xs font-medium"
+                    <p class="rounded-lg border p-2.5 text-xs font-medium"
                        :class="crisisStrategy === 'stay_dca' ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'"
-                       x-text="crisisStrategy === 'stay_dca' ? 'Tepat: Kamu membeli unit di harga diskon krisis.' : 'Terjebak Panik: Kerugian terkunci permanen di dasar krisis.'"></p>
+                       x-text="crisisStrategy === 'stay_dca' ? 'Tepat: Kamu membeli unit di harga diskon krisis.' : 'Terjebak Panik: Kerugian terkunci permanen.'"></p>
                 </template>
             </div>
         </div>
@@ -107,16 +110,16 @@
         <div class="lg:col-span-8 wealth-panel p-6 space-y-4">
             <div class="grid grid-cols-3 gap-3 border-b border-slate-200 pb-3 num-tabular">
                 <div>
-                    <p class="text-xs text-slate-500">Modal Disetor</p>
-                    <p class="mt-0.5 text-base sm:text-lg font-bold text-slate-900" x-text="formatIDR(crisisSimulation.totalCost)"></p>
+                    <p class="text-xs text-slate-500">Modal</p>
+                    <p class="mt-0.5 text-base font-bold text-slate-900" x-text="formatIDR(crisisSimulation.totalCost)"></p>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Tetap DCA</p>
-                    <p class="mt-0.5 text-base sm:text-lg font-bold text-[#059669]" x-text="formatIDR(crisisSimulation.endDca)"></p>
+                    <p class="mt-0.5 text-base font-bold text-[#059669]" x-text="formatIDR(crisisSimulation.endDca)"></p>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Selisih vs Panik</p>
-                    <p class="mt-0.5 text-base sm:text-lg font-bold text-[#0F3D3E]" x-text="`+${formatIDR(crisisSimulation.recoveryAlpha)}`"></p>
+                    <p class="mt-0.5 text-base font-bold text-[#0F3D3E]" x-text="`+${formatIDR(crisisSimulation.recoveryAlpha)}`"></p>
                 </div>
             </div>
 
@@ -131,7 +134,7 @@
     </div>
 
     <div class="flex flex-wrap justify-between gap-3">
-        <button type="button" @click="setModule('antifomo')" class="wealth-btn-secondary">&larr; Kembali</button>
-        <button type="button" @click="setModule('komitmen')" class="wealth-btn-primary">Lanjut: Pustaka, Kuis &amp; Cetak Peta &rarr;</button>
+        <button type="button" @click="setModule('antifomo')" class="wealth-btn-secondary">&larr; Anti-FOMO</button>
+        <button type="button" @click="setModule('komitmen')" class="wealth-btn-primary">Lanjut: Cetak &amp; Simpan &rarr;</button>
     </div>
 </section>

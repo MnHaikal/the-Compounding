@@ -1,16 +1,16 @@
 <section id="kalkulator" class="scroll-mt-24 space-y-6">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Langkah 2 &bull; Kalkulator Masa Depan</p>
-            <h2 class="mt-0.5 font-serif text-3xl font-semibold tracking-tight text-slate-900">Hitung Pertumbuhan Tabunganmu</h2>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]">Langkah 2 &bull; Kalkulator Masa Depan</p>
+            <h2 class="mt-0.5 font-sans text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Hitung Pertumbuhan Tabunganmu</h2>
             <p class="mt-1 text-sm text-slate-600">Compounding = bunga berbunga saat keuntungan ikut menghasilkan keuntungan baru.</p>
         </div>
 
-        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 shrink-0">
-            <button type="button" @click="plannerMode = 'forward'" class="h-11 rounded-md px-4 text-sm font-semibold transition" :class="plannerMode === 'forward' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shrink-0">
+            <button type="button" @click="plannerMode = 'forward'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'forward' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
                 Jika Saya Rutin Menabung (DCA)
             </button>
-            <button type="button" @click="plannerMode = 'reverse'" class="h-11 rounded-md px-4 text-sm font-semibold transition" :class="plannerMode === 'reverse' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
+            <button type="button" @click="plannerMode = 'reverse'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'reverse' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
                 Hitung Target Dana Pensiun
             </button>
         </div>
@@ -255,28 +255,38 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap justify-between gap-3">
-                <button type="button" @click="monthlyBudget = reverseGoalResult.requiredMonthly; horizonYears = reverseYears; expectedReturnPct = reverseReturnPct; plannerMode = 'forward'" class="wealth-btn-primary">
-                    Lihat Grafiknya
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" @click="setModule('profil')" class="wealth-btn-secondary">
+                    &larr; Cek Profil
                 </button>
-                <button type="button" @click="setModule('antifomo')" class="wealth-btn-secondary">
-                    Lanjut: Anti-FOMO &rarr;
-                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" @click="monthlyBudget = reverseGoalResult.requiredMonthly; horizonYears = reverseYears; expectedReturnPct = reverseReturnPct; plannerMode = 'forward'" class="wealth-btn-primary">
+                        Lihat Grafiknya
+                    </button>
+                    <button type="button" @click="setModule('antifomo')" class="wealth-btn-secondary">
+                        Lanjut: Anti-FOMO &rarr;
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-3" x-show="plannerMode === 'forward'">
-        <button type="button" @click="showHistoricalTable = !showHistoricalTable" class="wealth-btn-secondary">
-            <span x-text="showHistoricalTable ? 'Tutup Tabel Data 20 Tahun' : 'Sumber Data 20 Tahun (Termasuk Emas)'"></span>
-        </button>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" @click="setModule('profil')" class="wealth-btn-secondary">
+                &larr; Cek Profil
+            </button>
+            <button type="button" @click="showHistoricalTable = !showHistoricalTable" class="wealth-btn-secondary">
+                <span x-text="showHistoricalTable ? 'Tutup Tabel Data 20 Tahun' : 'Sumber Data 20 Tahun (Termasuk Emas)'"></span>
+            </button>
+        </div>
         <button type="button" @click="setModule('antifomo')" class="wealth-btn-primary">
-            Lanjut: Anti-FOMO &amp; Valuasi &rarr;
+            Lanjut: Anti-FOMO &rarr;
         </button>
     </div>
 
     <div x-show="showHistoricalTable" x-transition class="wealth-panel p-5 space-y-3">
-        <h3 class="font-serif text-lg font-semibold text-slate-900">Data Acuan Historis 20 Tahun (Lokal Tanpa API)</h3>
+        <h3 class="font-sans text-base font-bold text-slate-900">Data Acuan Historis 20 Tahun (Lokal Tanpa API)</h3>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
                 <thead>

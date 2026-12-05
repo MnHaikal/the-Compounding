@@ -89,13 +89,17 @@ export function compoundingEngine(passedConfig) {
         userName: config.userName || '',
         routes: config.routes || {},
 
-        activeModule: 'kalkulator',
+        activeModule: 'profil',
         modules: [
-            { id: 'kalkulator', step: '1', label: 'Kalkulator Masa Depan' },
-            { id: 'antifomo', step: '2', label: 'Anti-FOMO & Valuasi' },
-            { id: 'krisis', step: '3', label: 'Uji Krisis 30–50 Thn' },
-            { id: 'komitmen', step: '4', label: 'Pustaka, Kuis & Cetak' },
+            { id: 'profil', step: '1', label: 'Cek Profil' },
+            { id: 'kalkulator', step: '2', label: 'Kalkulator' },
+            { id: 'antifomo', step: '3', label: 'Anti-FOMO' },
+            { id: 'krisis', step: '4', label: 'Uji Krisis' },
+            { id: 'komitmen', step: '5', label: 'Cetak & Simpan' },
         ],
+        antiFomoTab: 'konsumtif',
+        krisisTab: 'sabar',
+        komitmenTab: 'kontrak',
         showPreTestDrawer: false,
 
         showAllocationDetail: false,
@@ -216,6 +220,19 @@ export function compoundingEngine(passedConfig) {
                     }
                 });
             });
+            this.$watch('antiFomoTab', () => {
+                this.$nextTick(() => this.renderAllCharts());
+            });
+            this.$watch('krisisTab', () => {
+                this.$nextTick(() => this.renderAllCharts());
+            });
+            this.$watch('komitmenTab', () => {
+                this.$nextTick(() => {
+                    if (this.komitmenTab === 'kontrak') {
+                        this.initSignatureCanvas();
+                    }
+                });
+            });
             this.$watch('consumptiveAmount', () => this.renderAssetVsLiabilityChart());
             this.$watch('consumptiveYears', () => this.renderAssetVsLiabilityChart());
             this.$watch('depreciationRatePct', () => this.renderAssetVsLiabilityChart());
@@ -244,7 +261,11 @@ export function compoundingEngine(passedConfig) {
 
         onProfileOrSimChange() {
             this.saveDraft();
-            this.renderForwardCompoundingChart();
+            if (this.activeModule === 'profil') {
+                this.renderProfileChart();
+            } else if (this.activeModule === 'kalkulator') {
+                this.renderForwardCompoundingChart();
+            }
         },
 
         setModule(moduleId) {
@@ -1281,14 +1302,52 @@ export function compoundingEngine(passedConfig) {
         },
 
         renderAllCharts() {
-            if (this.activeModule === 'kalkulator') {
+            if (this.activeModule === 'profil') {
+                this.renderProfileChart();
+            } else if (this.activeModule === 'kalkulator') {
                 this.renderForwardCompoundingChart();
-            } else if (this.activeModule === 'antifomo') {
+            } else if (this.activeModule === 'antifomo' && this.antiFomoTab === 'konsumtif') {
                 this.renderAssetVsLiabilityChart();
             } else if (this.activeModule === 'krisis') {
-                this.renderPatientVsHastyChart();
-                this.renderCrisisChart();
+                if (this.krisisTab === 'sabar') {
+                    this.renderPatientVsHastyChart();
+                } else if (this.krisisTab === 'mesinwaktu') {
+                    this.renderCrisisChart();
+                }
             }
+        },
+
+        renderProfileChart() {
+            const canvas = this.$refs.profileChart;
+            if (!canvas || this.activeModule !== 'profil') return;
+            destroyChart('profile');
+
+            const prof = this.allocationProfile;
+            chartRegistry.set('profile', new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        `Indeks / Saham (${prof.equityPct}%)`,
+                        `SBN Ritel (${prof.fixedPct}%)`,
+                        `RDPU / Kas (${prof.cashPct}%)`,
+                    ],
+                    datasets: [{
+                        data: [prof.equityPct, prof.fixedPct, prof.cashPct],
+                        backgroundColor: ['#0F3D3E', '#059669', '#94A3B8'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 4,
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: { display: false },
+                    },
+                },
+            }));
         },
 
         renderForwardCompoundingChart() {

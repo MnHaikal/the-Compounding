@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'The Compounding — Panduan Investasi Rasional & Ketahanan Finansial')
+@section('title', 'The Compounding — Rencana Investasi & Ketahanan Finansial')
 
 @section('content')
 @php
@@ -100,82 +100,32 @@
 
 <script type="application/json" id="compounding-boot-data" nonce="{{ $cspNonce }}">@json($bootPayload)</script>
 
-<div x-data="compoundingEngine" x-cloak class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+<div x-data="compoundingEngine" x-cloak class="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
     <div x-show="toastMessage" x-transition
          role="status"
-         class="fixed bottom-5 right-5 z-50 max-w-md rounded-lg border px-4 py-3 text-sm font-medium shadow-md"
+         class="fixed bottom-5 right-5 z-50 max-w-md rounded-xl border px-4 py-3 text-sm font-medium shadow-lg"
          :class="toastType === 'error' ? 'border-red-300 bg-red-50 text-red-900' : 'border-[#0F3D3E] bg-[#0F3D3E] text-white'">
         <span x-text="toastMessage"></span>
     </div>
 
-    @include('platform.partials.hero-profiler')
-
-    <section id="pretest-banner" x-show="showPreTestDrawer || preTestResult" x-transition class="scroll-mt-24 wealth-panel p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Cek Insting Awal (Opsional &bull; 1 Menit)</span>
-                    <template x-if="preTestResult">
-                        <span class="rounded-md bg-[#ecfdf5] border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold text-[#065f46] num-tabular" x-text="`Skor Awal: ${preTestResult.score_correct}/5`"></span>
-                    </template>
-                </div>
-                <h2 class="font-serif text-xl font-semibold text-slate-900">Seberapa Tahan Kamu Terhadap Jebakan FOMO &amp; Investasi Bodong?</h2>
-                <p class="text-sm text-slate-600">Jawab 5 skenario singkat sebelum mencoba kalkulator agar kamu bisa mengukur peningkatan pemahamanmu di akhir nanti.</p>
-            </div>
-            <button type="button" @click="showPreTestDrawer = !showPreTestDrawer" class="wealth-btn-secondary shrink-0">
-                <span x-text="showPreTestDrawer ? 'Tutup Pertanyaan' : 'Buka 5 Pertanyaan Cepat'"></span>
-            </button>
-        </div>
-
-        <div x-show="showPreTestDrawer" x-transition class="border-t border-slate-200 pt-5 space-y-4">
-            <template x-for="(q, idx) in preQuizQuestions" :key="`top_pre_${q.id}`">
-                <div class="wealth-subpanel p-4 space-y-2.5">
-                    <p class="text-base font-medium text-slate-900"><span class="num-tabular font-bold text-[#0F3D3E] mr-1.5" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        <template x-for="(optText, optKey) in q.options" :key="`top_pre_${q.id}_${optKey}`">
-                            <label class="flex items-start gap-2.5 rounded-lg border p-3 text-sm cursor-pointer transition"
-                                   :class="preAnswers[q.id] === optKey ? 'border-[#0F3D3E] bg-white font-medium text-slate-900 ring-1 ring-[#0F3D3E]' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'">
-                                <input type="radio" :name="`top_pre_${q.id}`" :value="optKey" x-model="preAnswers[q.id]" class="mt-1 text-[#0F3D3E] focus:ring-[#0F3D3E]">
-                                <span><strong class="uppercase mr-1" x-text="`${optKey}.`"></strong><span x-text="optText"></span></span>
-                            </label>
-                        </template>
-                    </div>
-                    <template x-if="getQuestionBreakdown(preTestResult, q.id)">
-                        <div class="rounded-lg border p-3 text-sm"
-                             :class="getQuestionBreakdown(preTestResult, q.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
-                            <p class="font-semibold" x-text="getQuestionBreakdown(preTestResult, q.id).is_correct ? 'Jawabanmu Tepat.' : `Kurang Tepat (Jawaban benar: ${getQuestionBreakdown(preTestResult, q.id).correct.toUpperCase()}).`"></p>
-                            <p class="mt-0.5 text-slate-700" x-text="getQuestionBreakdown(preTestResult, q.id).explanation"></p>
-                        </div>
-                    </template>
-                </div>
-            </template>
-
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <button type="button" @click="submitQuiz('PRE_TEST')" :disabled="quizSubmitting" class="wealth-btn-primary">
-                    <span x-show="!quizSubmitting">Nilai &amp; Simpan Skor Awal</span>
-                    <span x-show="quizSubmitting">Menilai...</span>
-                </button>
-                <button type="button" @click="showPreTestDrawer = false; setModule('kalkulator')" class="wealth-btn-secondary">
-                    Lanjut ke Kalkulator Masa Depan &rarr;
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <div id="workspace-nav" class="scroll-mt-24 wealth-panel p-2">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+    <div id="workspace-nav" class="scroll-mt-20 wealth-panel p-1.5">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
             <template x-for="mod in modules" :key="mod.id">
                 <button type="button"
                         @click="setModule(mod.id)"
-                        class="flex h-11 items-center gap-2.5 rounded-lg px-3.5 text-left transition"
-                        :class="activeModule === mod.id ? 'bg-[#0F3D3E] text-white' : 'bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900'">
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs font-bold num-tabular"
-                          :class="activeModule === mod.id ? 'bg-white/20 text-white' : 'bg-white border border-slate-200 text-slate-700'"
+                        class="flex h-11 items-center justify-center sm:justify-start gap-2 rounded-xl px-3 text-center sm:text-left transition"
+                        :class="activeModule === mod.id ? 'bg-[#0F3D3E] text-white shadow-sm' : 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900'">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold num-tabular"
+                          :class="activeModule === mod.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'"
                           x-text="mod.step"></span>
                     <span class="text-xs sm:text-sm font-semibold truncate" x-text="mod.label"></span>
                 </button>
             </template>
         </div>
+    </div>
+
+    <div x-show="activeModule === 'profil'">
+        @include('platform.partials.hero-profiler')
     </div>
 
     <div x-show="activeModule === 'kalkulator'">
