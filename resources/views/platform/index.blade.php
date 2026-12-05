@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'The Compounding — Behavioral Value-Investing & Financial Longevity')
+@section('title', 'The Compounding — Panduan Investasi Rasional & Ketahanan Finansial')
 
 @section('content')
 @php
@@ -96,109 +96,18 @@
 
 <script type="application/json" id="compounding-boot-data" nonce="{{ $cspNonce }}">@json($bootPayload)</script>
 
-<div x-data="compoundingEngine" x-cloak class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+<div x-data="compoundingEngine" x-cloak class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-14">
     <div x-show="toastMessage" x-transition
-         class="fixed bottom-5 right-5 z-50 max-w-md rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl"
-         :class="toastType === 'error' ? 'border-rose-300 bg-rose-50 text-rose-900' : 'border-ink-800 bg-ink-950 text-white'">
+         role="status"
+         class="fixed bottom-5 right-5 z-50 max-w-md rounded-lg border px-4 py-3 text-sm font-medium shadow-md"
+         :class="toastType === 'error' ? 'border-red-300 bg-red-50 text-red-900' : 'border-[#0F3D3E] bg-[#0F3D3E] text-white'">
         <span x-text="toastMessage"></span>
     </div>
 
-    <section class="panel-card overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-7 p-6 sm:p-8 space-y-4">
-                <div class="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-ink-50 px-3 py-1 text-[11px] font-semibold text-ink-700">
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
-                    <span>Riset Perilaku Investasi &amp; Data Historis 20 Tahun BEI</span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-950 leading-[1.2]">
-                    Kalibrasi Keputusan Investasi Jangka Panjang Berbasis Fundamental &amp; Disiplin Perilaku
-                </h1>
-                <p class="text-sm text-ink-600 leading-relaxed max-w-2xl">
-                    Dirancang untuk membantu investor ritel Indonesia merancang alokasi aset adaptif, menguji ketahanan portofolio terhadap krisis historis, serta menyaring risiko saham spekulatif dan penawaran imbal hasil tidak wajar.
-                </p>
-
-                <div class="pt-1 flex flex-wrap items-center gap-2">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-500 mr-1">Simulasi Cepat Profil:</span>
-                    <button type="button" @click="applyPersonaPreset('genz')" class="rounded-lg border border-ink-200 bg-white hover:border-brand-600 hover:bg-brand-50/50 px-3 py-1.5 text-xs font-semibold text-ink-800 transition">
-                        Gen Z &bull; 21 Thn
-                    </button>
-                    <button type="button" @click="applyPersonaPreset('sandwich')" class="rounded-lg border border-ink-200 bg-white hover:border-brand-600 hover:bg-brand-50/50 px-3 py-1.5 text-xs font-semibold text-ink-800 transition">
-                        Sandwich Gen &bull; 32 Thn
-                    </button>
-                    <button type="button" @click="applyPersonaPreset('latestarter')" class="rounded-lg border border-ink-200 bg-white hover:border-brand-600 hover:bg-brand-50/50 px-3 py-1.5 text-xs font-semibold text-ink-800 transition">
-                        Usia Matang &bull; 43 Thn
-                    </button>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-ink-200 bg-ink-50/60 p-6 sm:p-7 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-ink-500">Ringkasan Parameter Aktif</span>
-                    <span class="text-[11px] font-semibold text-brand-700" x-text="allocationProfile.modeLabel"></span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="rounded-xl border border-ink-200/80 bg-white p-3.5">
-                        <p class="text-[11px] font-medium text-ink-500">Profil &amp; Kapasitas</p>
-                        <p class="mt-1 tabular-nums-mono text-base font-bold text-ink-950" x-text="`${age} Thn • ${formatCompactIDR(monthlyBudget)}/bln`"></p>
-                        <p class="mt-0.5 text-[11px] text-ink-500 truncate" x-text="allocationProfile.personaLabel"></p>
-                    </div>
-                    <div class="rounded-xl border border-ink-200/80 bg-white p-3.5">
-                        <p class="text-[11px] font-medium text-ink-500">Alokasi (Ekuitas / SBN / Kas)</p>
-                        <p class="mt-1 tabular-nums-mono text-base font-bold text-ink-950" x-text="`${allocationProfile.equityPct}% / ${allocationProfile.fixedPct}% / ${allocationProfile.cashPct}%`"></p>
-                        <p class="mt-0.5 text-[11px] text-brand-700 font-medium" x-text="`CAGR acuan ${allocationProfile.weightedCagr}% p.a.`"></p>
-                    </div>
-                    <div class="rounded-xl border border-ink-200/80 bg-white p-3.5">
-                        <p class="text-[11px] font-medium text-ink-500">Proyeksi Nilai Akhir</p>
-                        <p class="mt-1 tabular-nums-mono text-base font-bold text-brand-800" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
-                        <p class="mt-0.5 text-[11px] text-ink-500" x-text="`Horison ${horizonYears} tahun`"></p>
-                    </div>
-                    <div class="rounded-xl border border-ink-200/80 bg-white p-3.5">
-                        <p class="text-[11px] font-medium text-ink-500">Evaluasi &amp; Komitmen</p>
-                        <p class="mt-1 tabular-nums-mono text-base font-bold text-ink-950" x-text="postTestResult ? `${postTestResult.score_correct}/5 Post-Test` : (preTestResult ? `${preTestResult.score_correct}/5 Pre-Test` : 'Belum Uji')"></p>
-                        <p class="mt-0.5 text-[11px]" :class="contractSigned ? 'text-brand-700 font-semibold' : 'text-ink-500'" x-text="contractSigned ? 'Kontrak Disahkan' : 'Menunggu Pengesahan'"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <nav aria-label="Navigasi Alur Platform" class="panel-card p-1.5">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-            <template x-for="stage in stages" :key="stage.id">
-                <button type="button"
-                        @click="setStage(stage.id)"
-                        class="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition"
-                        :class="activeStage === stage.id
-                            ? 'bg-ink-950 text-white shadow-sm'
-                            : 'bg-transparent text-ink-600 hover:bg-ink-100/80 hover:text-ink-950'">
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold"
-                          :class="activeStage === stage.id ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-700'"
-                          x-text="stage.step"></span>
-                    <span class="text-xs font-semibold leading-tight" x-text="stage.label"></span>
-                </button>
-            </template>
-        </div>
-    </nav>
-
-    <div x-show="activeStage === 'pretest'">
-        @include('platform.partials.stage-pretest')
-    </div>
-
-    <div x-show="activeStage === 'profiler'">
-        @include('platform.partials.stage-profiler')
-    </div>
-
-    <div x-show="activeStage === 'compounding'">
-        @include('platform.partials.stage-compounding')
-    </div>
-
-    <div x-show="activeStage === 'shield'">
-        @include('platform.partials.stage-shield')
-    </div>
-
-    <div x-show="activeStage === 'commitment'">
-        @include('platform.partials.stage-commitment')
-    </div>
+    @include('platform.partials.hero-profiler')
+    @include('platform.partials.compounding-workbench')
+    @include('platform.partials.antifomo-valuation')
+    @include('platform.partials.crisis-longevity')
+    @include('platform.partials.wisdom-commitment')
 </div>
 @endsection

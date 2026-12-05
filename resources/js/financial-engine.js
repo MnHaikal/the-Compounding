@@ -4,7 +4,7 @@ const chartRegistry = new Map();
 
 const INFLATION_ANNUAL = 0.035;
 const FORMAL_RETIREMENT_AGE = 56;
-const LOCAL_STATE_KEY = 'the_compounding_draft_v2';
+const LOCAL_STATE_KEY = 'the_compounding_draft_v3';
 
 export function formatIDR(value) {
     const num = Number(value) || 0;
@@ -15,22 +15,34 @@ export function formatIDR(value) {
     }).format(num);
 }
 
+export function formatThousands(value) {
+    const num = Math.max(0, Math.round(Number(value) || 0));
+    return new Intl.NumberFormat('id-ID', {
+        maximumFractionDigits: 0,
+    }).format(num);
+}
+
 export function formatCompactIDR(value) {
     const num = Number(value) || 0;
     const abs = Math.abs(num);
     if (abs >= 1_000_000_000_000) {
-        return `Rp${(num / 1_000_000_000_000).toFixed(2)} T`;
+        return `Rp ${(num / 1_000_000_000_000).toFixed(2).replace('.', ',')} Triliun`;
     }
     if (abs >= 1_000_000_000) {
-        return `Rp${(num / 1_000_000_000).toFixed(2)} M`;
+        return `Rp ${(num / 1_000_000_000).toFixed(2).replace('.', ',')} Miliar`;
     }
     if (abs >= 1_000_000) {
-        return `Rp${(num / 1_000_000).toFixed(1)} Jt`;
+        return `Rp ${(num / 1_000_000).toFixed(1).replace('.', ',')} Juta`;
     }
     if (abs >= 1_000) {
-        return `Rp${(num / 1_000).toFixed(0)} Rb`;
+        return `Rp ${(num / 1_000).toFixed(0)} Ribu`;
     }
     return formatIDR(num);
+}
+
+function parseDigits(raw) {
+    const cleaned = String(raw || '').replace(/[^\d]/g, '');
+    return cleaned ? parseInt(cleaned, 10) : 0;
 }
 
 function destroyChart(key) {
@@ -65,6 +77,7 @@ function readBootPayload() {
 
 export function compoundingEngine(passedConfig) {
     const config = passedConfig && Object.keys(passedConfig).length ? passedConfig : readBootPayload();
+
     return {
         assetClasses: config.assetClasses || [],
         historicalCrises: config.historicalCrises || [],
@@ -75,21 +88,14 @@ export function compoundingEngine(passedConfig) {
         userName: config.userName || '',
         routes: config.routes || {},
 
-        activeStage: 'profiler',
-        stages: [
-            { id: 'pretest', step: '01', label: 'Diagnosis & Asesmen Awal' },
-            { id: 'profiler', step: '02', label: 'Profiler Fase Kehidupan' },
-            { id: 'compounding', step: '03', label: 'Simulasi Compounding' },
-            { id: 'shield', step: '04', label: 'Perisai Valuasi & Krisis' },
-            { id: 'commitment', step: '05', label: 'Komitmen & Blueprint A4' },
-        ],
-
         age: 24,
         burdenCategory: 0,
+        purposeGoal: 'pensiun',
         monthlyBudget: 1500000,
         blueprintLabel: 'Peta Kebebasan Finansial Pribadi',
 
         plannerMode: 'forward',
+        compoundingStep: 1,
         horizonYears: 25,
         stepUpRatePct: 8,
         expectedReturnPct: 11.5,
@@ -100,6 +106,7 @@ export function compoundingEngine(passedConfig) {
 
         consumptiveName: 'Gawai Flagship Terbaru',
         consumptiveAmount: 20000000,
+        consumptiveYears: 20,
         depreciationRatePct: 20,
         productiveReturnPct: 11.5,
 
@@ -121,12 +128,12 @@ export function compoundingEngine(passedConfig) {
 
         activeBookTab: 'graham',
         mrMarketMood: 25,
+        quizActiveTab: 'pre',
         preAnswers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
         postAnswers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
         preTestResult: config.preTest || null,
         postTestResult: config.postTest || null,
         quizSubmitting: false,
-        quizFeedback: '',
 
         contractSigned: false,
         contractSignerName: config.userName || '',
@@ -171,25 +178,27 @@ export function compoundingEngine(passedConfig) {
 
             this.$watch('age', () => this.onProfileOrSimChange());
             this.$watch('burdenCategory', () => this.onProfileOrSimChange());
+            this.$watch('purposeGoal', () => this.onProfileOrSimChange());
             this.$watch('monthlyBudget', () => this.onProfileOrSimChange());
             this.$watch('horizonYears', () => this.onProfileOrSimChange());
             this.$watch('stepUpRatePct', () => this.onProfileOrSimChange());
             this.$watch('expectedReturnPct', () => this.onProfileOrSimChange());
             this.$watch('targetFutureValue', () => this.saveDraft());
-            this.$watch('consumptiveAmount', () => this.renderAllVisibleCharts());
-            this.$watch('depreciationRatePct', () => this.renderAllVisibleCharts());
-            this.$watch('productiveReturnPct', () => this.renderAllVisibleCharts());
-            this.$watch('disciplineHorizonYears', () => this.renderAllVisibleCharts());
-            this.$watch('disciplineMonthlyDca', () => this.renderAllVisibleCharts());
-            this.$watch('hastyLossAversionDragPct', () => this.renderAllVisibleCharts());
-            this.$watch('selectedCrisisIndex', () => this.renderAllVisibleCharts());
-            this.$watch('crisisStrategy', () => this.renderAllVisibleCharts());
-            this.$watch('activeStage', () => {
-                this.$nextTick(() => this.renderAllVisibleCharts());
+            this.$watch('plannerMode', () => {
+                this.$nextTick(() => this.renderForwardCompoundingChart());
             });
+            this.$watch('consumptiveAmount', () => this.renderAssetVsLiabilityChart());
+            this.$watch('consumptiveYears', () => this.renderAssetVsLiabilityChart());
+            this.$watch('depreciationRatePct', () => this.renderAssetVsLiabilityChart());
+            this.$watch('productiveReturnPct', () => this.renderAssetVsLiabilityChart());
+            this.$watch('disciplineHorizonYears', () => this.renderPatientVsHastyChart());
+            this.$watch('disciplineMonthlyDca', () => this.renderPatientVsHastyChart());
+            this.$watch('hastyLossAversionDragPct', () => this.renderPatientVsHastyChart());
+            this.$watch('selectedCrisisIndex', () => this.renderCrisisChart());
+            this.$watch('crisisStrategy', () => this.renderCrisisChart());
 
             this.$nextTick(() => {
-                this.renderAllVisibleCharts();
+                this.renderAllCharts();
                 this.initSignatureCanvas();
             });
         },
@@ -200,33 +209,44 @@ export function compoundingEngine(passedConfig) {
 
         onProfileOrSimChange() {
             this.saveDraft();
-            this.renderAllVisibleCharts();
+            this.renderForwardCompoundingChart();
         },
 
-        setStage(stageId) {
-            this.activeStage = stageId;
-            this.$nextTick(() => {
-                this.renderAllVisibleCharts();
-                if (stageId === 'commitment') {
-                    this.initSignatureCanvas();
-                }
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateFormattedBudget(raw) {
+            const parsed = parseDigits(raw);
+            this.monthlyBudget = Math.min(1000000000, Math.max(0, parsed));
+        },
+
+        updateFormattedTarget(raw) {
+            const parsed = parseDigits(raw);
+            this.targetFutureValue = Math.min(1000000000000, Math.max(0, parsed));
+        },
+
+        updateFormattedConsumptive(raw) {
+            const parsed = parseDigits(raw);
+            this.consumptiveAmount = Math.min(500000000, Math.max(0, parsed));
+        },
+
+        updateFormattedDisciplineDca(raw) {
+            const parsed = parseDigits(raw);
+            this.disciplineMonthlyDca = Math.min(500000000, Math.max(0, parsed));
         },
 
         applyPersonaPreset(preset) {
             if (preset === 'genz') {
                 this.age = 21;
                 this.burdenCategory = 0;
+                this.purposeGoal = 'bebas_finansial';
                 this.monthlyBudget = 500000;
                 this.horizonYears = 35;
                 this.stepUpRatePct = 10;
                 this.expectedReturnPct = 11.5;
                 this.targetFutureValue = 2500000000;
-                this.blueprintLabel = 'Peta Gen Z — Runway 35 Tahun';
+                this.blueprintLabel = 'Peta Gen Z — Memenangkan Waktu';
             } else if (preset === 'sandwich') {
                 this.age = 32;
                 this.burdenCategory = 2;
+                this.purposeGoal = 'pensiun';
                 this.monthlyBudget = 3000000;
                 this.horizonYears = 24;
                 this.stepUpRatePct = 6;
@@ -236,6 +256,7 @@ export function compoundingEngine(passedConfig) {
             } else if (preset === 'latestarter') {
                 this.age = 43;
                 this.burdenCategory = 1;
+                this.purposeGoal = 'pensiun';
                 this.monthlyBudget = 6000000;
                 this.horizonYears = 13;
                 this.stepUpRatePct = 8;
@@ -243,8 +264,24 @@ export function compoundingEngine(passedConfig) {
                 this.targetFutureValue = 2000000000;
                 this.blueprintLabel = 'Strategi Catch-Up Usia 43 Tahun';
             }
-            this.showToast('Preset persona berhasil dimuat ke Profiler & Simulator.');
-            this.$nextTick(() => this.renderAllVisibleCharts());
+            this.showToast('Profil contoh berhasil diterapkan. Silakan ubah angka sesuai kondisimu.');
+        },
+
+        syncAllocationToCalculator() {
+            this.expectedReturnPct = this.allocationProfile.weightedCagr;
+            this.horizonYears = Math.max(5, Math.min(50, FORMAL_RETIREMENT_AGE - Math.min(50, this.age)));
+            this.showToast('Alokasi profil sudah diterapkan ke Kalkulator Masa Depan.');
+            document.getElementById('kalkulator')?.scrollIntoView({ behavior: 'smooth' });
+        },
+
+        get purposeLabel() {
+            const map = {
+                pensiun: 'Dana Pensiun Mandiri',
+                bebas_finansial: 'Kebebasan Finansial Dini',
+                pendidikan: 'Dana Pendidikan Anak',
+                rumah: 'Dana Rumah Pertama / Aset',
+            };
+            return map[this.purposeGoal] || 'Dana Pensiun Mandiri';
         },
 
         get allocationProfile() {
@@ -266,17 +303,17 @@ export function compoundingEngine(passedConfig) {
                     cash = 25;
                     fixed = 45;
                     equity = 30;
-                    modeLabel = 'Sabuk Pengaman Sandwich + Catch-Up Mode';
-                    rationale = 'Prioritas utama melindungi arus kas dua generasi sekaligus mengamankan modal menjelang usia pensiun 56 tahun. Porsi RDPU (25%) & SBN (45%) menjaga likuiditas, sementara 30% masuk ke ekuitas dividen stabil.';
+                    modeLabel = 'Sabuk Pengaman + Catch-Up';
+                    rationale = 'Karena menopang dua generasi sekaligus menjelang pensiun, 70% uang ditempatkan di keranjang aman (RDPU & SBN) agar tidak terganggu kebutuhan mendadak keluarga, sementara 30% di saham dividen stabil.';
                 } else {
                     cash = 22;
                     fixed = 45;
                     equity = 33;
-                    modeLabel = 'Sabuk Pengaman Finansial Sandwich Generation';
-                    rationale = 'Beban tanggungan ganda (anak & orang tua) mewajibkan bantalan kas/RDPU 22% dan jangkar pendapatan tetap 45% agar keluarga tidak terpaksa mencairkan aset saham saat kebutuhan mendadak.';
+                    modeLabel = 'Sabuk Pengaman Sandwich';
+                    rationale = 'Kewajiban anak dan orang tua membuatmu butuh bantalan tunai 22% dan SBN 45% supaya tidak terpaksa menjual aset saham saat ada pengeluaran darurat keluarga.';
                 }
                 emergencyMonths = 12;
-                personaLabel = 'Pejuang Sandwich Generation';
+                personaLabel = 'Sandwich Generation';
             } else if (catchUpMode) {
                 if (burden === 1) {
                     cash = 20;
@@ -289,9 +326,9 @@ export function compoundingEngine(passedConfig) {
                     equity = 38;
                     emergencyMonths = 6;
                 }
-                modeLabel = 'Catch-Up Mode (Proteksi Modal & Dividen Stabil)';
-                rationale = 'Pada usia 40+ tahun, waktu pemulihan koreksi pasar lebih singkat. Fokus diarahkan ke perlindungan modal (62%–68% di RDPU & SBN) dan akselerasi melalui Step-Up DCA + emiten dividen stabil.';
-                personaLabel = 'Pekerja Usia Matang / Late Starter';
+                modeLabel = 'Mode Kejar Target Aman (40+)';
+                rationale = 'Di usia 40+ tahun, waktu pemulihan jika pasar turun lebih singkat. Strategi mengutamakan perlindungan modal (62%–68% di RDPU & SBN) dan mengejar target lewat kenaikan tabungan rutin, bukan spekulasi.';
+                personaLabel = 'Pekerja Usia Matang';
             } else if (age <= 25) {
                 if (burden === 1) {
                     cash = 10;
@@ -304,26 +341,26 @@ export function compoundingEngine(passedConfig) {
                     equity = 75;
                     emergencyMonths = 4;
                 }
-                modeLabel = 'Eksponensial Runway Muda (Growth Compounder)';
-                rationale = 'Runway waktu 30+ tahun sebelum usia pensiun 56 memberi keunggulan majemuk terbesar. Porsi ekuitas/indeks 70%–75% memaksimalkan pertumbuhan jangka panjang.';
-                personaLabel = 'Gen Z Pemilik KTP Baru';
+                modeLabel = 'Memenangkan Waktu (Usia Muda)';
+                rationale = 'Dengan waktu 30+ tahun sebelum usia 56, kamu punya keunggulan terbesar. Porsi ekuitas 70%–75% memaksimalkan pertumbuhan jangka panjang tanpa khawatir gejolak jangka pendek.';
+                personaLabel = 'Usia Muda (17–25 Tahun)';
             } else {
                 if (burden === 1) {
                     cash = 15;
                     fixed = 35;
                     equity = 50;
                     emergencyMonths = 8;
-                    modeLabel = 'Keseimbangan Keluarga Muda (Balanced Builder)';
-                    rationale = 'Menyeimbangkan kebutuhan dana pendidikan anak dan pertumbuhan kekayaan jangka panjang melalui komposisi 50% ekuitas indeks dan 50% instrumen stabil.';
+                    modeLabel = 'Seimbang Keluarga Muda';
+                    rationale = 'Porsi seimbang 50% aset pertumbuhan dan 50% aset aman membantu menjaga kebutuhan rumah tangga sambil tetap membangun dana masa depan.';
                 } else {
                     cash = 10;
                     fixed = 25;
                     equity = 65;
                     emergencyMonths = 6;
-                    modeLabel = 'Akselerasi Karir Awal (Core Compounder)';
-                    rationale = 'Fleksibilitas tanggungan tinggi dengan runway >16 tahun sebelum usia 56 memungkinkan porsi pertumbuhan 65% ekuitas indeks ditopang 35% aset defensif.';
+                    modeLabel = 'Pertumbuhan Terukur';
+                    rationale = 'Arus kas yang masih longgar memungkinkan porsi pertumbuhan 65% pada reksa dana indeks atau saham sehat, ditopang 35% cadangan aman.';
                 }
-                personaLabel = 'Pekerja Produktif Usia 26–39 Tahun';
+                personaLabel = 'Usia Produktif (26–39 Tahun)';
             }
 
             const burdenFactor = burden === 0 ? 1.0 : burden === 1 ? 0.78 : 0.60;
@@ -395,8 +432,8 @@ export function compoundingEngine(passedConfig) {
             const finalNominal = nominalSeries[nominalSeries.length - 1] || 0;
             const finalPrincipal = principalSeries[principalSeries.length - 1] || 0;
             const finalReal = realSeries[realSeries.length - 1] || 0;
-            const compoundGain = Math.max(0, finalNominal - finalPrincipal);
             const freedomAge = yearsToFinancialFreedom !== null ? currentAge + yearsToFinancialFreedom : null;
+            const yearsEarlier = freedomAge !== null ? FORMAL_RETIREMENT_AGE - freedomAge : null;
 
             return {
                 labels,
@@ -406,12 +443,31 @@ export function compoundingEngine(passedConfig) {
                 finalNominal,
                 finalPrincipal,
                 finalReal,
-                compoundGain,
                 yearsToFinancialFreedom,
                 freedomAge,
+                yearsEarlier,
                 beatsRetirementAge: freedomAge !== null && freedomAge <= FORMAL_RETIREMENT_AGE,
-                multiplier: finalPrincipal > 0 ? (finalNominal / finalPrincipal).toFixed(2) : '1.00',
+                multiplier: finalPrincipal > 0 ? (finalNominal / finalPrincipal).toFixed(1).replace('.', ',') : '1,0',
             };
+        },
+
+        get forwardInsightText() {
+            const sim = this.forwardSimulation;
+            const monthlyStr = formatIDR(this.monthlyBudget);
+            const nomStr = formatCompactIDR(sim.finalNominal);
+            const realStr = formatCompactIDR(sim.finalReal);
+            const princStr = formatCompactIDR(sim.finalPrincipal);
+
+            let freedomNote = `Dengan target ${formatCompactIDR(this.targetFutureValue)}, pertimbangkan menambah porsi tabungan tahunan atau memperpanjang durasi menabung.`;
+            if (sim.freedomAge !== null) {
+                if (sim.yearsEarlier > 0) {
+                    freedomNote = `Kamu berpotensi mencapai target dana di usia ${sim.freedomAge} tahun (${sim.yearsEarlier} tahun lebih awal dari batas pensiun 56 tahun).`;
+                } else {
+                    freedomNote = `Target dana diproyeksikan tercapai pada usia ${sim.freedomAge} tahun.`;
+                }
+            }
+
+            return `Dengan menyisihkan ${monthlyStr}/bulan mulai hari ini selama ${this.horizonYears} tahun (total uang modalmu sendiri ${princStr}), uangmu tumbuh menjadi ${nomStr} — setara daya beli ${realStr} hari ini setelah dipotong inflasi 3,5%/tahun. ${freedomNote}`;
         },
 
         get reverseGoalResult() {
@@ -432,8 +488,13 @@ export function compoundingEngine(passedConfig) {
                 requiredDaily: Math.round(requiredDaily),
                 totalPrincipal: Math.round(totalPrincipal),
                 totalInterest: Math.round(totalInterest),
-                interestSharePct: target > 0 ? ((totalInterest / target) * 100).toFixed(1) : '0.0',
+                interestSharePct: target > 0 ? ((totalInterest / target) * 100).toFixed(1).replace('.', ',') : '0,0',
             };
+        },
+
+        get reverseInsightText() {
+            const rev = this.reverseGoalResult;
+            return `Untuk mengumpulkan ${formatCompactIDR(this.targetFutureValue)} dalam ${this.reverseYears} tahun, kamu perlu menyisihkan ${formatIDR(rev.requiredMonthly)}/bulan atau sekitar ${formatIDR(rev.requiredDaily)}/hari. Sebesar ${rev.interestSharePct}% dari hasil akhir berasal dari efek bunga berbunga, bukan uang setoranmu sendiri.`;
         },
 
         get latteFactorResult() {
@@ -461,29 +522,27 @@ export function compoundingEngine(passedConfig) {
             if (r > 15) {
                 return {
                     status: 'danger',
-                    zoneLabel: 'ZONA BAHAYA (Unrealistic Expectation Alert)',
-                    message: `Target imbal hasil ${r.toFixed(1)}% p.a. melampaui batas kewarasan historis indeks IHSG/IDX30 (10,5%–12,5% p.a.). Waspadai risiko spekulasi berlebih, leverage, atau jebakan skema penipuan berkedok investasi.`,
-                    barPct: Math.min(100, (r / 25) * 100),
+                    zoneLabel: 'Peringatan Ekspektasi Tidak Wajar (>15%/tahun)',
+                    message: `Target ${r.toFixed(1).replace('.', ',')}%/tahun melampaui rata-rata historis saham unggulan Indonesia (10,5%–12,5%). Hati-hati terhadap iming-iming investasi berisiko ekstrem atau penipuan.`,
                 };
             }
             if (r > 12.5) {
                 return {
                     status: 'warning',
-                    zoneLabel: 'ZONA AGRESIF (Perlu Ketahanan Volatilitas Ekstra)',
-                    message: `Target ${r.toFixed(1)}% p.a. berada di atas rata-rata historis 20 tahun indeks saham biru. Membutuhkan disiplin rebalancing ketat dan jangka waktu >15 tahun.`,
-                    barPct: (r / 25) * 100,
+                    zoneLabel: 'Target Agresif (12,6%–15%/tahun)',
+                    message: `Asumsi ${r.toFixed(1).replace('.', ',')}%/tahun cukup tinggi dan memerlukan kesabaran ekstra menghadapi naik-turun harga pasar selama belasan tahun.`,
                 };
             }
             return {
                 status: 'safe',
-                zoneLabel: 'ZONA RASIONAL (Selaras Data Historis 20 Tahun BEI)',
-                message: `Asumsi ${r.toFixed(1)}% p.a. realistis dan selaras dengan rentang imbal hasil historis RDPU (4,8%–5,5%), SBN (6%–6,8%), Emas (7,5%–9%), atau Indeks Saham (10,5%–12,5%).`,
-                barPct: Math.max(8, (r / 25) * 100),
+                zoneLabel: 'Zona Sehat & Realistis (Sesuai Data 20 Tahun BEI)',
+                message: `Target ${r.toFixed(1).replace('.', ',')}%/tahun masuk akal dan selaras dengan rekam jejak historis Pasar Uang, SBN Ritel, Emas, atau Reksa Dana Indeks.`,
             };
         },
 
         get assetVsLiability() {
             const amount = Math.max(500000, Number(this.consumptiveAmount) || 20000000);
+            const years = Number(this.consumptiveYears) === 5 ? 5 : 20;
             const dep = Math.max(0, Math.min(60, Number(this.depreciationRatePct) || 20)) / 100;
             const prod = Math.max(0, Math.min(25, Number(this.productiveReturnPct) || 11.5)) / 100;
 
@@ -491,16 +550,18 @@ export function compoundingEngine(passedConfig) {
             const liabilitySeries = [];
             const assetSeries = [];
 
-            for (let y = 0; y <= 5; y++) {
-                labels.push(`Tahun ${y}`);
+            const step = years === 20 ? 4 : 1;
+            for (let y = 0; y <= years; y += step) {
+                labels.push(`Thn ${y}`);
                 liabilitySeries.push(Math.round(amount * Math.pow(1 - dep, y)));
                 assetSeries.push(Math.round(amount * Math.pow(1 + prod, y)));
             }
 
-            const endLiability = liabilitySeries[5];
-            const endAsset = assetSeries[5];
+            const endLiability = liabilitySeries[liabilitySeries.length - 1];
+            const endAsset = assetSeries[assetSeries.length - 1];
 
             return {
+                years,
                 labels,
                 liabilitySeries,
                 assetSeries,
@@ -508,6 +569,11 @@ export function compoundingEngine(passedConfig) {
                 endAsset,
                 wealthGap: endAsset - endLiability,
             };
+        },
+
+        get assetVsLiabilityInsightText() {
+            const sim = this.assetVsLiability;
+            return `Membeli ${this.consumptiveName} seharga ${formatIDR(this.consumptiveAmount)} hari ini diperkirakan hanya menyisakan nilai jual ${formatCompactIDR(sim.endLiability)} setelah ${sim.years} tahun. Sebaliknya, jika uang tersebut ditaruh di aset produktif, nilainya berpotensi tumbuh menjadi ${formatCompactIDR(sim.endAsset)} (selisih kekayaan ${formatCompactIDR(sim.wealthGap)}).`;
         },
 
         get marginOfSafetyResult() {
@@ -520,18 +586,18 @@ export function compoundingEngine(passedConfig) {
             const downsideRisk = Math.max(0, buy - downside);
             const rrRatio = downsideRisk > 0 ? upsideValue / downsideRisk : (upsideValue > 0 ? 9.9 : 0);
 
-            let verdict = 'Overvalued — Hindari Membeli Tanpa Diskon Valuasi';
+            let verdict = 'Kemahalan (Overvalued) — Rawan Menjadi Exit Liquidity Pembeli Puncak';
             let verdictTone = 'danger';
             if (mosPct >= 30) {
-                verdict = 'Margin of Safety Kuat (>=30%) — Zona Akumulasi Value Investing';
+                verdict = 'Zona Aman (Diskon >=30%) — Harga Beli Jauh di Bawah Nilai Asli Bisnis';
                 verdictTone = 'safe';
             } else if (mosPct >= 15) {
-                verdict = 'Margin of Safety Moderat (15%–29%) — Layak Pantau & Beli Bertahap';
+                verdict = 'Cukup Wajar (Diskon 15%–29%) — Bisa Dicicil Bertahap Sambil Pantau Kinerja';
                 verdictTone = 'warning';
             }
 
             return {
-                mosPct: Number(mosPct.toFixed(2)),
+                mosPct: Number(mosPct.toFixed(1)),
                 upsidePct: Number((((fair - buy) / buy) * 100).toFixed(1)),
                 downsidePct: Number((((buy - downside) / buy) * 100).toFixed(1)),
                 rrRatio: Number(rrRatio.toFixed(2)),
@@ -565,7 +631,7 @@ export function compoundingEngine(passedConfig) {
             this.mosDownsidePrice = item.case_type === 'FCA_TRAP'
                 ? Math.max(50, Math.round(Number(item.fair_value_estimate) * 0.6))
                 : Math.round(Number(item.market_price_peak) * 0.85);
-            this.showToast('Parameter studi kasus telah dimuat ke Lab Valuasi Benjamin Graham.');
+            this.showToast('Angka studi kasus telah dimasukkan ke Uji Harga Wajar di atas.');
         },
 
         get redFlagResult() {
@@ -578,18 +644,18 @@ export function compoundingEngine(passedConfig) {
             const annualCompoundPct = (Math.pow(1 + (monthlyEquivalent / 100), 12) - 1) * 100;
             const isPonziAlert = (monthlyEquivalent > 1.0 && this.redFlagGuaranteed) || monthlyEquivalent > 2.5 || this.redFlagReferralBonus;
 
-            let level = 'Rasional / Terukur';
+            let level = 'Wajar / Masuk Akal';
             let status = 'safe';
-            let detail = 'Proyeksi imbal hasil masih berada dalam batas kewajaran instrumen legal terawasi OJK (RDPU/SBN/Indeks). Tetap verifikasi legalitas lembaga di situs OJK.';
+            let detail = 'Imbal hasil yang ditawarkan masih berada dalam batas kewajaran instrumen resmi seperti Deposito, SBN, atau Reksa Dana. Tetap pastikan izin OJK lembaga terkait.';
 
             if (isPonziAlert) {
                 level = 'Bahaya / Indikasi Skema Ponzi';
                 status = 'danger';
-                detail = `Janji imbal hasil ekuivalen ${monthlyEquivalent.toFixed(2)}% per bulan (~${annualCompoundPct.toFixed(0)}% p.a. majemuk)${this.redFlagGuaranteed ? ' dengan klaim tanpa risiko (guaranteed return)' : ''} melanggar hukum ekonomi riil. Dalam 10 tahun, Rp10 Juta harus membengkak secara matematis tidak masuk akal — ciri klasik skema gali lubang tutup lubang.`;
+                detail = `Janji hasil setara ${monthlyEquivalent.toFixed(1).replace('.', ',')}% per bulan (~${annualCompoundPct.toFixed(0)}% per tahun)${this.redFlagGuaranteed ? ' dengan klaim pasti untung tanpa risiko' : ''} mustahil dipertahankan oleh bisnis nyata dan merupakan ciri klasik skema gali lubang tutup lubang.`;
             } else if (monthlyEquivalent > 1.0) {
-                level = 'Waspada Tinggi — Volatilitas & Risiko Kehilangan Modal';
+                level = 'Risiko Tinggi — Tidak Ada Jaminan Pasti';
                 status = 'warning';
-                detail = `Imbal hasil >1% per bulan (${monthlyEquivalent.toFixed(2)}%/bln) hanya mungkin dicapai dengan risiko fluktuasi tinggi dan tidak pernah dijamin pasti cair.`;
+                detail = `Imbal hasil di atas 1% per bulan (${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bulan) hanya bisa terjadi pada aset yang harganya bisa naik-turun tajam dan tidak pernah dijamin pasti cair.`;
             }
 
             return {
@@ -649,8 +715,12 @@ export function compoundingEngine(passedConfig) {
                 endHasty,
                 totalDisetor,
                 wealthDifference: Math.max(0, endPatient - endHasty),
-                hastyAnnualNetPct: (hastyAnnualNet * 100).toFixed(2),
             };
+        },
+
+        get patientVsHastyInsightText() {
+            const sim = this.patientVsHastyResult;
+            return `Selama ${this.disciplineHorizonYears} tahun dengan setoran ${formatIDR(this.disciplineMonthlyDca)}/bulan, investor sabar berpotensi mengumpulkan ${formatCompactIDR(sim.endPatient)}. Sementara trader yang sering keluar-masuk tergerus biaya broker (0,15% beli + 0,25% jual) dan keputusan emosional hingga hanya tersisa ${formatCompactIDR(sim.endHasty)} — selisih ${formatCompactIDR(sim.wealthDifference)}.`;
         },
 
         get activeCrisis() {
@@ -660,7 +730,7 @@ export function compoundingEngine(passedConfig) {
         get crisisSimulation() {
             const crisis = this.activeCrisis;
             if (!crisis || !crisis.context_data) {
-                return { labels: [], dcaPortfolio: [], panicPortfolio: [], endDca: 0, endPanic: 0, totalCost: 0 };
+                return { labels: [], dcaPortfolio: [], panicPortfolio: [], endDca: 0, endPanic: 0, totalCost: 0, recoveryAlpha: 0 };
             }
 
             const labels = crisis.context_data.labels || [];
@@ -715,26 +785,33 @@ export function compoundingEngine(passedConfig) {
             };
         },
 
+        get crisisInsightText() {
+            const crisis = this.activeCrisis;
+            const sim = this.crisisSimulation;
+            if (!crisis) return '';
+            return `Pada krisis ${crisis.period_year} (ketika IHSG sempat turun ${crisis.ihsg_max_drawdown_pct}%), total modal ${formatIDR(sim.totalCost)} yang terus disetor rutin berkembang menjadi ${formatIDR(sim.endDca)} saat pasar pulih. Jika panik menjual di dasar krisis, dana hanya tersisa ${formatIDR(sim.endPanic)} (rugi peluang ${formatIDR(sim.recoveryAlpha)}).`;
+        },
+
         get mrMarketAdvice() {
             const mood = Number(this.mrMarketMood);
             if (mood <= -20) {
                 return {
-                    badge: 'Mr. Market Sedang Depresi & Panik',
+                    badge: 'Pasar Sedang Panik & Ketakutan',
                     tone: 'safe',
-                    advice: 'Benjamin Graham: Saat Mr. Market ketakutan ekstrem, ia menawarkan bisnis bagus dengan harga diskon besar (Margin of Safety tinggi). Peluang disiplin DCA — jangan ikut panik!',
+                    advice: 'Menurut Benjamin Graham, saat pasar panik, bisnis bagus ikut dijual dengan harga diskon. Tetap tenang, jangan ikut menjual, dan lanjutkan cicilan rutinmu.',
                 };
             }
             if (mood >= 20) {
                 return {
-                    badge: 'Mr. Market Sedang Euforia Berlebihan',
+                    badge: 'Pasar Sedang Euforia Berlebihan',
                     tone: 'danger',
-                    advice: 'Benjamin Graham: Saat Mr. Market euforia, ia mematok harga jauh di atas nilai wajar. Waspadai FOMO saham gorengan & lindungi modal Anda!',
+                    advice: 'Saat pasar terlalu optimistis, banyak saham gorengan dihargai jauh di atas nilai wajarnya. Jangan mengejar harga karena takut ketinggalan (FOMO).',
                 };
             }
             return {
-                badge: 'Mr. Market dalam Kondisi Netral',
+                badge: 'Pasar dalam Suasana Normal',
                 tone: 'warning',
-                advice: 'Tetap berpegang pada jadwal Dollar-Cost Averaging (DCA) dan evaluasi laporan arus kas fundamental, bukan rumor harian.',
+                advice: 'Terus jalankan rencana menabung rutin (DCA) setiap bulan sesuai keranjang alokasi profilmu tanpa terpengaruh berita harian.',
             };
         },
 
@@ -752,7 +829,7 @@ export function compoundingEngine(passedConfig) {
             const allAnswered = ['q1', 'q2', 'q3', 'q4', 'q5'].every((k) => Boolean(answers[k]));
 
             if (!allAnswered) {
-                this.showToast('Harap jawab seluruh 5 pertanyaan sebelum mengirim evaluasi.', 'error');
+                this.showToast('Harap pilih jawaban untuk kelima pertanyaan sebelum menilai.', 'error');
                 return;
             }
 
@@ -770,7 +847,7 @@ export function compoundingEngine(passedConfig) {
 
                 const data = await res.json();
                 if (!res.ok) {
-                    throw new Error(data.message || 'Gagal menilai kuis.');
+                    throw new Error(data.message || 'Gagal memproses jawaban.');
                 }
 
                 const payload = {
@@ -780,13 +857,13 @@ export function compoundingEngine(passedConfig) {
 
                 if (stage === 'PRE_TEST') {
                     this.preTestResult = payload;
-                    this.showToast(`Pre-Test selesai! Skor awal: ${payload.score_correct}/5. Lanjutkan ke Life-Stage Profiler.`);
+                    this.showToast(`Skor awal tercatat: ${payload.score_correct} dari 5 benar.`);
                 } else {
                     this.postTestResult = payload;
-                    this.showToast(`Post-Test selesai! Skor akhir: ${payload.score_correct}/5.`);
+                    this.showToast(`Skor akhir tercatat: ${payload.score_correct} dari 5 benar.`);
                 }
             } catch (err) {
-                this.showToast(err.message || 'Terjadi kesalahan saat menyimpan evaluasi.', 'error');
+                this.showToast(err.message || 'Terjadi kendala saat menyimpan evaluasi.', 'error');
             } finally {
                 this.quizSubmitting = false;
             }
@@ -798,7 +875,7 @@ export function compoundingEngine(passedConfig) {
             canvas.dataset.initialized = 'true';
 
             const ctx = canvas.getContext('2d');
-            ctx.strokeStyle = '#065f46';
+            ctx.strokeStyle = '#0F3D3E';
             ctx.lineWidth = 2.4;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
@@ -852,17 +929,17 @@ export function compoundingEngine(passedConfig) {
 
         signBehavioralContract() {
             if (!this.contractSignerName || this.contractSignerName.trim().length < 2) {
-                this.showToast('Masukkan nama lengkap Anda untuk mengesahkan Kontrak Perilaku.', 'error');
+                this.showToast('Isi nama lengkapmu terlebih dahulu untuk mengesahkan komitmen.', 'error');
                 return;
             }
             this.contractSigned = true;
             this.saveDraft();
-            this.showToast('Behavioral Self-Contract berhasil ditandatangani secara digital!');
+            this.showToast('Komitmen Anti-Panik berhasil disahkan.');
         },
 
         async saveBlueprintToServer() {
             if (!this.isAuthenticated) {
-                this.showToast('Silakan masuk atau gunakan Akun Demo Juri untuk menyimpan ke database.', 'error');
+                this.showToast('Silakan masuk terlebih dahulu untuk menyimpan Peta Finansial ke akun.', 'error');
                 return;
             }
 
@@ -896,7 +973,7 @@ export function compoundingEngine(passedConfig) {
                 this.savedBlueprints.unshift(data.blueprint);
                 this.showToast(data.message);
             } catch (err) {
-                this.showToast(err.message || 'Terjadi kesalahan saat menyimpan blueprint.', 'error');
+                this.showToast(err.message || 'Terjadi kendala saat menyimpan blueprint.', 'error');
             } finally {
                 this.savingBlueprint = false;
             }
@@ -922,7 +999,7 @@ export function compoundingEngine(passedConfig) {
 
         async addDisciplineLog() {
             if (!this.isAuthenticated) {
-                this.showToast('Silakan masuk terlebih dahulu untuk mencatat Habit Tracker.', 'error');
+                this.showToast('Silakan masuk terlebih dahulu untuk mencatat kebiasaan menabung.', 'error');
                 return;
             }
 
@@ -941,7 +1018,7 @@ export function compoundingEngine(passedConfig) {
                 const data = await res.json();
                 if (!res.ok) {
                     const firstErr = data.errors ? Object.values(data.errors)[0][0] : null;
-                    throw new Error(firstErr || data.message || 'Gagal mencatat log disiplin.');
+                    throw new Error(firstErr || data.message || 'Gagal menyimpan catatan.');
                 }
 
                 this.disciplineLogs.unshift(data.log);
@@ -949,7 +1026,7 @@ export function compoundingEngine(passedConfig) {
                 this.newLog.reflection_note = '';
                 this.showToast(data.message);
             } catch (err) {
-                this.showToast(err.message || 'Terjadi kesalahan saat menyimpan log.', 'error');
+                this.showToast(err.message || 'Terjadi kendala saat menyimpan catatan.', 'error');
             } finally {
                 this.savingLog = false;
             }
@@ -966,10 +1043,10 @@ export function compoundingEngine(passedConfig) {
                     },
                 });
                 const data = await res.json();
-                if (!res.ok) throw new Error('Gagal menghapus log.');
+                if (!res.ok) throw new Error('Gagal menghapus catatan.');
                 this.disciplineLogs = this.disciplineLogs.filter((l) => l.id !== id);
                 this.disciplineSummary = data.summary;
-                this.showToast('Log disiplin dihapus.');
+                this.showToast('Catatan berhasil dihapus.');
             } catch (err) {
                 this.showToast(err.message, 'error');
             }
@@ -989,57 +1066,16 @@ export function compoundingEngine(passedConfig) {
             return `${this.routes.blueprintPrint}?${params.toString()}`;
         },
 
-        renderAllVisibleCharts() {
-            if (this.activeStage === 'profiler') {
-                this.renderAllocationChart();
-            } else if (this.activeStage === 'compounding') {
-                this.renderForwardCompoundingChart();
-            } else if (this.activeStage === 'shield') {
-                this.renderAssetVsLiabilityChart();
-                this.renderPatientVsHastyChart();
-                this.renderCrisisChart();
-            }
-        },
-
-        renderAllocationChart() {
-            const canvas = this.$refs.allocationChart;
-            if (!canvas) return;
-            destroyChart('allocation');
-
-            const prof = this.allocationProfile;
-            chartRegistry.set('allocation', new Chart(canvas, {
-                type: 'doughnut',
-                data: {
-                    labels: [
-                        `Pasar Uang / Dana Darurat (${prof.cashPct}%)`,
-                        `Pendapatan Tetap / SBN (${prof.fixedPct}%)`,
-                        `Ekuitas / Saham Indeks (${prof.equityPct}%)`,
-                    ],
-                    datasets: [{
-                        data: [prof.cashPct, prof.fixedPct, prof.equityPct],
-                        backgroundColor: ['#0ea5e9', '#059669', '#0f172a'],
-                        borderWidth: 2,
-                        borderColor: '#ffffff',
-                        hoverOffset: 6,
-                    }],
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '66%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { boxWidth: 12, padding: 14, font: { family: 'Plus Jakarta Sans', size: 12 } },
-                        },
-                    },
-                },
-            }));
+        renderAllCharts() {
+            this.renderForwardCompoundingChart();
+            this.renderAssetVsLiabilityChart();
+            this.renderPatientVsHastyChart();
+            this.renderCrisisChart();
         },
 
         renderForwardCompoundingChart() {
             const canvas = this.$refs.forwardChart;
-            if (!canvas) return;
+            if (!canvas || this.plannerMode !== 'forward') return;
             destroyChart('forward');
 
             const sim = this.forwardSimulation;
@@ -1049,31 +1085,31 @@ export function compoundingEngine(passedConfig) {
                     labels: sim.labels,
                     datasets: [
                         {
-                            label: 'Kurva B: Total Nilai Nominal (Majemuk)',
+                            label: 'Hasil Investasi (Nominal)',
                             data: sim.nominalSeries,
                             borderColor: '#059669',
-                            backgroundColor: 'rgba(5, 150, 105, 0.12)',
-                            borderWidth: 3,
-                            fill: true,
-                            tension: 0.28,
-                            pointRadius: 0,
-                            pointHoverRadius: 5,
-                        },
-                        {
-                            label: 'Kurva C: Nilai Riil Daya Beli (Inflasi 3,5% p.a.)',
-                            data: sim.realSeries,
-                            borderColor: '#d97706',
-                            borderDash: [6, 4],
+                            backgroundColor: 'rgba(5, 150, 105, 0.08)',
                             borderWidth: 2.5,
-                            fill: false,
-                            tension: 0.28,
+                            fill: true,
+                            tension: 0.25,
                             pointRadius: 0,
                             pointHoverRadius: 5,
                         },
                         {
-                            label: 'Kurva A: Akumulasi Pokok Disetor (Tanpa Bunga)',
+                            label: 'Nilai Asli Setelah Inflasi (3,5%/thn)',
+                            data: sim.realSeries,
+                            borderColor: '#DC2626',
+                            borderDash: [5, 4],
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.25,
+                            pointRadius: 0,
+                            pointHoverRadius: 5,
+                        },
+                        {
+                            label: 'Uang Modal Sendiri',
                             data: sim.principalSeries,
-                            borderColor: '#475569',
+                            borderColor: '#0F3D3E',
                             borderWidth: 2,
                             fill: false,
                             tension: 0.2,
@@ -1089,7 +1125,7 @@ export function compoundingEngine(passedConfig) {
                     plugins: {
                         legend: {
                             position: 'bottom',
-                            labels: { boxWidth: 14, padding: 14, font: { family: 'Plus Jakarta Sans', size: 12 } },
+                            labels: { boxWidth: 12, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } },
                         },
                         tooltip: {
                             callbacks: {
@@ -1101,12 +1137,12 @@ export function compoundingEngine(passedConfig) {
                         y: {
                             ticks: {
                                 callback: (val) => formatCompactIDR(val),
-                                font: { family: 'JetBrains Mono', size: 11 },
+                                font: { family: 'Plus Jakarta Sans', size: 11 },
                             },
-                            grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                            grid: { color: '#E2E8F0' },
                         },
                         x: {
-                            ticks: { maxTicksLimit: 10, font: { family: 'Plus Jakarta Sans', size: 11 } },
+                            ticks: { maxTicksLimit: 9, font: { family: 'Plus Jakarta Sans', size: 11 } },
                             grid: { display: false },
                         },
                     },
@@ -1126,16 +1162,16 @@ export function compoundingEngine(passedConfig) {
                     labels: sim.labels,
                     datasets: [
                         {
-                            label: 'Aset Produktif (Majemuk)',
+                            label: 'Jika Diinvestasikan (Aset Produktif)',
                             data: sim.assetSeries,
                             backgroundColor: '#059669',
-                            borderRadius: 6,
+                            borderRadius: 4,
                         },
                         {
-                            label: 'Liabilitas Konsumtif (Terdepresiasi)',
+                            label: 'Nilai Barang Konsumtif (Menyusut)',
                             data: sim.liabilitySeries,
-                            backgroundColor: '#e11d48',
-                            borderRadius: 6,
+                            backgroundColor: '#DC2626',
+                            borderRadius: 4,
                         },
                     ],
                 },
@@ -1143,7 +1179,10 @@ export function compoundingEngine(passedConfig) {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'bottom' },
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } },
+                        },
                         tooltip: {
                             callbacks: {
                                 label: (ctx) => `${ctx.dataset.label}: ${formatIDR(ctx.parsed.y)}`,
@@ -1152,9 +1191,10 @@ export function compoundingEngine(passedConfig) {
                     },
                     scales: {
                         y: {
-                            ticks: { callback: (v) => formatCompactIDR(v) },
-                            grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                            ticks: { callback: (v) => formatCompactIDR(v), font: { family: 'Plus Jakarta Sans', size: 11 } },
+                            grid: { color: '#E2E8F0' },
                         },
+                        x: { grid: { display: false } },
                     },
                 },
             }));
@@ -1172,23 +1212,23 @@ export function compoundingEngine(passedConfig) {
                     labels: sim.labels,
                     datasets: [
                         {
-                            label: 'Patient Compounder (DCA Disiplin, Minim Fee)',
+                            label: 'Investor Sabar (Rutin & Minim Biaya)',
                             data: sim.patientSeries,
                             borderColor: '#059669',
-                            backgroundColor: 'rgba(5, 150, 105, 0.12)',
-                            borderWidth: 3,
+                            backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                            borderWidth: 2.5,
                             fill: true,
-                            tension: 0.28,
+                            tension: 0.25,
                             pointRadius: 0,
                         },
                         {
-                            label: 'Hasty Trader (Overtrading Fee 0,15%/0,25% + Loss Aversion)',
+                            label: 'Trader Tergesa-gesa (Tergerus Fee & Panik)',
                             data: sim.hastySeries,
-                            borderColor: '#dc2626',
-                            borderWidth: 2.5,
+                            borderColor: '#DC2626',
+                            borderWidth: 2,
                             borderDash: [5, 4],
                             fill: false,
-                            tension: 0.28,
+                            tension: 0.25,
                             pointRadius: 0,
                         },
                     ],
@@ -1198,7 +1238,10 @@ export function compoundingEngine(passedConfig) {
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: { position: 'bottom' },
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } },
+                        },
                         tooltip: {
                             callbacks: {
                                 label: (ctx) => `${ctx.dataset.label}: ${formatIDR(ctx.parsed.y)}`,
@@ -1207,10 +1250,10 @@ export function compoundingEngine(passedConfig) {
                     },
                     scales: {
                         y: {
-                            ticks: { callback: (v) => formatCompactIDR(v) },
-                            grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                            ticks: { callback: (v) => formatCompactIDR(v), font: { family: 'Plus Jakarta Sans', size: 11 } },
+                            grid: { color: '#E2E8F0' },
                         },
-                        x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } },
+                        x: { ticks: { maxTicksLimit: 9 }, grid: { display: false } },
                     },
                 },
             }));
@@ -1224,11 +1267,11 @@ export function compoundingEngine(passedConfig) {
             const sim = this.crisisSimulation;
             const datasets = [
                 {
-                    label: 'Bertahan & Konsisten DCA Saat Krisis',
+                    label: 'Bertahan & Tetap Menabung (DCA)',
                     data: sim.dcaPortfolio,
                     borderColor: '#059669',
-                    backgroundColor: 'rgba(5, 150, 105, 0.14)',
-                    borderWidth: 3,
+                    backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                    borderWidth: 2.5,
                     fill: true,
                     tension: 0.25,
                 },
@@ -1236,11 +1279,11 @@ export function compoundingEngine(passedConfig) {
 
             if (this.crisisStrategy === 'panic_sell') {
                 datasets.push({
-                    label: 'Panik Jual di Dasar Krisis (Terkunci Rugi)',
+                    label: 'Panik Jual Saat Harga Jatuh',
                     data: sim.panicPortfolio,
-                    borderColor: '#e11d48',
-                    borderWidth: 2.5,
-                    borderDash: [6, 4],
+                    borderColor: '#DC2626',
+                    borderWidth: 2,
+                    borderDash: [5, 4],
                     fill: false,
                     tension: 0.2,
                 });
@@ -1257,7 +1300,10 @@ export function compoundingEngine(passedConfig) {
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: { position: 'bottom' },
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } },
+                        },
                         tooltip: {
                             callbacks: {
                                 label: (ctx) => `${ctx.dataset.label}: ${formatIDR(ctx.parsed.y)}`,
@@ -1266,9 +1312,10 @@ export function compoundingEngine(passedConfig) {
                     },
                     scales: {
                         y: {
-                            ticks: { callback: (v) => formatCompactIDR(v) },
-                            grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                            ticks: { callback: (v) => formatCompactIDR(v), font: { family: 'Plus Jakarta Sans', size: 11 } },
+                            grid: { color: '#E2E8F0' },
                         },
+                        x: { grid: { display: false } },
                     },
                 },
             }));
@@ -1276,6 +1323,10 @@ export function compoundingEngine(passedConfig) {
 
         formatIDR(v) {
             return formatIDR(v);
+        },
+
+        formatThousands(v) {
+            return formatThousands(v);
         },
 
         formatCompactIDR(v) {
@@ -1297,6 +1348,7 @@ export function compoundingEngine(passedConfig) {
                 const payload = {
                     age: this.age,
                     burdenCategory: this.burdenCategory,
+                    purposeGoal: this.purposeGoal,
                     monthlyBudget: this.monthlyBudget,
                     horizonYears: this.horizonYears,
                     stepUpRatePct: this.stepUpRatePct,
@@ -1318,6 +1370,7 @@ export function compoundingEngine(passedConfig) {
                 const d = JSON.parse(raw);
                 if (typeof d.age === 'number') this.age = d.age;
                 if (typeof d.burdenCategory === 'number') this.burdenCategory = d.burdenCategory;
+                if (typeof d.purposeGoal === 'string') this.purposeGoal = d.purposeGoal;
                 if (typeof d.monthlyBudget === 'number') this.monthlyBudget = d.monthlyBudget;
                 if (typeof d.horizonYears === 'number') this.horizonYears = d.horizonYears;
                 if (typeof d.stepUpRatePct === 'number') this.stepUpRatePct = d.stepUpRatePct;

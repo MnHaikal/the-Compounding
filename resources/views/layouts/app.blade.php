@@ -4,73 +4,58 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'The Compounding — Behavioral Value-Investing & Financial Longevity')</title>
+    <title>@yield('title', 'The Compounding — Panduan Investasi Rasional & Ketahanan Finansial')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col bg-[#f7f8fa] text-ink-900">
-    <header class="no-print sticky top-0 z-40 border-b border-ink-200/80 bg-white/95 backdrop-blur-md">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink-950 text-brand-400 shadow-sm ring-1 ring-ink-900/10 group-hover:bg-brand-950 transition">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 19h18" />
-                        <path d="M4 16c4.5 0 7.5-2.2 10-6.2C16 6.6 18 4.8 20 4" />
-                        <path d="M16 4h4v4" />
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-bold tracking-tight text-ink-950 text-base">The Compounding</span>
-                        <span class="hidden sm:inline-block h-3.5 w-px bg-ink-200"></span>
-                        <span class="hidden sm:inline-block text-xs font-medium text-ink-500">Behavioral Wealth Advisory</span>
-                    </div>
-                    <p class="text-[11px] text-ink-500 sm:hidden">Behavioral Wealth Advisory</p>
-                </div>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+    <header class="no-print sticky top-0 z-40 border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0">
+                <svg class="h-7 w-7 text-[#0F3D3E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 20h18" />
+                    <path d="M4 17c5 0 8-2.5 11-7 1.8-2.7 3.5-4.4 5-5" />
+                    <path d="M16 5h4v4" />
+                </svg>
+                <span class="font-serif text-xl font-semibold tracking-tight text-slate-900">The Compounding</span>
             </a>
 
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <div class="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-[11px] font-semibold text-emerald-900">
-                    <svg class="h-3.5 w-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <path d="m9 12 2 2 4-4" />
-                    </svg>
-                    <span>Kepatuhan Non-Solicitation OJK</span>
-                </div>
+            @if (request()->routeIs('home'))
+                <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#cek-profil" class="hover:text-[#0F3D3E] transition">Cek Profil</a>
+                    <a href="#kalkulator" class="hover:text-[#0F3D3E] transition">Kalkulator Masa Depan</a>
+                    <a href="#anti-fomo" class="hover:text-[#0F3D3E] transition">Anti-FOMO &amp; Valuasi</a>
+                    <a href="#uji-krisis" class="hover:text-[#0F3D3E] transition">Uji Krisis 30–50 Tahun</a>
+                </nav>
+            @endif
 
+            <div class="flex items-center gap-2.5">
                 @auth
-                    <div class="flex items-center gap-3">
-                        <div class="hidden sm:flex items-center gap-2.5 rounded-xl border border-ink-200 bg-ink-50 px-3 py-1.5">
-                            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-700 text-[11px] font-bold text-white">
-                                {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-                            </span>
-                            <div class="text-left leading-tight">
-                                <p class="text-xs font-semibold text-ink-900">{{ auth()->user()->name }}</p>
-                                <p class="text-[10px] font-medium text-ink-500">Portofolio Terenkripsi</p>
-                            </div>
-                        </div>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="rounded-xl border border-ink-300 bg-white px-3.5 py-2 text-xs font-semibold text-ink-700 hover:bg-ink-100 transition">
-                                Keluar
-                            </button>
-                        </form>
-                    </div>
+                    <span class="hidden sm:inline-block text-sm font-medium text-slate-700">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="wealth-btn-secondary px-3.5">Keluar</button>
+                    </form>
                 @else
-                    <a href="{{ route('login') }}" class="rounded-xl border border-ink-300 bg-white px-3.5 py-2 text-xs font-semibold text-ink-800 hover:bg-ink-100 transition">
-                        Masuk
-                    </a>
-                    <a href="{{ route('register') }}" class="rounded-xl bg-ink-950 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-800 transition">
-                        Buat Akun
-                    </a>
+                    <a href="{{ route('login') }}" class="wealth-btn-secondary px-3.5">Masuk</a>
                 @endauth
+
+                <a href="{{ route('blueprint.print') }}" class="wealth-btn-primary">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9V2h12v7" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <rect width="12" height="8" x="6" y="14" />
+                    </svg>
+                    <span class="hidden sm:inline">Cetak Peta Finansial</span>
+                    <span class="sm:hidden">Cetak</span>
+                </a>
             </div>
         </div>
     </header>
 
     @if (session('status'))
-        <div class="no-print border-b border-emerald-200 bg-emerald-50/90">
-            <div class="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 lg:px-8 flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-950">
-                <svg class="h-4 w-4 shrink-0 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+        <div class="no-print border-b border-emerald-200 bg-[#ecfdf5]">
+            <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8 flex items-center gap-2 text-sm font-medium text-[#065f46]">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>{{ session('status') }}</span>
             </div>
         </div>
@@ -80,18 +65,18 @@
         @yield('content')
     </main>
 
-    <footer class="no-print border-t border-ink-200 bg-white mt-14">
-        <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div class="max-w-3xl space-y-1">
-                    <p class="text-xs font-bold tracking-tight text-ink-900">The Compounding &mdash; Kalibrasi Keputusan Investasi &amp; Ketahanan Finansial</p>
-                    <p class="text-xs text-ink-500 leading-relaxed">
-                        Prinsip Non-Solicitation OJK: Seluruh proyeksi matematis didasarkan pada kurasi data historis pasar modal Indonesia selama 20 tahun terakhir. Platform ini bersifat edukatif independen dan tidak bertindak sebagai penasihat investasi berbayar maupun perantara pedagang efek.
+    <footer class="no-print border-t border-slate-200 bg-white mt-16">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-8 space-y-2">
+                    <p class="font-serif text-lg font-semibold text-slate-900">The Compounding</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kepatuhan Non-Solicitation OJK: Seluruh proyeksi alokasi kelas aset dan perhitungan pada situs ini bersifat simulasi edukatif berbasis data historis pasar modal Indonesia 20 tahun terakhir. Platform ini tidak merekomendasikan kode saham tertentu dan tidak bertindak sebagai penasihat investasi berbayar maupun perantara pedagang efek.
                     </p>
                 </div>
-                <div class="text-xs text-ink-500 md:text-right shrink-0 space-y-0.5">
-                    <p class="font-semibold text-ink-800">Edisi Pasar Modal Indonesia (BEI)</p>
-                    <p>Arsitektur Lokal Independen &bull; Keamanan Terverifikasi</p>
+                <div class="md:col-span-4 md:text-right text-sm text-slate-500 space-y-1">
+                    <p class="font-medium text-slate-800">Edukasi Pasar Modal Ritel Indonesia (BEI)</p>
+                    <p>Data Historis Terkurasi 2003–2024</p>
                 </div>
             </div>
         </div>

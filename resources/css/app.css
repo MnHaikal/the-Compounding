@@ -1,11 +1,13 @@
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/500.css';
+@import '@fontsource/newsreader/600.css';
+@import '@fontsource/newsreader/700.css';
 @import '@fontsource/plus-jakarta-sans/400.css';
 @import '@fontsource/plus-jakarta-sans/500.css';
 @import '@fontsource/plus-jakarta-sans/600.css';
 @import '@fontsource/plus-jakarta-sans/700.css';
-@import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
-@import '@fontsource/jetbrains-mono/700.css';
 
 @tailwind base;
 @tailwind components;
@@ -21,63 +23,74 @@
     }
 
     body {
-        @apply bg-[#f7f8fa] text-ink-900 antialiased selection:bg-brand-100 selection:text-brand-950;
-        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        background-color: #F8FAFC;
+        color: #0F172A;
+        @apply font-sans text-base antialiased selection:bg-[#d9ebeb] selection:text-[#0F3D3E];
     }
 }
 
 @layer components {
-    .panel-card {
-        @apply rounded-2xl border border-ink-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)];
+    .wealth-panel {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        @apply rounded-lg;
     }
 
-    .panel-subtle {
-        @apply rounded-xl border border-ink-200/80 bg-ink-50/70;
+    .wealth-subpanel {
+        background-color: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        @apply rounded-lg;
     }
 
-    .input-field {
-        @apply w-full rounded-xl border-ink-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20;
+    .wealth-input {
+        @apply h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition placeholder:text-slate-400 focus:border-[#0F3D3E] focus:ring-2 focus:ring-[#0F3D3E]/20;
+    }
+
+    .wealth-btn-primary {
+        background-color: #0F3D3E;
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold text-white transition hover:bg-[#0c3132] focus:outline-none focus:ring-2 focus:ring-[#0F3D3E]/40 disabled:opacity-50;
+    }
+
+    .wealth-btn-secondary {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300;
+    }
+
+    .wealth-chip {
+        @apply inline-flex h-9 items-center rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 transition hover:border-[#0F3D3E] hover:bg-white hover:text-[#0F3D3E];
     }
 
     .range-slider {
-        @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-ink-200 outline-none;
+        @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 outline-none;
     }
 
     .range-slider::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
-        width: 18px;
-        height: 18px;
+        width: 22px;
+        height: 22px;
         border-radius: 9999px;
         background: #ffffff;
-        border: 2.5px solid #047857;
-        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+        border: 2.5px solid #0F3D3E;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
         cursor: pointer;
-        transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .range-slider::-webkit-slider-thumb:hover {
-        transform: scale(1.1);
-        border-color: #065f46;
     }
 
     .range-slider::-moz-range-thumb {
-        width: 18px;
-        height: 18px;
+        width: 22px;
+        height: 22px;
         border-radius: 9999px;
         background: #ffffff;
-        border: 2.5px solid #047857;
-        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+        border: 2.5px solid #0F3D3E;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
         cursor: pointer;
     }
 
-    .badge-pill {
-        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-tight;
+    .num-tabular {
+        font-variant-numeric: tabular-nums;
     }
 
-    .tabular-nums-mono {
-        font-variant-numeric: tabular-nums;
-        @apply font-mono;
+    .insight-box {
+        @apply rounded-lg border border-slate-200 bg-[#F8FAFC] p-4 text-base leading-relaxed text-slate-700;
     }
 }
 
@@ -89,7 +102,7 @@
 
     body {
         background: #ffffff !important;
-        color: #0f172a !important;
+        color: #0F172A !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
