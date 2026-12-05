@@ -1,0 +1,100 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-[#f7f8fa] text-ink-900 antialiased selection:bg-brand-100 selection:text-brand-950;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+}
+
+@layer components {
+    .panel-card {
+        @apply rounded-2xl border border-ink-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)];
+    }
+
+    .panel-subtle {
+        @apply rounded-xl border border-ink-200/80 bg-ink-50/70;
+    }
+
+    .input-field {
+        @apply w-full rounded-xl border-ink-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20;
+    }
+
+    .range-slider {
+        @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-ink-200 outline-none;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #ffffff;
+        border: 2.5px solid #047857;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .range-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+        border-color: #065f46;
+    }
+
+    .range-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #ffffff;
+        border: 2.5px solid #047857;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+        cursor: pointer;
+    }
+
+    .badge-pill {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-tight;
+    }
+
+    .tabular-nums-mono {
+        font-variant-numeric: tabular-nums;
+        @apply font-mono;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
