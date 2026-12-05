@@ -178,9 +178,25 @@
                     <canvas x-ref="forwardChart"></canvas>
                 </div>
 
-                <div class="insight-box">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E] mb-1">Kesimpulan untuk Rencanamu</p>
-                    <p x-text="forwardInsightText"></p>
+                <div class="insight-box space-y-3">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E] mb-1">Kesimpulan untuk Rencanamu</p>
+                        <p x-text="forwardInsightText"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-200 pt-3">
+                        <div class="rounded-lg border border-emerald-200 bg-white p-3">
+                            <p class="text-xs font-semibold text-[#059669]">Artinya untuk Hidupmu (Gaji Pensiun 4%/thn)</p>
+                            <p class="mt-1 num-tabular text-base font-bold text-slate-900" x-text="`${formatIDR(forwardSimulation.safeMonthlyIncomeReal)} / bulan`"></p>
+                            <p class="mt-0.5 text-xs text-slate-500">Setara daya beli hari ini yang bisa dinikmati rutin tanpa menguras pokok modal (nominal <span class="num-tabular" x-text="formatCompactIDR(forwardSimulation.safeMonthlyIncomeNominal)"></span>/bln).</p>
+                        </div>
+
+                        <div class="rounded-lg border border-amber-200 bg-white p-3" x-show="horizonYears > 5">
+                            <p class="text-xs font-semibold text-[#D97706]">Harga Jika Menunda 5 Tahun</p>
+                            <p class="mt-1 num-tabular text-base font-bold text-[#DC2626]" x-text="`-${formatCompactIDR(forwardSimulation.costOfWaiting5Y)}`"></p>
+                            <p class="mt-0.5 text-xs text-slate-500">Menunda 5 tahun membuat hasil akhirmu turun dari <strong class="num-tabular text-slate-700" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></strong> menjadi <strong class="num-tabular text-slate-700" x-text="formatCompactIDR(forwardSimulation.delayedNominal5Y)"></strong>.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -257,9 +273,12 @@
                 </div>
             </div>
 
-            <div class="insight-box">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E] mb-1">Kesimpulan Hitung Mundur</p>
+            <div class="insight-box space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Kesimpulan Hitung Mundur</p>
                 <p x-text="reverseInsightText"></p>
+                <p x-show="reverseYears > 5" class="text-xs font-medium text-[#D97706] border-t border-slate-200 pt-2">
+                    Catatan Menunda: Jika kamu menunda 5 tahun dan baru mulai nanti, setoran wajibmu membengkak menjadi <strong class="num-tabular text-slate-900" x-text="`${formatIDR(reverseGoalResult.requiredMonthlyDelayed5Y)}/bulan`"></strong>.
+                </p>
             </div>
 
             <div class="flex flex-wrap justify-between gap-3">

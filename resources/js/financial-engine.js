@@ -100,6 +100,8 @@ export function compoundingEngine(passedConfig) {
         age: 24,
         burdenCategory: 0,
         purposeGoal: 'pensiun',
+        hasHighInterestDebt: false,
+        hasStarterEmergency: true,
         monthlyBudget: 1500000,
         blueprintLabel: 'Peta Kebebasan Finansial Pribadi',
 
@@ -134,6 +136,7 @@ export function compoundingEngine(passedConfig) {
         hastyLossAversionDragPct: 4.5,
         selectedCrisisIndex: 0,
         crisisStrategy: 'stay_dca',
+        crisisChoiceMade: false,
 
         activeBookTab: 'graham',
         mrMarketMood: 25,
@@ -336,6 +339,28 @@ export function compoundingEngine(passedConfig) {
             });
         },
 
+        get readinessStatus() {
+            if (this.hasHighInterestDebt) {
+                return {
+                    tone: 'danger',
+                    badge: 'Lampu Merah • Prioritaskan Pelunasan Utang',
+                    message: 'Bunga utang konsumtif (>15%/thn) lebih besar daripada rata-rata hasil investasi saham. Gunakan arus kas bulanan untuk melunasi utang tersebut terlebih dahulu sebelum berinvestasi agresif.',
+                };
+            }
+            if (!this.hasStarterEmergency) {
+                return {
+                    tone: 'warning',
+                    badge: 'Lampu Kuning • Bangun Bantalan Awal Dulu',
+                    message: 'Kumpulkan dana darurat awal 1–3 bulan pengeluaran di keranjang RDPU (Pasar Uang) agar kamu tidak terpaksa menjual investasi saat ada kebutuhan mendadak.',
+                };
+            }
+            return {
+                tone: 'safe',
+                badge: 'Lampu Hijau • Siap Berinvestasi Terukur',
+                message: 'Kondisi keuangan dasarmu sehat untuk menjalankan pembagian keranjang aset di bawah ini secara rutin.',
+            };
+        },
+
         get purposeLabel() {
             const map = {
                 pensiun: 'Dana Pensiun Mandiri',
@@ -497,6 +522,18 @@ export function compoundingEngine(passedConfig) {
             const freedomAge = yearsToFinancialFreedom !== null ? currentAge + yearsToFinancialFreedom : null;
             const yearsEarlier = freedomAge !== null ? FORMAL_RETIREMENT_AGE - freedomAge : null;
 
+            const delayedYears = Math.max(1, years - 5);
+            let delayedBalance = 0;
+            for (let y = 1; y <= delayedYears; y++) {
+                const yearlyMonthlyDeposit = baseMonthly * Math.pow(1 + stepUp, y - 1);
+                for (let m = 0; m < 12; m++) {
+                    delayedBalance = (delayedBalance + yearlyMonthlyDeposit) * (1 + monthlyRate);
+                }
+            }
+            const costOfWaiting5Y = years > 5 ? Math.max(0, finalNominal - Math.round(delayedBalance)) : 0;
+            const safeMonthlyIncomeNominal = Math.round((finalNominal * 0.04) / 12);
+            const safeMonthlyIncomeReal = Math.round((finalReal * 0.04) / 12);
+
             return {
                 labels,
                 principalSeries,
@@ -505,6 +542,10 @@ export function compoundingEngine(passedConfig) {
                 finalNominal,
                 finalPrincipal,
                 finalReal,
+                delayedNominal5Y: years > 5 ? Math.round(delayedBalance) : finalNominal,
+                costOfWaiting5Y,
+                safeMonthlyIncomeNominal,
+                safeMonthlyIncomeReal,
                 yearsToFinancialFreedom,
                 freedomAge,
                 yearsEarlier,
@@ -548,8 +589,13 @@ export function compoundingEngine(passedConfig) {
             const principalSharePct = target > 0 ? Number(((totalPrincipal / target) * 100).toFixed(1)) : 100;
             const interestShareNum = Number((100 - Math.min(100, principalSharePct)).toFixed(1));
 
+            const delayedMonths = Math.max(12, (years - 5) * 12);
+            const delayedFactor = (Math.pow(1 + monthlyRate, delayedMonths) - 1) / monthlyRate;
+            const requiredMonthlyDelayed5Y = years > 5 && delayedFactor > 0 ? Math.round(target / delayedFactor) : Math.round(requiredMonthly);
+
             return {
                 requiredMonthly: Math.round(requiredMonthly),
+                requiredMonthlyDelayed5Y,
                 requiredDaily: Math.round(requiredDaily),
                 totalPrincipal: Math.round(totalPrincipal),
                 totalInterest: Math.round(totalInterest),
@@ -790,6 +836,31 @@ export function compoundingEngine(passedConfig) {
             return `Selama ${this.disciplineHorizonYears} tahun dengan setoran ${formatIDR(this.disciplineMonthlyDca)}/bulan, investor sabar berpotensi mengumpulkan ${formatCompactIDR(sim.endPatient)}. Sementara trader yang sering keluar-masuk tergerus biaya broker (0,15% beli + 0,25% jual) dan keputusan emosional hingga hanya tersisa ${formatCompactIDR(sim.endHasty)} — selisih ${formatCompactIDR(sim.wealthDifference)}.`;
         },
 
+        chooseCrisisReaction(strategy) {
+            this.crisisStrategy = strategy;
+            this.crisisChoiceMade = true;
+            this.$nextTick(() => this.renderCrisisChart());
+        },
+
+        selectCrisisPeriod(idx) {
+            this.selectedCrisisIndex = idx;
+            this.crisisChoiceMade = false;
+        },
+
+        get emotionalAuditStats() {
+            const counts = this.disciplineSummary.emotion_counts || { Tenang: 0, Cemas: 0, Serakah: 0, FOMO: 0 };
+            const total = Object.values(counts).reduce((sum, v) => sum + (Number(v) || 0), 0);
+            const pct = (key) => (total > 0 ? Number((((Number(counts[key]) || 0) / total) * 100).toFixed(1)) : 0);
+            return {
+                total,
+                counts,
+                tenangPct: pct('Tenang'),
+                cemasPct: pct('Cemas'),
+                serakahPct: pct('Serakah'),
+                fomoPct: pct('FOMO'),
+            };
+        },
+
         get activeCrisis() {
             return this.historicalCrises[this.selectedCrisisIndex] || this.historicalCrises[0] || null;
         },
@@ -992,6 +1063,10 @@ export function compoundingEngine(passedConfig) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             this.hasCanvasSignature = false;
             this.contractSigned = false;
+            try {
+                sessionStorage.removeItem('the_compounding_signature_png');
+            } catch (_) {
+            }
         },
 
         signBehavioralContract() {
@@ -999,9 +1074,19 @@ export function compoundingEngine(passedConfig) {
                 this.showToast('Isi nama lengkapmu terlebih dahulu untuk mengesahkan komitmen.', 'error');
                 return;
             }
+            const canvas = this.$refs.signaturePad;
+            if (canvas && this.hasCanvasSignature) {
+                try {
+                    const dataUrl = canvas.toDataURL('image/png');
+                    if (dataUrl.startsWith('data:image/png;base64,')) {
+                        sessionStorage.setItem('the_compounding_signature_png', dataUrl);
+                    }
+                } catch (_) {
+                }
+            }
             this.contractSigned = true;
             this.saveDraft();
-            this.showToast('Komitmen Anti-Panik berhasil disahkan.');
+            this.showToast('Komitmen Anti-Panik berhasil disahkan dan siap dicetak di Blueprint A4.');
         },
 
         async saveBlueprintToServer() {

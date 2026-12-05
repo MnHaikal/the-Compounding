@@ -112,6 +112,23 @@
                         <button type="button" @click="monthlyBudget = 3000000" class="wealth-chip num-tabular">Rp 3 jt</button>
                     </div>
                 </div>
+
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-600">Cek Kesiapan Dasar Sebelum Mulai</p>
+                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" x-model="hasHighInterestDebt" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#DC2626] focus:ring-[#DC2626]">
+                        <span>Masih punya utang konsumtif berbunga tinggi (&gt;15%/thn, mis. pinjol/kartu kredit)</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" x-model="hasStarterEmergency" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#059669] focus:ring-[#059669]">
+                        <span>Sudah punya dana darurat awal minimal 1–3 bulan pengeluaran</span>
+                    </label>
+                    <div class="rounded-md border px-3 py-2 text-xs leading-relaxed"
+                         :class="readinessStatus.tone === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : (readinessStatus.tone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]')">
+                        <p class="font-semibold" x-text="readinessStatus.badge"></p>
+                        <p class="mt-0.5 text-slate-700" x-text="readinessStatus.message"></p>
+                    </div>
+                </div>
             </div>
 
             <div class="wealth-subpanel p-4 space-y-4">

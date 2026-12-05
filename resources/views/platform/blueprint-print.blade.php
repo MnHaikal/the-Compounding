@@ -123,11 +123,12 @@
                         "Saya berjanji pada diri sendiri dan keluarga untuk tidak menjual aset produktif karena kepanikan krisis pasar, menjauhi janji imbal hasil &gt;1%/bulan tanpa risiko, serta konsisten menabung sesuai pembagian keranjang aset ini."
                     </p>
                 </div>
-                <div class="text-right shrink-0 border-l border-slate-300 pl-4">
+                <div class="text-right shrink-0 border-l border-slate-300 pl-4 min-w-[160px]">
                     <p class="text-[10px] uppercase font-semibold text-slate-500">Status</p>
                     <p class="text-xs font-bold {{ $signed ? 'text-[#059669]' : 'text-[#D97706]' }}">
                         {{ $signed ? 'DISAHKAN' : 'SIMULASI' }}
                     </p>
+                    <img id="printed-signature-img" alt="Tanda tangan komitmen pribadi" class="hidden ml-auto mt-1 h-12 w-auto object-contain">
                     <p class="mt-1 font-medium text-xs text-slate-900">{{ $signerName }}</p>
                     @if ($signedAt)
                         <p class="text-[10px] text-slate-500">{{ $signedAt }}</p>
@@ -145,6 +146,18 @@
         document.getElementById('print-blueprint-btn')?.addEventListener('click', function () {
             window.print();
         });
+
+        try {
+            const sigData = sessionStorage.getItem('the_compounding_signature_png');
+            if (sigData && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sigData)) {
+                const img = document.getElementById('printed-signature-img');
+                if (img) {
+                    img.src = sigData;
+                    img.classList.remove('hidden');
+                }
+            }
+        } catch (_) {
+        }
     </script>
 </body>
 </html>

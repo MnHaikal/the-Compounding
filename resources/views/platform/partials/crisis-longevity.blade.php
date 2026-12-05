@@ -71,7 +71,7 @@
 
             <div class="grid grid-cols-3 gap-2">
                 <template x-for="(crisis, idx) in historicalCrises" :key="crisis.id">
-                    <button type="button" @click="selectedCrisisIndex = idx"
+                    <button type="button" @click="selectCrisisPeriod(idx)"
                             class="h-11 rounded-lg border text-sm font-semibold transition"
                             :class="selectedCrisisIndex === idx ? 'border-[#0F3D3E] bg-[#0F3D3E] text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'"
                             x-text="crisis.period_year"></button>
@@ -82,24 +82,32 @@
                 <div class="wealth-subpanel p-4 space-y-2.5">
                     <p class="text-sm font-bold text-slate-900" x-text="activeCrisis.crisis_name"></p>
                     <p class="text-xs font-medium text-[#DC2626] num-tabular" x-text="`Penurunan Terdalam: -${activeCrisis.ihsg_max_drawdown_pct}% • Pulih dalam ${activeCrisis.recovery_duration_months} bulan`"></p>
-                    <p class="text-sm text-slate-700 leading-relaxed" x-text="activeCrisis.lesson_learned"></p>
+                    <p class="text-xs text-slate-600 leading-relaxed" x-text="activeCrisis.context_data.macro_context"></p>
                 </div>
             </template>
 
-            <div class="space-y-2">
-                <p class="text-sm font-medium text-slate-800">Pilih Sikap Saat Krisis:</p>
+            <div class="rounded-lg border border-slate-200 bg-white p-4 space-y-2.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Simulasi Keputusan Saat Pasar Anjlok</p>
+                <p class="text-sm font-medium text-slate-800">Bayangkan portofoliomu merah tajam saat krisis ini. Apa tindakanmu?</p>
                 <div class="grid grid-cols-1 gap-2">
-                    <button type="button" @click="crisisStrategy = 'stay_dca'"
+                    <button type="button" @click="chooseCrisisReaction('stay_dca')"
                             class="h-11 rounded-lg border px-3 text-sm font-semibold transition text-left"
-                            :class="crisisStrategy === 'stay_dca' ? 'border-[#059669] bg-[#ecfdf5] text-[#065f46]' : 'border-slate-300 bg-white text-slate-700'">
-                        Bertahan &amp; Tetap Menabung Rutin
+                            :class="crisisChoiceMade && crisisStrategy === 'stay_dca' ? 'border-[#059669] bg-[#ecfdf5] text-[#065f46]' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'">
+                        Tetap Tenang &amp; Teruskan Cicilan (DCA)
                     </button>
-                    <button type="button" @click="crisisStrategy = 'panic_sell'"
+                    <button type="button" @click="chooseCrisisReaction('panic_sell')"
                             class="h-11 rounded-lg border px-3 text-sm font-semibold transition text-left"
-                            :class="crisisStrategy === 'panic_sell' ? 'border-[#DC2626] bg-red-50 text-[#DC2626]' : 'border-slate-300 bg-white text-slate-700'">
-                        Bandingkan Jika Panik Jual di Dasar
+                            :class="crisisChoiceMade && crisisStrategy === 'panic_sell' ? 'border-[#DC2626] bg-red-50 text-[#DC2626]' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'">
+                        Jual Semua Sekarang Agar Tidak Rugi Lebih Dalam
                     </button>
                 </div>
+                <template x-if="crisisChoiceMade && activeCrisis">
+                    <div class="rounded-md border p-3 text-xs leading-relaxed"
+                         :class="crisisStrategy === 'stay_dca' ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
+                        <p class="font-bold" x-text="crisisStrategy === 'stay_dca' ? 'Keputusan Tepat: Kamu Memetik Diskon Krisis' : 'Jebakan Panik: Rugi Permanen Terkunci'"></p>
+                        <p class="mt-1 text-slate-700" x-text="activeCrisis.lesson_learned"></p>
+                    </div>
+                </template>
             </div>
         </div>
 

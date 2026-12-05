@@ -257,6 +257,25 @@
                     </div>
                 </div>
 
+                <div class="wealth-subpanel p-3.5 space-y-2" x-show="emotionalAuditStats.total > 0">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                        <span>Audit Emosi Setoran</span>
+                        <span class="num-tabular text-[#059669]" x-text="`${emotionalAuditStats.tenangPct}% Tenang`"></span>
+                    </div>
+                    <div class="flex h-3 w-full overflow-hidden rounded border border-slate-200">
+                        <div class="bg-[#059669]" :style="`width: ${emotionalAuditStats.tenangPct}%`" title="Tenang"></div>
+                        <div class="bg-[#D97706]" :style="`width: ${emotionalAuditStats.cemasPct}%`" title="Cemas"></div>
+                        <div class="bg-slate-400" :style="`width: ${emotionalAuditStats.serakahPct}%`" title="Serakah"></div>
+                        <div class="bg-[#DC2626]" :style="`width: ${emotionalAuditStats.fomoPct}%`" title="FOMO"></div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 num-tabular">
+                        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-[#059669]"></span>Tenang (<span x-text="emotionalAuditStats.counts.Tenang"></span>)</span>
+                        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-[#D97706]"></span>Cemas (<span x-text="emotionalAuditStats.counts.Cemas"></span>)</span>
+                        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-slate-400"></span>Serakah (<span x-text="emotionalAuditStats.counts.Serakah"></span>)</span>
+                        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-[#DC2626]"></span>FOMO (<span x-text="emotionalAuditStats.counts.FOMO"></span>)</span>
+                    </div>
+                </div>
+
                 <div class="wealth-subpanel p-4 space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
