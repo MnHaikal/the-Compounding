@@ -16,7 +16,7 @@ class LiteracyAssessmentController extends Controller
     public function submit(SubmitLiteracyQuizRequest $request): JsonResponse
     {
         $validated = $request->validated();
-        $result = $this->literacyService->evaluate($validated['answers']);
+        $result = $this->literacyService->evaluate($validated['answers'], $validated['stage']);
         $user = $request->user();
         $sessionId = $request->session()->getId();
 

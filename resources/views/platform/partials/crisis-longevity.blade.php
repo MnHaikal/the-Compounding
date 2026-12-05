@@ -41,6 +41,11 @@
                     <span class="num-tabular font-bold text-[#DC2626]" x-text="`-${hastyLossAversionDragPct}% / thn`"></span>
                 </div>
                 <input id="pat-drag" type="range" min="1" max="10" step="0.5" x-model.number="hastyLossAversionDragPct" class="range-slider">
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                    <button type="button" @click="hastyLossAversionDragPct = 6.0" class="wealth-chip text-xs">Pemula Panikan (-6%)</button>
+                    <button type="button" @click="hastyLossAversionDragPct = 4.5" class="wealth-chip text-xs">Menengah (-4,5%)</button>
+                    <button type="button" @click="hastyLossAversionDragPct = 2.5" class="wealth-chip text-xs">Terlatih (-2,5%)</button>
+                </div>
             </div>
 
             <div class="wealth-subpanel p-4 space-y-2 text-sm num-tabular">
@@ -66,7 +71,7 @@
         <div class="lg:col-span-4 wealth-panel p-6 space-y-5">
             <div>
                 <h3 class="font-serif text-xl font-semibold text-slate-900">Mesin Waktu Krisis IHSG</h3>
-                <p class="mt-1 text-sm text-slate-600">Pilih krisis besar Indonesia dan uji apa yang terjadi jika kamu bertahan menabung vs. panik menjual.</p>
+                <p class="mt-1 text-sm text-slate-600">IHSG = indeks rata-rata harga saham di Bursa Efek Indonesia. Pilih krisis besar dan uji sikapmu saat pasar anjlok.</p>
             </div>
 
             <div class="grid grid-cols-3 gap-2">

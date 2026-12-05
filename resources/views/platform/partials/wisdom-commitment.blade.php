@@ -106,7 +106,7 @@
         </template>
 
         <div x-show="quizActiveTab === 'pre'" class="space-y-4">
-            <template x-for="(q, idx) in quizQuestions" :key="`pre_${q.id}`">
+            <template x-for="(q, idx) in preQuizQuestions" :key="`pre_${q.id}`">
                 <div class="wealth-subpanel p-4">
                     <p class="text-base font-medium text-slate-900"><span class="num-tabular font-bold text-[#0F3D3E] mr-1.5" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
                     <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -136,7 +136,7 @@
         </div>
 
         <div x-show="quizActiveTab === 'post'" class="space-y-4">
-            <template x-for="(q, idx) in quizQuestions" :key="`post_${q.id}`">
+            <template x-for="(q, idx) in postQuizQuestions" :key="`post_${q.id}`">
                 <div class="wealth-subpanel p-4">
                     <p class="text-base font-medium text-slate-900"><span class="num-tabular font-bold text-[#0F3D3E] mr-1.5" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
                     <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -342,6 +342,28 @@
                     </div>
                 </div>
             @endauth
+        </div>
+    </div>
+
+    <div class="wealth-panel p-6 space-y-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Langkah Praktis Setelah Mencetak Peta Finansial</p>
+            <h3 class="mt-1 font-serif text-xl font-semibold text-slate-900">3 Cara Aman Memulai di Jalur Resmi Berizin OJK</h3>
+            <p class="mt-1 text-sm text-slate-600">Platform ini tidak mempromosikan aplikasi atau kode saham tertentu. Gunakan panduan netral berikut untuk memulai dengan aman:</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+            <div class="wealth-subpanel p-4 space-y-1">
+                <p class="font-semibold text-slate-900">1. Cek Legalitas OJK</p>
+                <p class="leading-relaxed">Pastikan aplikasi reksa dana (APERD) atau sekuritas saham yang kamu pilih terdaftar dan diawasi oleh OJK, bukan grup pesan instan.</p>
+            </div>
+            <div class="wealth-subpanel p-4 space-y-1">
+                <p class="font-semibold text-slate-900">2. Pisahkan Dana Darurat &amp; SBN</p>
+                <p class="leading-relaxed">Tempatkan dana darurat di Reksa Dana Pasar Uang (RDPU), dan beli SBN Ritel hanya melalui mitra distribusi resmi Kementerian Keuangan RI.</p>
+            </div>
+            <div class="wealth-subpanel p-4 space-y-1">
+                <p class="font-semibold text-slate-900">3. Jalankan Otomatis Saat Gajian</p>
+                <p class="leading-relaxed">Sisihkan porsi investasi di awal bulan sesuai Blueprint A4 milikmu, lalu catat di Pelacak Kebiasaan agar terhindar dari transaksi emosional.</p>
+            </div>
         </div>
     </div>
 </section>

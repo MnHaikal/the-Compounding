@@ -87,12 +87,13 @@
 
         <section class="grid grid-cols-2 gap-4">
             <div class="rounded-lg border border-slate-200 p-4 space-y-2">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Proyeksi Pertumbuhan ({{ $horizonYears }} Tahun)</h2>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Proyeksi Pertumbuhan ({{ $horizonYears }} Thn &bull; Step-Up {{ $stepUpRatePct }}%/thn &bull; {{ number_format($activeReturnPct, 1, ',', '.') }}% p.a.)</h2>
                 <div class="space-y-1.5 text-xs">
                     <div class="flex justify-between"><span class="text-slate-600">Target Dana Tujuan:</span><strong class="num-tabular">Rp{{ number_format($targetFutureValue, 0, ',', '.') }}</strong></div>
                     <div class="flex justify-between"><span class="text-slate-600">Uang Modal Sendiri:</span><strong class="num-tabular">Rp{{ number_format($totalPrincipal, 0, ',', '.') }}</strong></div>
                     <div class="flex justify-between"><span class="text-slate-600">Hasil Investasi Akhir:</span><strong class="num-tabular text-[#059669]">Rp{{ number_format($projectedNominal, 0, ',', '.') }}</strong></div>
                     <div class="flex justify-between"><span class="text-slate-600">Nilai Asli Setelah Inflasi (3,5%):</span><strong class="num-tabular text-[#DC2626]">Rp{{ number_format($realPurchasingPower, 0, ',', '.') }}</strong></div>
+                    <div class="flex justify-between border-t border-slate-200 pt-1"><span class="text-slate-600">Gaji Pensiun Aman (4%/thn):</span><strong class="num-tabular text-[#0F3D3E]">Rp{{ number_format($safeMonthlyIncomeReal, 0, ',', '.') }}/bln</strong></div>
                 </div>
             </div>
 
@@ -128,7 +129,11 @@
                     <p class="text-xs font-bold {{ $signed ? 'text-[#059669]' : 'text-[#D97706]' }}">
                         {{ $signed ? 'DISAHKAN' : 'SIMULASI' }}
                     </p>
-                    <img id="printed-signature-img" alt="Tanda tangan komitmen pribadi" class="hidden ml-auto mt-1 h-12 w-auto object-contain">
+                    @if (! empty($signatureData) && preg_match('/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/', $signatureData))
+                        <img src="{{ $signatureData }}" alt="Tanda tangan komitmen pribadi" class="ml-auto mt-1 h-12 w-auto object-contain">
+                    @else
+                        <img id="printed-signature-img" alt="Tanda tangan komitmen pribadi" class="hidden ml-auto mt-1 h-12 w-auto object-contain">
+                    @endif
                     <p class="mt-1 font-medium text-xs text-slate-900">{{ $signerName }}</p>
                     @if ($signedAt)
                         <p class="text-[10px] text-slate-500">{{ $signedAt }}</p>

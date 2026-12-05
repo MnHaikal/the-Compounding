@@ -82,6 +82,26 @@
                 </p>
             </div>
 
+            <div class="wealth-subpanel p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Bingung Cari Nilai Wajar? Hitung Cepat (EPS &times; PER Wajar)</p>
+                    <span class="num-tabular text-xs font-bold text-slate-900" x-text="`Estimasi = ${formatIDR(estimatedFairValue)}`"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+                    <div>
+                        <label for="est-eps" class="block text-xs font-medium text-slate-700 mb-1">Laba Bersih per Lembar / EPS (Rp)</label>
+                        <input id="est-eps" type="number" min="1" step="10" x-model.number="estEps" class="wealth-input num-tabular text-sm">
+                    </div>
+                    <div>
+                        <label for="est-per" class="block text-xs font-medium text-slate-700 mb-1">Kelipatan Wajar / PER (x)</label>
+                        <input id="est-per" type="number" min="1" max="30" step="1" x-model.number="estFairPer" class="wealth-input num-tabular text-sm">
+                    </div>
+                    <button type="button" @click="applyEstimatedFairValue()" class="wealth-btn-secondary w-full text-xs">
+                        Pakai Nilai Wajar Ini
+                    </button>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label for="mos-fair" class="block text-sm font-medium text-slate-800 mb-1.5">Nilai Wajar Bisnis (Rp)</label>

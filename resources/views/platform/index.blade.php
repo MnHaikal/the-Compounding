@@ -35,7 +35,8 @@
             'market_price_peak' => $v->market_price_peak,
             'financial_outcome_metrics' => $v->financial_outcome_metrics,
         ])->values(),
-        'quizQuestions' => $quizQuestions,
+        'preQuizQuestions' => $preQuizQuestions,
+        'postQuizQuestions' => $postQuizQuestions,
         'pojkDisclaimer' => $pojkDisclaimer,
         'isAuthenticated' => auth()->check(),
         'userName' => auth()->user()?->name ?? '',
@@ -61,9 +62,12 @@
             'profile_age' => $b->profile_age,
             'burden_category' => $b->burden_category->value,
             'burden_label' => $b->burden_category->shortLabel(),
+            'purpose_goal' => $b->purpose_goal ?? 'pensiun',
             'monthly_budget' => $b->monthly_budget,
             'target_future_value' => $b->target_future_value,
             'target_horizon_years' => $b->target_horizon_years,
+            'step_up_rate_pct' => $b->step_up_rate_pct ?? 0,
+            'expected_return_pct' => $b->expected_return_pct,
             'allocation_cash_pct' => $b->allocation_cash_pct,
             'allocation_fixed_pct' => $b->allocation_fixed_pct,
             'allocation_equity_pct' => $b->allocation_equity_pct,
@@ -124,7 +128,7 @@
         </div>
 
         <div x-show="showPreTestDrawer" x-transition class="border-t border-slate-200 pt-5 space-y-4">
-            <template x-for="(q, idx) in quizQuestions" :key="`top_pre_${q.id}`">
+            <template x-for="(q, idx) in preQuizQuestions" :key="`top_pre_${q.id}`">
                 <div class="wealth-subpanel p-4 space-y-2.5">
                     <p class="text-base font-medium text-slate-900"><span class="num-tabular font-bold text-[#0F3D3E] mr-1.5" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">

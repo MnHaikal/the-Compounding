@@ -83,11 +83,17 @@
 
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <label for="calc-return" class="text-sm font-medium text-slate-800">Perkiraan Hasil Investasi per Tahun</label>
+                        <label for="calc-return" class="text-sm font-medium text-slate-800">Perkiraan Hasil Investasi per Tahun (CAGR)</label>
                         <span class="num-tabular text-sm font-bold" :class="expectedReturnPct > 15 ? 'text-[#DC2626]' : 'text-[#059669]'" x-text="`${Number(expectedReturnPct).toFixed(1).replace('.', ',')}% / thn`"></span>
                     </div>
-                    <p class="mb-2 text-xs text-slate-500">Acuan historis 20 tahun Indonesia: RDPU ~5%, SBN ~6,4%, Emas ~8,2%, Indeks Saham ~11,5%.</p>
+                    <p class="mb-2 text-xs text-slate-500">CAGR = rata-rata pertumbuhan majemuk per tahun. Data 20 tahun BEI: RDPU 5,15%, SBN 6,4%, Emas 8,25%, Indeks 11,5%.</p>
                     <input id="calc-return" type="range" min="3" max="25" step="0.5" x-model.number="expectedReturnPct" class="range-slider">
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                        <button type="button" @click="expectedReturnPct = 5.15" class="wealth-chip num-tabular text-xs">RDPU 5,2%</button>
+                        <button type="button" @click="expectedReturnPct = 6.4" class="wealth-chip num-tabular text-xs">SBN 6,4%</button>
+                        <button type="button" @click="expectedReturnPct = 8.25" class="wealth-chip num-tabular text-xs">Emas 8,3%</button>
+                        <button type="button" @click="expectedReturnPct = 11.5" class="wealth-chip num-tabular text-xs">Indeks 11,5%</button>
+                    </div>
                 </div>
 
                 <div>
@@ -292,9 +298,43 @@
         </div>
     </div>
 
-    <div class="flex justify-end" x-show="plannerMode === 'forward'">
+    <div class="flex flex-wrap items-center justify-between gap-3" x-show="plannerMode === 'forward'">
+        <button type="button" @click="showHistoricalTable = !showHistoricalTable" class="wealth-btn-secondary">
+            <span x-text="showHistoricalTable ? 'Tutup Tabel Sumber Data 20 Tahun' : 'Lihat Transparansi Sumber Data Historis 20 Tahun (Termasuk Emas)'"></span>
+        </button>
         <button type="button" @click="setModule('antifomo')" class="wealth-btn-primary">
             Lanjut ke Langkah 3: Anti-FOMO &amp; Uji Harga Wajar &rarr;
         </button>
+    </div>
+
+    <div x-show="showHistoricalTable" x-transition class="wealth-panel p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h3 class="font-serif text-xl font-semibold text-slate-900">Referensi Imbal Hasil Historis Terkurasi (Data 20 Tahun)</h3>
+                <p class="text-xs text-slate-600">Seluruh perhitungan berjalan lokal menggunakan data historis berikut tanpa ketergantungan API pihak ketiga. Emas Batangan dapat dipakai sebagai pelindung inflasi opsional (5%–10%).</p>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead>
+                    <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                        <th class="py-2 pr-3">Kelas Aset</th>
+                        <th class="py-2 px-3">Rentang Historis (p.a.)</th>
+                        <th class="py-2 px-3">Risiko</th>
+                        <th class="py-2 pl-3">Basis Rujukan Terverifikasi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <template x-for="asset in assetClasses" :key="asset.code">
+                        <tr>
+                            <td class="py-2.5 pr-3 font-semibold text-slate-900" x-text="asset.name"></td>
+                            <td class="py-2.5 px-3 num-tabular font-bold text-[#059669]" x-text="`${asset.historical_return_min.toFixed(1)}% – ${asset.historical_return_max.toFixed(1)}%`"></td>
+                            <td class="py-2.5 px-3 text-xs font-semibold text-slate-700" x-text="asset.volatility_level"></td>
+                            <td class="py-2.5 pl-3 text-xs text-slate-600" x-text="asset.historical_basis"></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
     </div>
 </section>

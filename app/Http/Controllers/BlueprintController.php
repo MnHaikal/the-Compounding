@@ -24,7 +24,10 @@ class BlueprintController extends Controller
         $allocation = $this->allocationService->calculate(
             (int) $validated['profile_age'],
             $burden,
-            (float) $validated['monthly_budget']
+            (float) $validated['monthly_budget'],
+            $validated['purpose_goal'],
+            (bool) $validated['has_high_interest_debt'],
+            (bool) $validated['has_starter_emergency']
         );
 
         $signed = (bool) $validated['behavioral_contract_signed'];
@@ -34,14 +37,20 @@ class BlueprintController extends Controller
             'blueprint_label' => $validated['blueprint_label'],
             'profile_age' => (int) $validated['profile_age'],
             'burden_category' => $burden,
+            'purpose_goal' => $validated['purpose_goal'],
+            'has_high_interest_debt' => (bool) $validated['has_high_interest_debt'],
+            'has_starter_emergency' => (bool) $validated['has_starter_emergency'],
             'monthly_budget' => (float) $validated['monthly_budget'],
             'target_future_value' => (float) $validated['target_future_value'],
             'target_horizon_years' => (int) $validated['target_horizon_years'],
+            'step_up_rate_pct' => (float) $validated['step_up_rate_pct'],
+            'expected_return_pct' => (float) $validated['expected_return_pct'],
             'allocation_cash_pct' => $allocation['cash_pct'],
             'allocation_fixed_pct' => $allocation['fixed_pct'],
             'allocation_equity_pct' => $allocation['equity_pct'],
             'behavioral_contract_signed' => $signed,
             'contract_signer_name' => $signed ? $validated['contract_signer_name'] : null,
+            'contract_signature_data' => $signed ? ($validated['contract_signature_data'] ?? null) : null,
             'contract_signed_at' => $signed ? now() : null,
         ]);
 
@@ -53,9 +62,12 @@ class BlueprintController extends Controller
                 'profile_age' => $blueprint->profile_age,
                 'burden_category' => $blueprint->burden_category->value,
                 'burden_label' => $blueprint->burden_category->shortLabel(),
+                'purpose_goal' => $blueprint->purpose_goal,
                 'monthly_budget' => $blueprint->monthly_budget,
                 'target_future_value' => $blueprint->target_future_value,
                 'target_horizon_years' => $blueprint->target_horizon_years,
+                'step_up_rate_pct' => $blueprint->step_up_rate_pct,
+                'expected_return_pct' => $blueprint->expected_return_pct,
                 'allocation_cash_pct' => $blueprint->allocation_cash_pct,
                 'allocation_fixed_pct' => $blueprint->allocation_fixed_pct,
                 'allocation_equity_pct' => $blueprint->allocation_equity_pct,

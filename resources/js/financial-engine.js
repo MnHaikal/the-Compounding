@@ -82,7 +82,8 @@ export function compoundingEngine(passedConfig) {
         assetClasses: config.assetClasses || [],
         historicalCrises: config.historicalCrises || [],
         valuationCases: config.valuationCases || [],
-        quizQuestions: config.quizQuestions || [],
+        preQuizQuestions: config.preQuizQuestions || [],
+        postQuizQuestions: config.postQuizQuestions || [],
         pojkDisclaimer: config.pojkDisclaimer || '',
         isAuthenticated: Boolean(config.isAuthenticated),
         userName: config.userName || '',
@@ -124,7 +125,10 @@ export function compoundingEngine(passedConfig) {
         mosFairValue: 5800,
         mosBuyPrice: 3950,
         mosDownsidePrice: 3300,
+        estEps: 480,
+        estFairPer: 12,
         selectedCasePair: 0,
+        showHistoricalTable: false,
 
         redFlagReturnPct: 3.0,
         redFlagPeriod: 'monthly',
@@ -149,6 +153,7 @@ export function compoundingEngine(passedConfig) {
 
         contractSigned: false,
         contractSignerName: config.userName || '',
+        contractSignatureData: null,
         hasCanvasSignature: false,
         isDrawingSignature: false,
 
@@ -191,6 +196,8 @@ export function compoundingEngine(passedConfig) {
             this.$watch('age', () => this.onProfileOrSimChange());
             this.$watch('burdenCategory', () => this.onProfileOrSimChange());
             this.$watch('purposeGoal', () => this.onProfileOrSimChange());
+            this.$watch('hasHighInterestDebt', () => this.onProfileOrSimChange());
+            this.$watch('hasStarterEmergency', () => this.onProfileOrSimChange());
             this.$watch('monthlyBudget', () => this.onProfileOrSimChange());
             this.$watch('horizonYears', () => this.onProfileOrSimChange());
             this.$watch('stepUpRatePct', () => this.onProfileOrSimChange());
@@ -385,72 +392,110 @@ export function compoundingEngine(passedConfig) {
             let emergencyMonths = 6;
             let rationale = '';
 
-            if (burden === 2) {
-                if (catchUpMode) {
-                    cash = 25;
-                    fixed = 45;
-                    equity = 30;
-                    modeLabel = 'Sabuk Pengaman + Catch-Up';
-                    rationale = 'Karena menopang dua generasi sekaligus menjelang pensiun, 70% uang ditempatkan di keranjang aman (RDPU & SBN) agar tidak terganggu kebutuhan mendadak keluarga, sementara 30% di saham dividen stabil.';
-                } else {
-                    cash = 22;
-                    fixed = 45;
-                    equity = 33;
-                    modeLabel = 'Sabuk Pengaman Sandwich';
-                    rationale = 'Kewajiban anak dan orang tua membuatmu butuh bantalan tunai 22% dan SBN 45% supaya tidak terpaksa menjual aset saham saat ada pengeluaran darurat keluarga.';
-                }
-                emergencyMonths = 12;
-                personaLabel = 'Sandwich Generation';
-            } else if (catchUpMode) {
-                if (burden === 1) {
-                    cash = 20;
-                    fixed = 48;
-                    equity = 32;
-                    emergencyMonths = 9;
-                } else {
-                    cash = 15;
-                    fixed = 47;
-                    equity = 38;
-                    emergencyMonths = 6;
-                }
-                modeLabel = 'Mode Kejar Target Aman (40+)';
-                rationale = 'Di usia 40+ tahun, waktu pemulihan jika pasar turun lebih singkat. Strategi mengutamakan perlindungan modal (62%–68% di RDPU & SBN) dan mengejar target lewat kenaikan tabungan rutin, bukan spekulasi.';
-                personaLabel = 'Pekerja Usia Matang';
-            } else if (age <= 25) {
-                if (burden === 1) {
-                    cash = 10;
-                    fixed = 20;
-                    equity = 70;
-                    emergencyMonths = 6;
-                } else {
-                    cash = 5;
-                    fixed = 20;
-                    equity = 75;
-                    emergencyMonths = 4;
-                }
-                modeLabel = 'Memenangkan Waktu (Usia Muda)';
-                rationale = 'Dengan waktu 30+ tahun sebelum usia 56, kamu punya keunggulan terbesar. Porsi ekuitas 70%–75% memaksimalkan pertumbuhan jangka panjang tanpa khawatir gejolak jangka pendek.';
-                personaLabel = 'Usia Muda (17–25 Tahun)';
+            if (this.hasHighInterestDebt) {
+                cash = 80;
+                fixed = 20;
+                equity = 0;
+                emergencyMonths = 6;
+                modeLabel = 'Mode Prioritas Pelunasan Utang';
+                personaLabel = 'Fokus Pemulihan Arus Kas';
+                rationale = 'Karena masih ada utang konsumtif berbunga >15%/tahun, porsi saham ditahan ke 0%. Fokuskan 80% arus kas ke dana likuid untuk mempercepat pelunasan utang dan 20% cadangan aman, karena bunga utangmu lebih tinggi daripada rata-rata imbal hasil saham.';
+            } else if (this.purposeGoal === 'rumah') {
+                cash = this.hasStarterEmergency ? 35 : 50;
+                fixed = this.hasStarterEmergency ? 45 : 35;
+                equity = this.hasStarterEmergency ? 20 : 15;
+                emergencyMonths = burden === 2 ? 12 : 6;
+                modeLabel = 'Proteksi DP Rumah (Horison Pendek 3–5 Thn)';
+                personaLabel = 'Perencana Pembelian Aset Rumah';
+                rationale = 'Dana pembelian rumah dalam 3–5 tahun tidak boleh terpapar gejolak pasar saham secara dominan. Mayoritas dana (80%–85%) diamankan di RDPU dan SBN Ritel agar nilai DP tetap utuh saat dibutuhkan.';
             } else {
-                if (burden === 1) {
-                    cash = 15;
-                    fixed = 35;
-                    equity = 50;
-                    emergencyMonths = 8;
-                    modeLabel = 'Seimbang Keluarga Muda';
-                    rationale = 'Porsi seimbang 50% aset pertumbuhan dan 50% aset aman membantu menjaga kebutuhan rumah tangga sambil tetap membangun dana masa depan.';
+                if (burden === 2) {
+                    if (catchUpMode) {
+                        cash = 25;
+                        fixed = 45;
+                        equity = 30;
+                        modeLabel = 'Sabuk Pengaman + Catch-Up';
+                        rationale = 'Karena menopang dua generasi sekaligus menjelang pensiun, 70% uang ditempatkan di keranjang aman (RDPU & SBN) agar tidak terganggu kebutuhan mendadak keluarga, sementara 30% di saham dividen stabil.';
+                    } else {
+                        cash = 22;
+                        fixed = 45;
+                        equity = 33;
+                        modeLabel = 'Sabuk Pengaman Sandwich';
+                        rationale = 'Kewajiban anak dan orang tua membuatmu butuh bantalan tunai 22% dan SBN 45% supaya tidak terpaksa menjual aset saham saat ada pengeluaran darurat keluarga.';
+                    }
+                    emergencyMonths = 12;
+                    personaLabel = 'Sandwich Generation';
+                } else if (catchUpMode) {
+                    if (burden === 1) {
+                        cash = 20;
+                        fixed = 48;
+                        equity = 32;
+                        emergencyMonths = 9;
+                    } else {
+                        cash = 15;
+                        fixed = 47;
+                        equity = 38;
+                        emergencyMonths = 6;
+                    }
+                    modeLabel = 'Mode Kejar Target Aman (40+)';
+                    rationale = 'Di usia 40+ tahun, waktu pemulihan jika pasar turun lebih singkat. Strategi mengutamakan perlindungan modal (62%–68% di RDPU & SBN) dan mengejar target lewat kenaikan tabungan rutin, bukan spekulasi.';
+                    personaLabel = 'Pekerja Usia Matang';
+                } else if (age <= 25) {
+                    if (burden === 1) {
+                        cash = 10;
+                        fixed = 20;
+                        equity = 70;
+                        emergencyMonths = 6;
+                    } else {
+                        cash = 5;
+                        fixed = 20;
+                        equity = 75;
+                        emergencyMonths = 4;
+                    }
+                    modeLabel = 'Memenangkan Waktu (Usia Muda)';
+                    rationale = 'Dengan waktu 30+ tahun sebelum usia 56, kamu punya keunggulan terbesar. Porsi ekuitas 70%–75% memaksimalkan pertumbuhan jangka panjang tanpa khawatir gejolak jangka pendek.';
+                    personaLabel = 'Usia Muda (17–25 Tahun)';
                 } else {
-                    cash = 10;
-                    fixed = 25;
-                    equity = 65;
-                    emergencyMonths = 6;
-                    modeLabel = 'Pertumbuhan Terukur';
-                    rationale = 'Arus kas yang masih longgar memungkinkan porsi pertumbuhan 65% pada reksa dana indeks atau saham sehat, ditopang 35% cadangan aman.';
+                    if (burden === 1) {
+                        cash = 15;
+                        fixed = 35;
+                        equity = 50;
+                        emergencyMonths = 8;
+                        modeLabel = 'Seimbang Keluarga Muda';
+                        rationale = 'Porsi seimbang 50% aset pertumbuhan dan 50% aset aman membantu menjaga kebutuhan rumah tangga sambil tetap membangun dana masa depan.';
+                    } else {
+                        cash = 10;
+                        fixed = 25;
+                        equity = 65;
+                        emergencyMonths = 6;
+                        modeLabel = 'Pertumbuhan Terukur';
+                        rationale = 'Arus kas yang masih longgar memungkinkan porsi pertumbuhan 65% pada reksa dana indeks atau saham sehat, ditopang 35% cadangan aman.';
+                    }
+                    personaLabel = 'Usia Produktif (26–39 Tahun)';
                 }
-                personaLabel = 'Usia Produktif (26–39 Tahun)';
+
+                if (this.purposeGoal === 'pendidikan' && equity > 45) {
+                    const shift = equity - 45;
+                    equity = 45;
+                    fixed += shift;
+                    modeLabel += ' • Dana Pendidikan';
+                    rationale += ' Porsi ekuitas dibatasi maksimal 45% agar dana pendidikan anak tetap terjaga oleh SBN Ritel.';
+                }
+
+                if (!this.hasStarterEmergency && cash < 25) {
+                    const needed = Math.min(20, 25 - cash);
+                    const fromEquity = Math.min(equity, needed);
+                    cash += fromEquity;
+                    equity -= fromEquity;
+                    modeLabel = 'Bangun Dana Darurat Awal';
+                    rationale += ' Karena dana darurat dasar 1–3 bulan belum terkumpul, porsi pasar uang (RDPU) diperbesar terlebih dahulu.';
+                }
             }
 
-            const burdenFactor = burden === 0 ? 1.0 : burden === 1 ? 0.78 : 0.60;
+            let burdenFactor = burden === 0 ? 1.0 : burden === 1 ? 0.78 : 0.60;
+            if (this.hasHighInterestDebt) {
+                burdenFactor *= 0.55;
+            }
             const budgetScore = Math.min(1.0, Math.log10(Math.max(100000, budget) / 100000 + 1) / 2.2);
             const flexibilityRatio = Number(((burdenFactor * 60) + (budgetScore * 40)).toFixed(1));
             const weightedCagr = Number((((cash / 100) * 5.15) + ((fixed / 100) * 6.40) + ((equity / 100) * 11.50)).toFixed(2));
@@ -463,6 +508,7 @@ export function compoundingEngine(passedConfig) {
                 fixedNominal: Math.round((budget * fixed) / 100),
                 equityNominal: Math.round((budget * equity) / 100),
                 catchUpMode,
+                debtPriorityMode: this.hasHighInterestDebt,
                 modeLabel,
                 personaLabel,
                 flexibilityRatio,
@@ -735,6 +781,17 @@ export function compoundingEngine(passedConfig) {
                 trap: traps[idx] || null,
                 compounder: compounders[idx] || null,
             };
+        },
+
+        get estimatedFairValue() {
+            const eps = Math.max(1, Number(this.estEps) || 0);
+            const per = Math.max(1, Number(this.estFairPer) || 1);
+            return Math.round(eps * per);
+        },
+
+        applyEstimatedFairValue() {
+            this.mosFairValue = this.estimatedFairValue;
+            this.showToast(`Estimasi nilai wajar ${formatIDR(this.estimatedFairValue)} diterapkan ke Uji Harga Wajar.`);
         },
 
         loadCaseIntoMos(item) {
@@ -1063,6 +1120,7 @@ export function compoundingEngine(passedConfig) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             this.hasCanvasSignature = false;
             this.contractSigned = false;
+            this.contractSignatureData = null;
             try {
                 sessionStorage.removeItem('the_compounding_signature_png');
             } catch (_) {
@@ -1079,6 +1137,7 @@ export function compoundingEngine(passedConfig) {
                 try {
                     const dataUrl = canvas.toDataURL('image/png');
                     if (dataUrl.startsWith('data:image/png;base64,')) {
+                        this.contractSignatureData = dataUrl;
                         sessionStorage.setItem('the_compounding_signature_png', dataUrl);
                     }
                 } catch (_) {
@@ -1108,11 +1167,17 @@ export function compoundingEngine(passedConfig) {
                         blueprint_label: this.blueprintLabel,
                         profile_age: Number(this.age),
                         burden_category: Number(this.burdenCategory),
+                        purpose_goal: this.purposeGoal,
+                        has_high_interest_debt: Boolean(this.hasHighInterestDebt),
+                        has_starter_emergency: Boolean(this.hasStarterEmergency),
                         monthly_budget: Number(this.monthlyBudget),
                         target_future_value: Number(this.targetFutureValue),
                         target_horizon_years: Number(this.horizonYears),
+                        step_up_rate_pct: Number(this.stepUpRatePct),
+                        expected_return_pct: Number(this.expectedReturnPct),
                         behavioral_contract_signed: Boolean(this.contractSigned),
                         contract_signer_name: this.contractSignerName,
+                        contract_signature_data: this.contractSigned ? this.contractSignatureData : null,
                     }),
                 });
 
@@ -1208,9 +1273,14 @@ export function compoundingEngine(passedConfig) {
             const params = new URLSearchParams({
                 age: String(this.age),
                 burden: String(this.burdenCategory),
+                purpose: this.purposeGoal,
+                has_debt: this.hasHighInterestDebt ? '1' : '0',
+                has_emergency: this.hasStarterEmergency ? '1' : '0',
                 monthly_budget: String(this.monthlyBudget),
                 target_future_value: String(this.targetFutureValue),
                 horizon: String(this.horizonYears),
+                step_up: String(this.stepUpRatePct),
+                expected_return: String(this.expectedReturnPct),
                 signed: this.contractSigned ? '1' : '0',
                 signer_name: this.contractSignerName || 'Investor Mandiri',
                 label: this.blueprintLabel || 'Peta Finansial 1-Halaman',
