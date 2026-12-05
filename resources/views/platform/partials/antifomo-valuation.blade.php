@@ -195,6 +195,12 @@
                 </div>
             </div>
 
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" @click="redFlagReturnPct = 6.4; redFlagPeriod = 'yearly'; redFlagGuaranteed = false; redFlagReferralBonus = false" class="wealth-chip text-xs">Uji: SBN 6,4%/thn</button>
+                <button type="button" @click="redFlagReturnPct = 3; redFlagPeriod = 'monthly'; redFlagGuaranteed = true; redFlagReferralBonus = false" class="wealth-chip text-xs">Uji: Janji 3%/bln</button>
+                <button type="button" @click="redFlagReturnPct = 1; redFlagPeriod = 'daily'; redFlagGuaranteed = true; redFlagReferralBonus = true" class="wealth-chip text-xs">Uji: Bot 1%/hari</button>
+            </div>
+
             <div class="space-y-2.5">
                 <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
                     <input type="checkbox" x-model="redFlagGuaranteed" class="h-4 w-4 rounded border-slate-300 text-[#D97706] focus:ring-[#D97706]">

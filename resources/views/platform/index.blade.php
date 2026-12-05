@@ -110,7 +110,7 @@
 
     @include('platform.partials.hero-profiler')
 
-    <section class="wealth-panel p-5 sm:p-6 space-y-4">
+    <section id="pretest-banner" x-show="showPreTestDrawer || preTestResult" x-transition class="scroll-mt-24 wealth-panel p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
                 <div class="flex items-center gap-2">
@@ -123,7 +123,7 @@
                 <p class="text-sm text-slate-600">Jawab 5 skenario singkat sebelum mencoba kalkulator agar kamu bisa mengukur peningkatan pemahamanmu di akhir nanti.</p>
             </div>
             <button type="button" @click="showPreTestDrawer = !showPreTestDrawer" class="wealth-btn-secondary shrink-0">
-                <span x-text="showPreTestDrawer ? 'Tutup Pertanyaan' : (preTestResult ? 'Lihat Hasil Pre-Test' : 'Mulai 5 Pertanyaan Cepat')"></span>
+                <span x-text="showPreTestDrawer ? 'Tutup Pertanyaan' : 'Buka 5 Pertanyaan Cepat'"></span>
             </button>
         </div>
 
@@ -162,15 +162,15 @@
         </div>
     </section>
 
-    <div id="workspace-nav" class="scroll-mt-20 sticky top-[69px] z-30 wealth-panel p-1.5 shadow-sm">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5">
+    <div id="workspace-nav" class="scroll-mt-24 wealth-panel p-2">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
             <template x-for="mod in modules" :key="mod.id">
                 <button type="button"
                         @click="setModule(mod.id)"
-                        class="flex h-11 items-center gap-2.5 rounded-md px-3 text-left transition"
-                        :class="activeModule === mod.id ? 'bg-[#0F3D3E] text-white' : 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900'">
+                        class="flex h-11 items-center gap-2.5 rounded-lg px-3.5 text-left transition"
+                        :class="activeModule === mod.id ? 'bg-[#0F3D3E] text-white' : 'bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900'">
                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs font-bold num-tabular"
-                          :class="activeModule === mod.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'"
+                          :class="activeModule === mod.id ? 'bg-white/20 text-white' : 'bg-white border border-slate-200 text-slate-700'"
                           x-text="mod.step"></span>
                     <span class="text-xs sm:text-sm font-semibold truncate" x-text="mod.label"></span>
                 </button>
