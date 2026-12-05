@@ -65,20 +65,12 @@
         @yield('content')
     </main>
 
-    <footer class="no-print border-t border-slate-200 bg-white mt-16">
-        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                <div class="md:col-span-8 space-y-2">
-                    <p class="font-serif text-lg font-semibold text-slate-900">The Compounding</p>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Kepatuhan Non-Solicitation OJK: Seluruh proyeksi alokasi kelas aset dan perhitungan pada situs ini bersifat simulasi edukatif berbasis data historis pasar modal Indonesia 20 tahun terakhir. Platform ini tidak merekomendasikan kode saham tertentu dan tidak bertindak sebagai penasihat investasi berbayar maupun perantara pedagang efek.
-                    </p>
-                </div>
-                <div class="md:col-span-4 md:text-right text-sm text-slate-500 space-y-1">
-                    <p class="font-medium text-slate-800">Edukasi Pasar Modal Ritel Indonesia (BEI)</p>
-                    <p>Data Historis Terkurasi 2003–2024</p>
-                </div>
-            </div>
+    <footer class="no-print border-t border-slate-200 bg-white mt-14">
+        <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-slate-500">
+            <p class="max-w-3xl leading-relaxed">
+                <strong class="text-slate-800">The Compounding</strong> &mdash; Simulasi edukatif berbasis data historis 20 tahun BEI (Non-Solicitation OJK). Bukan ajakan membeli kode saham tertentu.
+            </p>
+            <p class="shrink-0 font-medium text-slate-700">Data Terkurasi 2003–2024</p>
         </div>
     </footer>
 </body>

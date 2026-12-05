@@ -98,6 +98,8 @@ export function compoundingEngine(passedConfig) {
         ],
         showPreTestDrawer: false,
 
+        showAllocationDetail: false,
+        showCaseDetail: false,
         age: 24,
         burdenCategory: 0,
         purposeGoal: 'pensiun',
@@ -350,21 +352,21 @@ export function compoundingEngine(passedConfig) {
             if (this.hasHighInterestDebt) {
                 return {
                     tone: 'danger',
-                    badge: 'Lampu Merah • Prioritaskan Pelunasan Utang',
-                    message: 'Bunga utang konsumtif (>15%/thn) lebih besar daripada rata-rata hasil investasi saham. Gunakan arus kas bulanan untuk melunasi utang tersebut terlebih dahulu sebelum berinvestasi agresif.',
+                    badge: 'Lampu Merah • Lunasi Utang Dulu',
+                    message: 'Bunga utang (>15%/thn) lebih besar dari hasil saham. Fokus lunasi utang dulu.',
                 };
             }
             if (!this.hasStarterEmergency) {
                 return {
                     tone: 'warning',
-                    badge: 'Lampu Kuning • Bangun Bantalan Awal Dulu',
-                    message: 'Kumpulkan dana darurat awal 1–3 bulan pengeluaran di keranjang RDPU (Pasar Uang) agar kamu tidak terpaksa menjual investasi saat ada kebutuhan mendadak.',
+                    badge: 'Lampu Kuning • Siapkan Dana Darurat',
+                    message: 'Kumpulkan dana darurat 1–3 bulan di RDPU sebelum berinvestasi agresif.',
                 };
             }
             return {
                 tone: 'safe',
-                badge: 'Lampu Hijau • Siap Berinvestasi Terukur',
-                message: 'Kondisi keuangan dasarmu sehat untuk menjalankan pembagian keranjang aset di bawah ini secara rutin.',
+                badge: 'Lampu Hijau • Siap Berinvestasi',
+                message: 'Pondasi keuangan aman untuk menjalankan pembagian keranjang aset berikut.',
             };
         },
 
@@ -602,21 +604,11 @@ export function compoundingEngine(passedConfig) {
 
         get forwardInsightText() {
             const sim = this.forwardSimulation;
-            const monthlyStr = formatIDR(this.monthlyBudget);
-            const nomStr = formatCompactIDR(sim.finalNominal);
-            const realStr = formatCompactIDR(sim.finalReal);
-            const princStr = formatCompactIDR(sim.finalPrincipal);
+            const targetNote = sim.freedomAge !== null
+                ? (sim.yearsEarlier > 0 ? `Tercapai usia ${sim.freedomAge} thn (${sim.yearsEarlier} thn sebelum pensiun 56).` : `Tercapai di usia ${sim.freedomAge} thn.`)
+                : `Target ${formatCompactIDR(this.targetFutureValue)} belum tercapai dalam ${this.horizonYears} thn.`;
 
-            let freedomNote = `Dengan target ${formatCompactIDR(this.targetFutureValue)}, pertimbangkan menambah porsi tabungan tahunan atau memperpanjang durasi menabung.`;
-            if (sim.freedomAge !== null) {
-                if (sim.yearsEarlier > 0) {
-                    freedomNote = `Kamu berpotensi mencapai target dana di usia ${sim.freedomAge} tahun (${sim.yearsEarlier} tahun lebih awal dari batas pensiun 56 tahun).`;
-                } else {
-                    freedomNote = `Target dana diproyeksikan tercapai pada usia ${sim.freedomAge} tahun.`;
-                }
-            }
-
-            return `Dengan menyisihkan ${monthlyStr}/bulan mulai hari ini selama ${this.horizonYears} tahun (total uang modalmu sendiri ${princStr}), uangmu tumbuh menjadi ${nomStr} — setara daya beli ${realStr} hari ini setelah dipotong inflasi 3,5%/tahun. ${freedomNote}`;
+            return `Modal ${formatCompactIDR(sim.finalPrincipal)} tumbuh menjadi ${formatCompactIDR(sim.finalNominal)} (daya beli ${formatCompactIDR(sim.finalReal)} hari ini). ${targetNote}`;
         },
 
         get reverseGoalResult() {
@@ -653,7 +645,7 @@ export function compoundingEngine(passedConfig) {
 
         get reverseInsightText() {
             const rev = this.reverseGoalResult;
-            return `Untuk mengumpulkan ${formatCompactIDR(this.targetFutureValue)} dalam ${this.reverseYears} tahun, kamu perlu menyisihkan ${formatIDR(rev.requiredMonthly)}/bulan atau sekitar ${formatIDR(rev.requiredDaily)}/hari. Sebesar ${rev.interestSharePct}% dari hasil akhir berasal dari efek bunga berbunga, bukan uang setoranmu sendiri.`;
+            return `Butuh ${formatIDR(rev.requiredMonthly)}/bulan (${formatIDR(rev.requiredDaily)}/hari) selama ${this.reverseYears} tahun. ${rev.interestSharePct}% hasil akhirnya datang dari bunga berbunga.`;
         },
 
         get latteFactorResult() {
@@ -732,7 +724,7 @@ export function compoundingEngine(passedConfig) {
 
         get assetVsLiabilityInsightText() {
             const sim = this.assetVsLiability;
-            return `Membeli ${this.consumptiveName} seharga ${formatIDR(this.consumptiveAmount)} hari ini diperkirakan hanya menyisakan nilai jual ${formatCompactIDR(sim.endLiability)} setelah ${sim.years} tahun. Sebaliknya, jika uang tersebut ditaruh di aset produktif, nilainya berpotensi tumbuh menjadi ${formatCompactIDR(sim.endAsset)} (selisih kekayaan ${formatCompactIDR(sim.wealthGap)}).`;
+            return `Nilai ${this.consumptiveName} tersisa ${formatCompactIDR(sim.endLiability)} dalam ${sim.years} tahun, sedangkan jika diinvestasikan menjadi ${formatCompactIDR(sim.endAsset)} (selisih ${formatCompactIDR(sim.wealthGap)}).`;
         },
 
         get marginOfSafetyResult() {
@@ -816,16 +808,16 @@ export function compoundingEngine(passedConfig) {
 
             let level = 'Wajar / Masuk Akal';
             let status = 'safe';
-            let detail = 'Imbal hasil yang ditawarkan masih berada dalam batas kewajaran instrumen resmi seperti Deposito, SBN, atau Reksa Dana. Tetap pastikan izin OJK lembaga terkait.';
+            let detail = 'Masih sejalan dengan instrumen resmi (Deposito, SBN, Reksa Dana). Pastikan izin OJK.';
 
             if (isPonziAlert) {
                 level = 'Bahaya / Indikasi Skema Ponzi';
                 status = 'danger';
-                detail = `Janji hasil setara ${monthlyEquivalent.toFixed(1).replace('.', ',')}% per bulan (~${annualCompoundPct.toFixed(0)}% per tahun)${this.redFlagGuaranteed ? ' dengan klaim pasti untung tanpa risiko' : ''} mustahil dipertahankan oleh bisnis nyata dan merupakan ciri klasik skema gali lubang tutup lubang.`;
+                detail = `Janji ${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln (~${annualCompoundPct.toFixed(0)}%/thn) tidak realistis secara ekonomi dan berisiko tinggi skema gali lubang tutup lubang.`;
             } else if (monthlyEquivalent > 1.0) {
-                level = 'Risiko Tinggi — Tidak Ada Jaminan Pasti';
+                level = 'Risiko Tinggi — Tanpa Jaminan Pasti';
                 status = 'warning';
-                detail = `Imbal hasil di atas 1% per bulan (${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bulan) hanya bisa terjadi pada aset yang harganya bisa naik-turun tajam dan tidak pernah dijamin pasti cair.`;
+                detail = `Hasil >1%/bln (${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln) hanya mungkin dari aset berfluktuasi tinggi dan tidak pernah dijamin pasti cair.`;
             }
 
             return {
@@ -890,7 +882,7 @@ export function compoundingEngine(passedConfig) {
 
         get patientVsHastyInsightText() {
             const sim = this.patientVsHastyResult;
-            return `Selama ${this.disciplineHorizonYears} tahun dengan setoran ${formatIDR(this.disciplineMonthlyDca)}/bulan, investor sabar berpotensi mengumpulkan ${formatCompactIDR(sim.endPatient)}. Sementara trader yang sering keluar-masuk tergerus biaya broker (0,15% beli + 0,25% jual) dan keputusan emosional hingga hanya tersisa ${formatCompactIDR(sim.endHasty)} — selisih ${formatCompactIDR(sim.wealthDifference)}.`;
+            return `Investor sabar meraih ${formatCompactIDR(sim.endPatient)} vs. trader tergesa-gesa ${formatCompactIDR(sim.endHasty)} — selisih ${formatCompactIDR(sim.wealthDifference)} akibat fee & panik.`;
         },
 
         chooseCrisisReaction(strategy) {
@@ -984,7 +976,7 @@ export function compoundingEngine(passedConfig) {
             const crisis = this.activeCrisis;
             const sim = this.crisisSimulation;
             if (!crisis) return '';
-            return `Pada krisis ${crisis.period_year} (ketika IHSG sempat turun ${crisis.ihsg_max_drawdown_pct}%), total modal ${formatIDR(sim.totalCost)} yang terus disetor rutin berkembang menjadi ${formatIDR(sim.endDca)} saat pasar pulih. Jika panik menjual di dasar krisis, dana hanya tersisa ${formatIDR(sim.endPanic)} (rugi peluang ${formatIDR(sim.recoveryAlpha)}).`;
+            return `Krisis ${crisis.period_year} (-${crisis.ihsg_max_drawdown_pct}%): tetap DCA tumbuh menjadi ${formatIDR(sim.endDca)}, sedangkan panik jual hanya tersisa ${formatIDR(sim.endPanic)} (selisih ${formatIDR(sim.recoveryAlpha)}).`;
         },
 
         get mrMarketAdvice() {
