@@ -14,7 +14,7 @@ return new class extends Migration
             $table->boolean('has_starter_emergency')->default(true)->after('has_high_interest_debt');
             $table->decimal('step_up_rate_pct', 4, 2)->default(0)->after('target_horizon_years');
             $table->decimal('expected_return_pct', 4, 2)->nullable()->after('step_up_rate_pct');
-            $table->text('contract_signature_data')->nullable()->after('contract_signer_name');
+            $table->mediumText('contract_signature_data')->nullable()->after('contract_signer_name');
         });
     }
 
