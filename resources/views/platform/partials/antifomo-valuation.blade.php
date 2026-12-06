@@ -177,9 +177,9 @@
             </div>
 
             <div class="flex flex-wrap gap-1.5">
-                <button type="button" @click="redFlagReturnPct = assetBenchmarks.SBN; redFlagPeriod = 'yearly'; redFlagGuaranteed = false; redFlagReferralBonus = false" class="wealth-chip text-xs" x-text="`SBN ${assetBenchmarks.SBN.toFixed(1).replace('.', ',')}%/thn`"></button>
-                <button type="button" @click="redFlagReturnPct = 3; redFlagPeriod = 'monthly'; redFlagGuaranteed = true; redFlagReferralBonus = false" class="wealth-chip text-xs">Janji 3%/bln</button>
-                <button type="button" @click="redFlagReturnPct = 1; redFlagPeriod = 'daily'; redFlagGuaranteed = true; redFlagReferralBonus = true" class="wealth-chip text-xs">Bot 1%/hari</button>
+                <button type="button" @click="redFlagReturnPct = assetBenchmarks.SBN; redFlagPeriod = 'yearly'; redFlagGuaranteed = false; redFlagReferralBonus = false; redFlagTelegramGroup = false; redFlagNoOjkLicense = false" class="wealth-chip text-xs" x-text="`SBN ${assetBenchmarks.SBN.toFixed(1).replace('.', ',')}%/thn`"></button>
+                <button type="button" @click="redFlagReturnPct = 3; redFlagPeriod = 'monthly'; redFlagGuaranteed = true; redFlagReferralBonus = false; redFlagTelegramGroup = false; redFlagNoOjkLicense = false" class="wealth-chip text-xs">Janji 3%/bln</button>
+                <button type="button" @click="redFlagReturnPct = 1; redFlagPeriod = 'daily'; redFlagGuaranteed = true; redFlagReferralBonus = true; redFlagTelegramGroup = true; redFlagNoOjkLicense = true" class="wealth-chip text-xs">Bot 1%/hari</button>
             </div>
 
             <div class="space-y-2">
@@ -189,20 +189,39 @@
                 </label>
                 <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
                     <input type="checkbox" x-model="redFlagReferralBonus" class="h-4 w-4 rounded border-slate-300 text-[#D97706] focus:ring-[#D97706]">
-                    Ada bonus mengajak teman
+                    Ada bonus mengajak teman (rekrutmen)
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" x-model="redFlagTelegramGroup" class="h-4 w-4 rounded border-slate-300 text-[#DC2626] focus:ring-[#DC2626]">
+                    Titip dana / sinyal lewat grup Telegram atau WA
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" x-model="redFlagNoOjkLicense" class="h-4 w-4 rounded border-slate-300 text-[#DC2626] focus:ring-[#DC2626]">
+                    Tidak punya nomor izin OJK / Bappebti resmi
                 </label>
             </div>
         </div>
 
-        <div class="lg:col-span-6 wealth-panel p-6">
-            <div class="rounded-xl border p-5 space-y-2"
-                 :class="redFlagResult.status === 'danger' ? 'border-red-300 bg-red-50' : (redFlagResult.status === 'warning' ? 'border-amber-300 bg-amber-50' : 'border-emerald-200 bg-[#ecfdf5]')">
-                <div class="flex items-center justify-between text-xs font-bold uppercase">
-                    <span :class="redFlagResult.status === 'danger' ? 'text-[#DC2626]' : (redFlagResult.status === 'warning' ? 'text-[#D97706]' : 'text-[#059669]')">Hasil Evaluasi</span>
-                    <span class="num-tabular text-slate-700" x-text="`~${redFlagResult.monthlyEquivalent}% / bulan`"></span>
+        <div class="lg:col-span-6 space-y-4">
+            <div class="wealth-panel p-6">
+                <div class="rounded-xl border p-5 space-y-2"
+                     :class="redFlagResult.status === 'danger' ? 'border-red-300 bg-red-50' : (redFlagResult.status === 'warning' ? 'border-amber-300 bg-amber-50' : 'border-emerald-200 bg-[#ecfdf5]')">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase">
+                        <span :class="redFlagResult.status === 'danger' ? 'text-[#DC2626]' : (redFlagResult.status === 'warning' ? 'text-[#D97706]' : 'text-[#059669]')">Hasil Evaluasi</span>
+                        <span class="num-tabular text-slate-700" x-text="`~${redFlagResult.monthlyEquivalent}% / bulan`"></span>
+                    </div>
+                    <p class="text-xl font-bold text-slate-900" x-text="redFlagResult.level"></p>
+                    <p class="text-sm text-slate-700 leading-relaxed" x-text="redFlagResult.detail"></p>
                 </div>
-                <p class="text-xl font-bold text-slate-900" x-text="redFlagResult.level"></p>
-                <p class="text-sm text-slate-700 leading-relaxed" x-text="redFlagResult.detail"></p>
+            </div>
+
+            <div class="wealth-panel p-5 space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]">Cek Legalitas 30 Detik (OJK &amp; Satgas PASTI)</p>
+                <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                    <li><strong class="text-slate-800">1. Prinsip 2L:</strong> Pastikan selalu <em>Legal</em> (izin resmi) dan <em>Logis</em> (hasil masuk akal).</li>
+                    <li><strong class="text-slate-800">2. Kontak OJK 157:</strong> Verifikasi nama perusahaan lewat telepon 157 atau WhatsApp <span class="font-semibold num-tabular">081-157-157-157</span>.</li>
+                    <li><strong class="text-slate-800">3. Rekening Atas Nama Resmi:</strong> Tolak jika diminta transfer ke rekening pribadi/e-wallet perorangan.</li>
+                </ul>
             </div>
         </div>
     </div>

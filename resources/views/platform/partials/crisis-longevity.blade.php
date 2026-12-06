@@ -108,18 +108,30 @@
         </div>
 
         <div class="lg:col-span-8 wealth-panel p-6 space-y-4">
-            <div class="grid grid-cols-3 gap-3 border-b border-slate-200 pb-3 num-tabular">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <span class="text-xs font-semibold text-slate-600" x-text="crisisUseMyPortfolio ? `Menggunakan alokasi profilmu: ${allocationProfile.equityPct}% Saham + ${allocationProfile.fixedPct + allocationProfile.cashPct}% SBN/RDPU` : 'Menggunakan simulasi 100% Ekuitas IHSG'"></span>
+                <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs">
+                    <button type="button" @click="crisisUseMyPortfolio = true" class="rounded-lg px-2.5 py-1 font-semibold transition" :class="crisisUseMyPortfolio ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">Portofolio Profilku</button>
+                    <button type="button" @click="crisisUseMyPortfolio = false" class="rounded-lg px-2.5 py-1 font-semibold transition" :class="!crisisUseMyPortfolio ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">100% Saham</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 pb-3 num-tabular">
                 <div>
-                    <p class="text-xs text-slate-500">Modal</p>
-                    <p class="mt-0.5 text-base font-bold text-slate-900" x-text="formatIDR(crisisSimulation.totalCost)"></p>
+                    <p class="text-xs text-slate-500">Total Setor</p>
+                    <p class="mt-0.5 text-sm sm:text-base font-bold text-slate-900" x-text="formatCompactIDR(crisisSimulation.totalCost)"></p>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Tetap DCA</p>
-                    <p class="mt-0.5 text-base font-bold text-[#059669]" x-text="formatIDR(crisisSimulation.endDca)"></p>
+                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#059669]" x-text="formatCompactIDR(crisisSimulation.endDca)"></p>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Selisih vs Panik</p>
-                    <p class="mt-0.5 text-base font-bold text-[#0F3D3E]" x-text="`+${formatIDR(crisisSimulation.recoveryAlpha)}`"></p>
+                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#0F3D3E]" x-text="`+${formatCompactIDR(crisisSimulation.recoveryAlpha)}`"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500">Drop Portofolio</p>
+                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#D97706]" x-text="crisisSimulation.portfolioMaxDropPct > 0 ? `-${crisisSimulation.portfolioMaxDropPct}%` : 'Aman (0%)'"></p>
                 </div>
             </div>
 

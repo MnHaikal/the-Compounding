@@ -163,6 +163,21 @@
                     <canvas x-ref="forwardChart"></canvas>
                 </div>
 
+                <div class="grid grid-cols-3 gap-2.5 rounded-xl bg-[#F8FAFB] border border-slate-200/80 p-3 text-xs num-tabular">
+                    <div>
+                        <p class="text-slate-500">Konservatif (<span x-text="`${forwardSimulation.conservativePct}%`"></span>)</p>
+                        <p class="mt-0.5 font-bold text-slate-700" x-text="formatCompactIDR(forwardSimulation.conservativeNominal)"></p>
+                    </div>
+                    <div class="border-x border-slate-200 px-2.5">
+                        <p class="text-[#0F3D3E] font-semibold">Target Utama (<span x-text="`${Number(expectedReturnPct).toFixed(1)}%`"></span>)</p>
+                        <p class="mt-0.5 font-bold text-[#059669]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
+                    </div>
+                    <div class="pl-1">
+                        <p class="text-slate-500">Optimis (<span x-text="`${forwardSimulation.optimisticPct}%`"></span>)</p>
+                        <p class="mt-0.5 font-bold text-[#0F3D3E]" x-text="formatCompactIDR(forwardSimulation.optimisticNominal)"></p>
+                    </div>
+                </div>
+
                 <div class="insight-box space-y-3">
                     <p class="text-sm font-medium text-slate-800" x-text="forwardInsightText"></p>
 

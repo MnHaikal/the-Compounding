@@ -108,6 +108,8 @@ export function compoundingEngine(passedConfig) {
         burdenCategory: 0,
         purposeGoal: 'pensiun',
         hasHighInterestDebt: false,
+        highInterestDebtBalance: 15000000,
+        highInterestDebtRatePct: 24,
         hasStarterEmergency: true,
         monthlyBudget: 1500000,
         blueprintLabel: 'Peta Kebebasan Finansial Pribadi',
@@ -140,6 +142,8 @@ export function compoundingEngine(passedConfig) {
         redFlagPeriod: 'monthly',
         redFlagGuaranteed: true,
         redFlagReferralBonus: false,
+        redFlagTelegramGroup: false,
+        redFlagNoOjkLicense: false,
 
         disciplineHorizonYears: 35,
         disciplineMonthlyDca: 2000000,
@@ -147,6 +151,7 @@ export function compoundingEngine(passedConfig) {
         selectedCrisisIndex: 0,
         crisisStrategy: 'stay_dca',
         crisisChoiceMade: false,
+        crisisUseMyPortfolio: true,
 
         activeBookTab: 'graham',
         mrMarketMood: 25,
@@ -247,6 +252,7 @@ export function compoundingEngine(passedConfig) {
             this.$watch('hastyLossAversionDragPct', () => this.renderPatientVsHastyChart());
             this.$watch('selectedCrisisIndex', () => this.renderCrisisChart());
             this.$watch('crisisStrategy', () => this.renderCrisisChart());
+            this.$watch('crisisUseMyPortfolio', () => this.renderCrisisChart());
 
             this.$nextTick(() => {
                 this.renderAllCharts();
@@ -429,6 +435,29 @@ export function compoundingEngine(passedConfig) {
             }
 
             return benchmarks;
+        },
+
+        get debtVsInvestComparison() {
+            const balance = Math.max(500000, Number(this.highInterestDebtBalance) || 15000000);
+            const ratePct = Math.max(1, Math.min(100, Number(this.highInterestDebtRatePct) || 24));
+            const monthlyBudget = Math.max(100000, Number(this.monthlyBudget) || 1500000);
+            const sbnRate = this.assetBenchmarks.SBN || 6.4;
+
+            const annualDebtCost = Math.round(balance * (ratePct / 100));
+            const annualSafeInvest = Math.round(balance * (sbnRate / 100));
+            const netGuaranteedSavings = Math.max(0, annualDebtCost - annualSafeInvest);
+            const monthlyCashAlloc = Math.max(100000, Math.round(monthlyBudget * 0.8));
+            const estimatedPayoffMonths = Math.max(1, Math.ceil(balance / monthlyCashAlloc));
+
+            return {
+                balance,
+                ratePct,
+                annualDebtCost,
+                annualSafeInvest,
+                netGuaranteedSavings,
+                monthlyCashAlloc,
+                estimatedPayoffMonths,
+            };
         },
 
         get allocationProfile() {
@@ -634,6 +663,24 @@ export function compoundingEngine(passedConfig) {
             const safeMonthlyIncomeNominal = Math.round((finalNominal * 0.04) / 12);
             const safeMonthlyIncomeReal = Math.round((finalReal * 0.04) / 12);
 
+            const simulateEndBalance = (pct) => {
+                const r = Math.max(0.01, Math.min(0.4, pct / 100));
+                const mr = Math.pow(1 + r, 1 / 12) - 1;
+                let bal = 0;
+                for (let y = 1; y <= years; y++) {
+                    const dep = baseMonthly * Math.pow(1 + stepUp, y - 1);
+                    for (let m = 0; m < 12; m++) {
+                        bal = (bal + dep) * (1 + mr);
+                    }
+                }
+                return Math.round(bal);
+            };
+
+            const conservativePct = Math.max(2.0, Number((this.expectedReturnPct - 2.0).toFixed(1)));
+            const optimisticPct = Math.min(25.0, Number((this.expectedReturnPct + 1.5).toFixed(1)));
+            const conservativeNominal = simulateEndBalance(conservativePct);
+            const optimisticNominal = simulateEndBalance(optimisticPct);
+
             return {
                 labels,
                 principalSeries,
@@ -642,6 +689,10 @@ export function compoundingEngine(passedConfig) {
                 finalNominal,
                 finalPrincipal,
                 finalReal,
+                conservativePct,
+                optimisticPct,
+                conservativeNominal,
+                optimisticNominal,
                 delayedNominal5Y: years > 5 ? Math.round(delayedBalance) : finalNominal,
                 costOfWaiting5Y,
                 safeMonthlyIncomeNominal,
@@ -857,20 +908,28 @@ export function compoundingEngine(passedConfig) {
             else if (this.redFlagPeriod === 'yearly') monthlyEquivalent = rawPct / 12;
 
             const annualCompoundPct = (Math.pow(1 + (monthlyEquivalent / 100), 12) - 1) * 100;
-            const isPonziAlert = (monthlyEquivalent > 1.0 && this.redFlagGuaranteed) || monthlyEquivalent > 2.5 || this.redFlagReferralBonus;
+            const hasScamChannelFlag = this.redFlagTelegramGroup || this.redFlagNoOjkLicense;
+            const isPonziAlert = (monthlyEquivalent > 1.0 && this.redFlagGuaranteed)
+                || monthlyEquivalent > 2.5
+                || this.redFlagReferralBonus
+                || (this.redFlagTelegramGroup && this.redFlagNoOjkLicense);
 
             let level = 'Wajar / Masuk Akal';
             let status = 'safe';
-            let detail = 'Masih sejalan dengan instrumen resmi (Deposito, SBN, Reksa Dana). Pastikan izin OJK.';
+            let detail = 'Masih sejalan dengan instrumen resmi (Deposito, SBN, Reksa Dana). Pastikan izin OJK sebelum transaksi.';
 
             if (isPonziAlert) {
-                level = 'Bahaya / Indikasi Skema Ponzi';
+                level = 'Bahaya / Indikasi Kuat Penipuan';
                 status = 'danger';
-                detail = `Janji ${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln (~${annualCompoundPct.toFixed(0)}%/thn) tidak realistis secara ekonomi dan berisiko tinggi skema gali lubang tutup lubang.`;
-            } else if (monthlyEquivalent > 1.0) {
-                level = 'Risiko Tinggi — Tanpa Jaminan Pasti';
+                detail = hasScamChannelFlag
+                    ? `Tanda bahaya tinggi: tawaran tanpa izin resmi / jalur titip dana grup chat adalah ciri khas penipuan investasi (setara ${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln). Hindari transfer uang.`
+                    : `Janji ${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln (~${annualCompoundPct.toFixed(0)}%/thn) tidak realistis secara ekonomi dan berisiko tinggi skema gali lubang tutup lubang.`;
+            } else if (monthlyEquivalent > 1.0 || hasScamChannelFlag) {
+                level = 'Waspada — Risiko Tinggi / Izin Belum Jelas';
                 status = 'warning';
-                detail = `Hasil >1%/bln (${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln) hanya mungkin dari aset berfluktuasi tinggi dan tidak pernah dijamin pasti cair.`;
+                detail = hasScamChannelFlag
+                    ? 'Jangan pernah transfer ke rekening pribadi, grup sinyal Telegram/WA, atau platform yang izin OJK/Bappebtinya tidak dapat diverifikasi di Kontak OJK 157.'
+                    : `Hasil >1%/bln (${monthlyEquivalent.toFixed(1).replace('.', ',')}%/bln) hanya mungkin dari aset berfluktuasi tinggi dan tidak pernah dijamin pasti cair.`;
             }
 
             return {
@@ -970,58 +1029,116 @@ export function compoundingEngine(passedConfig) {
         get crisisSimulation() {
             const crisis = this.activeCrisis;
             if (!crisis || !crisis.context_data) {
-                return { labels: [], dcaPortfolio: [], panicPortfolio: [], endDca: 0, endPanic: 0, totalCost: 0, recoveryAlpha: 0 };
+                return {
+                    labels: [],
+                    dcaPortfolio: [],
+                    panicPortfolio: [],
+                    pureEquityDcaPortfolio: [],
+                    endDca: 0,
+                    endPanic: 0,
+                    endPureEquity: 0,
+                    totalCost: 0,
+                    recoveryAlpha: 0,
+                    portfolioMaxDropPct: 0,
+                    ihsgMaxDropPct: 0,
+                    defensivePct: 0,
+                    equityPct: 100,
+                };
             }
 
             const labels = crisis.context_data.labels || [];
             const points = crisis.context_data.index_points || [];
             const bottomIdx = Number(crisis.context_data.bottom_index_pos ?? 3);
 
-            const initialCapital = 20000000;
-            const periodicDca = 2500000;
+            const periodicDca = this.crisisUseMyPortfolio
+                ? Math.max(100000, Number(this.monthlyBudget) || 1500000) * 3
+                : 2500000;
+            const initialCapital = this.crisisUseMyPortfolio
+                ? Math.max(1000000, (Number(this.monthlyBudget) || 1500000) * 12)
+                : 20000000;
+
+            const profile = this.allocationProfile;
+            const equityShare = this.crisisUseMyPortfolio ? (profile.equityPct / 100) : 1.0;
+            const cashShare = this.crisisUseMyPortfolio ? (profile.cashPct / 100) : 0.0;
+            const fixedShare = this.crisisUseMyPortfolio ? (profile.fixedPct / 100) : 0.0;
+            const defensiveShare = Math.max(0, 1 - equityShare);
+
+            const bench = this.assetBenchmarks;
+            const defensiveAnnualRate = defensiveShare > 0
+                ? (((cashShare * bench.RDPU) + (fixedShare * bench.SBN)) / defensiveShare) / 100
+                : 0.058;
+            const defensiveStepRate = Math.pow(1 + defensiveAnnualRate, 1 / 4) - 1;
 
             const dcaPortfolio = [];
+            const pureEquityDcaPortfolio = [];
             const panicPortfolio = [];
 
-            let dcaUnits = initialCapital / (points[0] || 100);
-            let panicUnits = initialCapital / (points[0] || 100);
+            let eqUnits = (initialCapital * equityShare) / (points[0] || 100);
+            let defBalance = initialCapital * defensiveShare;
+            let pureEqUnits = initialCapital / (points[0] || 100);
+
+            let panicEqUnits = (initialCapital * equityShare) / (points[0] || 100);
+            let panicDefBalance = initialCapital * defensiveShare;
             let panicLockedCash = null;
             let totalCost = initialCapital;
+
+            let maxDrawdownFromCostPct = 0;
 
             points.forEach((idxPrice, i) => {
                 if (i > 0) {
                     totalCost += periodicDca;
-                    dcaUnits += periodicDca / idxPrice;
+                    defBalance = (defBalance * (1 + defensiveStepRate)) + (periodicDca * defensiveShare);
+                    eqUnits += (periodicDca * equityShare) / idxPrice;
+                    pureEqUnits += periodicDca / idxPrice;
 
                     if (panicLockedCash === null) {
                         if (i >= bottomIdx) {
-                            panicLockedCash = (panicUnits * idxPrice) + periodicDca;
+                            panicLockedCash = (panicEqUnits * idxPrice) + (panicDefBalance * (1 + defensiveStepRate)) + periodicDca;
                         } else {
-                            panicUnits += periodicDca / idxPrice;
+                            panicDefBalance = (panicDefBalance * (1 + defensiveStepRate)) + (periodicDca * defensiveShare);
+                            panicEqUnits += (periodicDca * equityShare) / idxPrice;
                         }
                     } else {
-                        panicLockedCash += periodicDca;
+                        panicLockedCash = (panicLockedCash * (1 + (bench.RDPU / 400))) + periodicDca;
                     }
                 }
 
-                dcaPortfolio.push(Math.round(dcaUnits * idxPrice));
+                const currentVal = Math.round((eqUnits * idxPrice) + defBalance);
+                dcaPortfolio.push(currentVal);
+                pureEquityDcaPortfolio.push(Math.round(pureEqUnits * idxPrice));
                 panicPortfolio.push(
-                    panicLockedCash !== null ? Math.round(panicLockedCash) : Math.round(panicUnits * idxPrice)
+                    panicLockedCash !== null
+                        ? Math.round(panicLockedCash)
+                        : Math.round((panicEqUnits * idxPrice) + panicDefBalance)
                 );
+
+                if (totalCost > 0) {
+                    const drawdownVsCost = ((totalCost - currentVal) / totalCost) * 100;
+                    if (drawdownVsCost > maxDrawdownFromCostPct) {
+                        maxDrawdownFromCostPct = drawdownVsCost;
+                    }
+                }
             });
 
             const endDca = dcaPortfolio[dcaPortfolio.length - 1] || 0;
+            const endPureEquity = pureEquityDcaPortfolio[pureEquityDcaPortfolio.length - 1] || 0;
             const endPanic = panicPortfolio[panicPortfolio.length - 1] || 0;
 
             return {
                 labels,
                 indexPoints: points,
                 dcaPortfolio,
+                pureEquityDcaPortfolio,
                 panicPortfolio,
                 endDca,
+                endPureEquity,
                 endPanic,
                 totalCost,
                 recoveryAlpha: endDca - endPanic,
+                portfolioMaxDropPct: Number(maxDrawdownFromCostPct.toFixed(1)),
+                ihsgMaxDropPct: Number(crisis.ihsg_max_drawdown_pct || 0),
+                defensivePct: Math.round(defensiveShare * 100),
+                equityPct: Math.round(equityShare * 100),
             };
         },
 
@@ -1029,6 +1146,9 @@ export function compoundingEngine(passedConfig) {
             const crisis = this.activeCrisis;
             const sim = this.crisisSimulation;
             if (!crisis) return '';
+            if (this.crisisUseMyPortfolio && sim.defensivePct > 0) {
+                return `Krisis ${crisis.period_year}: IHSG anjlok -${sim.ihsgMaxDropPct}%, tetapi karena portofoliomu punya ${sim.defensivePct}% bantalan RDPU & SBN, penurunan maksimal modalmu tertahan di ${sim.portfolioMaxDropPct > 0 ? '-' + sim.portfolioMaxDropPct + '%' : 'zona aman'} dan tumbuh menjadi ${formatIDR(sim.endDca)} vs panik jual ${formatIDR(sim.endPanic)}.`;
+            }
             return `Krisis ${crisis.period_year} (-${crisis.ihsg_max_drawdown_pct}%): tetap DCA tumbuh menjadi ${formatIDR(sim.endDca)}, sedangkan panik jual hanya tersisa ${formatIDR(sim.endPanic)} (selisih ${formatIDR(sim.recoveryAlpha)}).`;
         },
 
@@ -1576,7 +1696,7 @@ export function compoundingEngine(passedConfig) {
             const sim = this.crisisSimulation;
             const datasets = [
                 {
-                    label: 'Bertahan & Tetap Menabung (DCA)',
+                    label: this.crisisUseMyPortfolio ? `Portofolio Profilmu (${sim.equityPct}% Saham + ${sim.defensivePct}% Aman)` : 'Bertahan & Tetap Menabung (100% IHSG)',
                     data: sim.dcaPortfolio,
                     borderColor: '#059669',
                     backgroundColor: 'rgba(5, 150, 105, 0.08)',
@@ -1585,6 +1705,18 @@ export function compoundingEngine(passedConfig) {
                     tension: 0.25,
                 },
             ];
+
+            if (this.crisisUseMyPortfolio && sim.defensivePct > 0) {
+                datasets.push({
+                    label: 'Jika 100% Saham (Tanpa Bantalan SBN/RDPU)',
+                    data: sim.pureEquityDcaPortfolio,
+                    borderColor: '#64748B',
+                    borderWidth: 1.75,
+                    borderDash: [4, 4],
+                    fill: false,
+                    tension: 0.25,
+                });
+            }
 
             if (this.crisisStrategy === 'panic_sell') {
                 datasets.push({

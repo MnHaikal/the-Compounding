@@ -66,11 +66,29 @@
                 <button type="button" @click="monthlyBudget = 3000000" class="wealth-chip num-tabular">Rp 3 jt</button>
             </div>
 
-            <div class="wealth-subpanel p-3.5 space-y-2">
+            <div class="wealth-subpanel p-3.5 space-y-2.5">
                 <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
                     <input type="checkbox" x-model="hasHighInterestDebt" class="h-4 w-4 rounded border-slate-300 text-[#DC2626] focus:ring-[#DC2626]">
                     <span>Punya utang bunga tinggi (&gt;15%/thn)</span>
                 </label>
+
+                <div x-show="hasHighInterestDebt" x-transition class="rounded-xl border border-red-200 bg-red-50/60 p-3 space-y-2.5 text-xs">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="debt-balance" class="block font-semibold text-slate-700 mb-1">Sisa Utang (Rp)</label>
+                            <input id="debt-balance" type="number" min="500000" step="500000" x-model.number="highInterestDebtBalance" class="wealth-input h-9 num-tabular text-xs font-semibold">
+                        </div>
+                        <div>
+                            <label for="debt-rate" class="block font-semibold text-slate-700 mb-1">Bunga / Thn (%)</label>
+                            <input id="debt-rate" type="number" min="5" max="100" step="1" x-model.number="highInterestDebtRatePct" class="wealth-input h-9 num-tabular text-xs font-semibold">
+                        </div>
+                    </div>
+                    <p class="text-red-900 leading-relaxed">
+                        Bunga utang bocor <strong class="num-tabular" x-text="formatIDR(debtVsInvestComparison.annualDebtCost)"></strong>/thn vs SBN aman <strong class="num-tabular" x-text="formatIDR(debtVsInvestComparison.annualSafeInvest)"></strong>/thn.
+                        Fokus 80% arus kas (<span class="num-tabular font-semibold" x-text="formatIDR(debtVsInvestComparison.monthlyCashAlloc)"></span>/bln) lunas dalam ~<strong class="num-tabular" x-text="`${debtVsInvestComparison.estimatedPayoffMonths} bln`"></strong>.
+                    </p>
+                </div>
+
                 <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
                     <input type="checkbox" x-model="hasStarterEmergency" class="h-4 w-4 rounded border-slate-300 text-[#059669] focus:ring-[#059669]">
                     <span>Sudah punya dana darurat 1–3 bulan</span>
