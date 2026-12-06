@@ -81,12 +81,13 @@
                         <span class="num-tabular text-sm font-bold" :class="expectedReturnPct > 15 ? 'text-[#DC2626]' : 'text-[#059669]'" x-text="`${Number(expectedReturnPct).toFixed(1).replace('.', ',')}%`"></span>
                     </div>
                     <p class="mb-2 text-xs text-slate-500">CAGR = rata-rata pertumbuhan per tahun.</p>
-                    <input id="calc-return" type="range" min="3" max="25" step="0.5" x-model.number="expectedReturnPct" class="range-slider">
+                    <input id="calc-return" type="range" min="3" max="25" step="0.1" x-model.number="expectedReturnPct" class="range-slider">
                     <div class="mt-2 flex flex-wrap gap-1.5">
-                        <button type="button" @click="expectedReturnPct = 5.15" class="wealth-chip num-tabular text-xs">RDPU 5,2%</button>
-                        <button type="button" @click="expectedReturnPct = 6.4" class="wealth-chip num-tabular text-xs">SBN 6,4%</button>
-                        <button type="button" @click="expectedReturnPct = 8.25" class="wealth-chip num-tabular text-xs">Emas 8,3%</button>
-                        <button type="button" @click="expectedReturnPct = 11.5" class="wealth-chip num-tabular text-xs">Indeks 11,5%</button>
+                        <button type="button" @click="expectedReturnPct = allocationProfile.weightedCagr" class="wealth-chip num-tabular text-xs" x-text="`Profil ${allocationProfile.weightedCagr.toFixed(1).replace('.', ',')}%`"></button>
+                        <button type="button" @click="expectedReturnPct = assetBenchmarks.RDPU" class="wealth-chip num-tabular text-xs" x-text="`RDPU ${assetBenchmarks.RDPU.toFixed(1).replace('.', ',')}%`"></button>
+                        <button type="button" @click="expectedReturnPct = assetBenchmarks.SBN" class="wealth-chip num-tabular text-xs" x-text="`SBN ${assetBenchmarks.SBN.toFixed(1).replace('.', ',')}%`"></button>
+                        <button type="button" @click="expectedReturnPct = assetBenchmarks.GOLD" class="wealth-chip num-tabular text-xs" x-text="`Emas ${assetBenchmarks.GOLD.toFixed(1).replace('.', ',')}%`"></button>
+                        <button type="button" @click="expectedReturnPct = assetBenchmarks.INDEX_STOCK" class="wealth-chip num-tabular text-xs" x-text="`Indeks ${assetBenchmarks.INDEX_STOCK.toFixed(1).replace('.', ',')}%`"></button>
                     </div>
                 </div>
 
@@ -116,7 +117,7 @@
                         <span class="num-tabular font-bold text-slate-900" x-text="formatIDR(dailyCoffeeSpend)"></span>
                     </div>
                     <input id="latte-range" type="range" min="10000" max="150000" step="5000" x-model.number="dailyCoffeeSpend" class="range-slider">
-                    <p class="mt-1 text-xs text-slate-500">Setara <strong class="num-tabular text-slate-800" x-text="formatIDR(latteFactorResult.monthly)"></strong>/bulan di Indeks (11,5%/thn).</p>
+                    <p class="mt-1 text-xs text-slate-500">Setara <strong class="num-tabular text-slate-800" x-text="formatIDR(latteFactorResult.monthly)"></strong>/bulan di Indeks (<span class="num-tabular" x-text="`${assetBenchmarks.INDEX_STOCK.toFixed(1).replace('.', ',')}%`"></span>/thn).</p>
                 </div>
 
                 <div class="divide-y divide-slate-200 border-t border-slate-200 text-sm num-tabular">
@@ -185,7 +186,7 @@
 
     <div x-show="plannerMode === 'reverse'" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 wealth-panel p-6 space-y-4">
-            <h3 class="font-serif text-xl font-semibold text-slate-900">Hitung Mundur dari Target</h3>
+            <h3 class="font-sans text-lg font-bold text-slate-900">Hitung Mundur dari Target</h3>
             <div>
                 <label for="rev-target-text" class="block text-sm font-medium text-slate-800 mb-1.5">Target Dana Akhir</label>
                 <div class="relative">
@@ -217,7 +218,7 @@
                     <label for="rev-return" class="font-medium text-slate-800">Hasil Tahunan</label>
                     <span class="num-tabular font-bold text-[#059669]" x-text="`${Number(reverseReturnPct).toFixed(1).replace('.', ',')}%`"></span>
                 </div>
-                <input id="rev-return" type="range" min="4" max="15" step="0.5" x-model.number="reverseReturnPct" class="range-slider">
+                <input id="rev-return" type="range" min="4" max="15" step="0.1" x-model.number="reverseReturnPct" class="range-slider">
             </div>
         </div>
 

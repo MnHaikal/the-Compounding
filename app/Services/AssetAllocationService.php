@@ -3,9 +3,22 @@
 namespace App\Services;
 
 use App\Enums\BurdenCategory;
+use App\Models\AssetClass;
+use Illuminate\Support\Facades\Schema;
+use Throwable;
 
 class AssetAllocationService
 {
+    public const DEFAULT_BENCHMARKS = [
+        'RDPU' => 5.15,
+        'SBN' => 6.40,
+        'GOLD' => 8.25,
+        'INDEX_STOCK' => 11.50,
+    ];
+
+    /** @var array<string, float>|null */
+    private ?array $resolvedBenchmarks = null;
+
     public const POJK_DISCLAIMER = 'Penafian Kepatuhan POJK (Non-Solicitation Guard): Seluruh proyeksi alokasi kelas aset dan simulasi matematis pada platform The Compounding bersifat edukatif semata, berbasis data historis terkurasi 20 tahun, tidak merujuk pada kode saham individual tertentu, bukan merupakan rekomendasi jual/beli efek, dan tidak bertindak sebagai penasihat investasi berbayar maupun perantara pedagang efek sesuai ketentuan Otoritas Jasa Keuangan (OJK).';
 
     /**
@@ -149,8 +162,11 @@ class AssetAllocationService
         $budgetScore = min(1.0, log10(max(100000, $monthlyBudget) / 100000 + 1) / 2.2);
         $flexibilityRatio = round(($burdenFactor * 60) + ($budgetScore * 40), 1);
 
+        $benchmarks = $this->resolveBenchmarks();
         $weightedCagr = round(
-            (($cash / 100) * 5.15) + (($fixed / 100) * 6.40) + (($equity / 100) * 11.50),
+            (($cash / 100) * $benchmarks['RDPU'])
+            + (($fixed / 100) * $benchmarks['SBN'])
+            + (($equity / 100) * $benchmarks['INDEX_STOCK']),
             2
         );
 
@@ -168,5 +184,36 @@ class AssetAllocationService
             'rationale' => $rationale,
             'disclaimer' => self::POJK_DISCLAIMER,
         ];
+    }
+
+    /**
+     * Resolve benchmark CAGRs from asset_classes table when booted, with safe defaults for unit tests.
+     *
+     * @return array{RDPU: float, SBN: float, GOLD: float, INDEX_STOCK: float}
+     */
+    private function resolveBenchmarks(): array
+    {
+        if ($this->resolvedBenchmarks !== null) {
+            return $this->resolvedBenchmarks;
+        }
+
+        $benchmarks = self::DEFAULT_BENCHMARKS;
+
+        try {
+            if (function_exists('app') && app()->bound('db') && Schema::hasTable('asset_classes')) {
+                $dbRates = AssetClass::query()->pluck('default_benchmark_cagr', 'code')->all();
+                foreach ($benchmarks as $code => $fallback) {
+                    if (isset($dbRates[$code])) {
+                        $benchmarks[$code] = (float) $dbRates[$code];
+                    }
+                }
+            }
+        } catch (Throwable) {
+            // Keep default historical benchmarks when running outside a booted DB context.
+        }
+
+        $this->resolvedBenchmarks = $benchmarks;
+
+        return $benchmarks;
     }
 }

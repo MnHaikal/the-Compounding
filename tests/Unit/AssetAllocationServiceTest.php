@@ -18,6 +18,7 @@ class AssetAllocationServiceTest extends TestCase
         $this->assertSame(5.0, $result['cash_pct']);
         $this->assertSame(20.0, $result['fixed_pct']);
         $this->assertSame(75.0, $result['equity_pct']);
+        $this->assertSame(10.16, $result['weighted_cagr_pct']);
         $this->assertSame(100.0, $result['cash_pct'] + $result['fixed_pct'] + $result['equity_pct']);
         $this->assertStringContainsString('POJK', $result['disclaimer']);
     }

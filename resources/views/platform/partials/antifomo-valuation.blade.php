@@ -177,7 +177,7 @@
             </div>
 
             <div class="flex flex-wrap gap-1.5">
-                <button type="button" @click="redFlagReturnPct = 6.4; redFlagPeriod = 'yearly'; redFlagGuaranteed = false; redFlagReferralBonus = false" class="wealth-chip text-xs">SBN 6,4%/thn</button>
+                <button type="button" @click="redFlagReturnPct = assetBenchmarks.SBN; redFlagPeriod = 'yearly'; redFlagGuaranteed = false; redFlagReferralBonus = false" class="wealth-chip text-xs" x-text="`SBN ${assetBenchmarks.SBN.toFixed(1).replace('.', ',')}%/thn`"></button>
                 <button type="button" @click="redFlagReturnPct = 3; redFlagPeriod = 'monthly'; redFlagGuaranteed = true; redFlagReferralBonus = false" class="wealth-chip text-xs">Janji 3%/bln</button>
                 <button type="button" @click="redFlagReturnPct = 1; redFlagPeriod = 'daily'; redFlagGuaranteed = true; redFlagReferralBonus = true" class="wealth-chip text-xs">Bot 1%/hari</button>
             </div>

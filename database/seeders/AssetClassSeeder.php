@@ -49,7 +49,7 @@ class AssetClassSeeder extends Seeder
                 'default_benchmark_cagr' => 11.50,
                 'volatility_level' => VolatilityLevel::HIGH,
                 'description' => 'Kepemilikan atas kumpulan perusahaan berfundamental kuat dengan rekam jejak arus kas operasional positif dan keunggulan kompetitif (economic moat). Fluktuatif jangka pendek, unggul secara majemuk multi-dekade.',
-                'historical_basis' => 'Compound Annual Growth Rate (CAGR) IHSG & Indeks IDX30 rentang 20 tahun',
+                'historical_basis' => 'Total return historis (price appreciation + dividen) IHSG & Indeks IDX30 rentang 20 tahun',
             ],
         ];
 

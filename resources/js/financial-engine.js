@@ -116,10 +116,10 @@ export function compoundingEngine(passedConfig) {
         compoundingStep: 1,
         horizonYears: 25,
         stepUpRatePct: 8,
-        expectedReturnPct: 11.5,
+        expectedReturnPct: 10.16,
         targetFutureValue: 3000000000,
         reverseYears: 20,
-        reverseReturnPct: 10.5,
+        reverseReturnPct: 10.16,
         dailyCoffeeSpend: 35000,
 
         consumptiveName: 'Gawai Flagship Terbaru',
@@ -187,6 +187,11 @@ export function compoundingEngine(passedConfig) {
         toastType: 'success',
 
         init() {
+            const initialCagr = this.allocationProfile.weightedCagr;
+            this.expectedReturnPct = initialCagr;
+            this.reverseReturnPct = initialCagr;
+            this.productiveReturnPct = this.assetBenchmarks.INDEX_STOCK;
+
             this.restoreDraft();
 
             if (!this.contractSignerName && this.userName) {
@@ -324,6 +329,9 @@ export function compoundingEngine(passedConfig) {
         },
 
         applyPersonaPreset(preset) {
+            this.hasHighInterestDebt = false;
+            this.hasStarterEmergency = true;
+
             if (preset === 'genz') {
                 this.age = 21;
                 this.burdenCategory = 0;
@@ -331,7 +339,6 @@ export function compoundingEngine(passedConfig) {
                 this.monthlyBudget = 500000;
                 this.horizonYears = 35;
                 this.stepUpRatePct = 10;
-                this.expectedReturnPct = 11.5;
                 this.targetFutureValue = 2500000000;
                 this.blueprintLabel = 'Peta Gen Z — Memenangkan Waktu';
             } else if (preset === 'sandwich') {
@@ -341,7 +348,6 @@ export function compoundingEngine(passedConfig) {
                 this.monthlyBudget = 3000000;
                 this.horizonYears = 24;
                 this.stepUpRatePct = 6;
-                this.expectedReturnPct = 8.4;
                 this.targetFutureValue = 3500000000;
                 this.blueprintLabel = 'Sabuk Pengaman Sandwich Generation';
             } else if (preset === 'latestarter') {
@@ -351,16 +357,24 @@ export function compoundingEngine(passedConfig) {
                 this.monthlyBudget = 6000000;
                 this.horizonYears = 13;
                 this.stepUpRatePct = 8;
-                this.expectedReturnPct = 7.9;
                 this.targetFutureValue = 2000000000;
                 this.blueprintLabel = 'Strategi Catch-Up Usia 43 Tahun';
             }
-            this.showToast('Profil contoh berhasil diterapkan. Silakan ubah angka sesuai kondisimu.');
+
+            const syncedCagr = this.allocationProfile.weightedCagr;
+            this.expectedReturnPct = syncedCagr;
+            this.reverseReturnPct = syncedCagr;
+            this.reverseYears = this.horizonYears;
+            this.showToast('Profil contoh & bunga acuan profil berhasil diterapkan. Silakan ubah angka sesuai kondisimu.');
         },
 
         syncAllocationToCalculator() {
-            this.expectedReturnPct = this.allocationProfile.weightedCagr;
-            this.horizonYears = Math.max(5, Math.min(50, FORMAL_RETIREMENT_AGE - Math.min(50, this.age)));
+            const syncedCagr = this.allocationProfile.weightedCagr;
+            const syncedHorizon = Math.max(5, Math.min(50, FORMAL_RETIREMENT_AGE - Math.min(50, this.age)));
+            this.expectedReturnPct = syncedCagr;
+            this.reverseReturnPct = syncedCagr;
+            this.horizonYears = syncedHorizon;
+            this.reverseYears = syncedHorizon;
             this.activeModule = 'kalkulator';
             this.showToast('Alokasi profil sudah diterapkan ke Kalkulator Masa Depan.');
             this.$nextTick(() => {
@@ -399,6 +413,28 @@ export function compoundingEngine(passedConfig) {
                 rumah: 'Dana Rumah Pertama / Aset',
             };
             return map[this.purposeGoal] || 'Dana Pensiun Mandiri';
+        },
+
+        get assetBenchmarks() {
+            const benchmarks = {
+                RDPU: 5.15,
+                SBN: 6.40,
+                GOLD: 8.25,
+                INDEX_STOCK: 11.50,
+            };
+
+            if (Array.isArray(this.assetClasses)) {
+                for (const asset of this.assetClasses) {
+                    if (asset && Object.prototype.hasOwnProperty.call(benchmarks, asset.code)) {
+                        const parsed = Number(asset.default_benchmark_cagr);
+                        if (!Number.isNaN(parsed) && parsed > 0) {
+                            benchmarks[asset.code] = parsed;
+                        }
+                    }
+                }
+            }
+
+            return benchmarks;
         },
 
         get allocationProfile() {
@@ -521,7 +557,8 @@ export function compoundingEngine(passedConfig) {
             }
             const budgetScore = Math.min(1.0, Math.log10(Math.max(100000, budget) / 100000 + 1) / 2.2);
             const flexibilityRatio = Number(((burdenFactor * 60) + (budgetScore * 40)).toFixed(1));
-            const weightedCagr = Number((((cash / 100) * 5.15) + ((fixed / 100) * 6.40) + ((equity / 100) * 11.50)).toFixed(2));
+            const bench = this.assetBenchmarks;
+            const weightedCagr = Number((((cash / 100) * bench.RDPU) + ((fixed / 100) * bench.SBN) + ((equity / 100) * bench.INDEX_STOCK)).toFixed(2));
 
             return {
                 cashPct: cash,
@@ -635,7 +672,8 @@ export function compoundingEngine(passedConfig) {
         get reverseGoalResult() {
             const target = Math.max(1000000, Number(this.targetFutureValue) || 3000000000);
             const years = Math.max(1, Math.min(50, Number(this.reverseYears) || 20));
-            const annualReturn = Math.max(0.5, Math.min(40, Number(this.reverseReturnPct) || 10.5)) / 100;
+            const bench = this.assetBenchmarks;
+            const annualReturn = Math.max(0.5, Math.min(40, Number(this.reverseReturnPct) || bench.INDEX_STOCK)) / 100;
             const monthlyRate = Math.pow(1 + annualReturn, 1 / 12) - 1;
             const months = years * 12;
 
@@ -672,7 +710,7 @@ export function compoundingEngine(passedConfig) {
         get latteFactorResult() {
             const daily = Math.max(5000, Number(this.dailyCoffeeSpend) || 35000);
             const monthly = daily * 30;
-            const annualRate = 0.115;
+            const annualRate = (this.assetBenchmarks.INDEX_STOCK || 11.5) / 100;
             const monthlyRate = Math.pow(1 + annualRate, 1 / 12) - 1;
 
             const calcFv = (yrs) => {
@@ -716,7 +754,7 @@ export function compoundingEngine(passedConfig) {
             const amount = Math.max(500000, Number(this.consumptiveAmount) || 20000000);
             const years = Number(this.consumptiveYears) === 5 ? 5 : 20;
             const dep = Math.max(0, Math.min(60, Number(this.depreciationRatePct) || 20)) / 100;
-            const prod = Math.max(0, Math.min(25, Number(this.productiveReturnPct) || 11.5)) / 100;
+            const prod = Math.max(0, Math.min(25, Number(this.productiveReturnPct) || this.assetBenchmarks.INDEX_STOCK)) / 100;
 
             const labels = [];
             const liabilitySeries = [];
@@ -860,12 +898,12 @@ export function compoundingEngine(passedConfig) {
             const patientSeries = [];
             const hastySeries = [];
 
-            const patientAnnualNet = 0.115;
+            const patientAnnualNet = (this.assetBenchmarks.INDEX_STOCK || 11.5) / 100;
             const patientMonthlyRate = Math.pow(1 + patientAnnualNet, 1 / 12) - 1;
             const patientBuyFee = 0.0015;
 
             const hastyFeeDrag = 0.004 * 12;
-            const hastyAnnualNet = Math.max(-0.08, 0.115 - hastyFeeDrag - drag);
+            const hastyAnnualNet = Math.max(-0.08, patientAnnualNet - hastyFeeDrag - drag);
             const hastyMonthlyRate = Math.pow(1 + hastyAnnualNet, 1 / 12) - 1;
 
             let pBal = 0;
