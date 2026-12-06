@@ -89,8 +89,10 @@ export function compoundingEngine(passedConfig) {
         userName: config.userName || '',
         routes: config.routes || {},
 
-        activeModule: 'profil',
+        activeModule: 'beranda',
+        heroAgeTab: '21',
         modules: [
+            { id: 'beranda', step: '0', label: 'Beranda' },
             { id: 'profil', step: '1', label: 'Cek Profil' },
             { id: 'kalkulator', step: '2', label: 'Kalkulator' },
             { id: 'antifomo', step: '3', label: 'Anti-FOMO' },
@@ -326,6 +328,44 @@ export function compoundingEngine(passedConfig) {
             if (!this.disciplineMonthlyDca || this.disciplineMonthlyDca < 100000) {
                 this.disciplineMonthlyDca = 500000;
             }
+        },
+
+        get heroAgePreview() {
+            const presets = {
+                '21': {
+                    preset: 'genz',
+                    badge: 'Menang Waktu • Runway 35 Tahun',
+                    headline: 'Mulai Rp 500 rb/bulan sudah cukup menyalakan keajaiban bunga berbunga.',
+                    equity: 75,
+                    fixed: 20,
+                    cash: 5,
+                    cta: 'Gunakan Profil Usia 21 →',
+                },
+                '32': {
+                    preset: 'sandwich',
+                    badge: 'Sabuk Pengaman • Generasi Sandwich',
+                    headline: 'Punya tanggungan keluarga? 67% aset aman menjaga arus kas tetap tenang.',
+                    equity: 33,
+                    fixed: 45,
+                    cash: 22,
+                    cta: 'Gunakan Profil Sandwich →',
+                },
+                '45': {
+                    preset: 'latestarter',
+                    badge: 'Belum Terlambat • Mode Proteksi 40+',
+                    headline: 'Tidak ada kata terlambat. Porsi SBN & Step-Up menjaga modal aman & bertumbuh.',
+                    equity: 32,
+                    fixed: 48,
+                    cash: 20,
+                    cta: 'Simulasikan Usia 40+ →',
+                },
+            };
+            return presets[this.heroAgeTab] || presets['21'];
+        },
+
+        startWithAgePreset(preset) {
+            this.applyPersonaPreset(preset);
+            this.setModule('profil');
         },
 
         applyPersonaPreset(preset) {

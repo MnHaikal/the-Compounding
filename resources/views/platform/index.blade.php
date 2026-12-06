@@ -109,7 +109,7 @@
     </div>
 
     <div id="workspace-nav" class="scroll-mt-20 wealth-panel p-1.5">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
             <template x-for="mod in modules" :key="mod.id">
                 <button type="button"
                         @click="setModule(mod.id)"
@@ -122,6 +122,10 @@
                 </button>
             </template>
         </div>
+    </div>
+
+    <div x-show="activeModule === 'beranda'">
+        @include('platform.partials.landing-opening')
     </div>
 
     <div x-show="activeModule === 'profil'">
