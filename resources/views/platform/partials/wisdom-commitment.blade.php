@@ -165,73 +165,131 @@
         @endauth
     </div>
 
-    <div x-show="komitmenTab === 'kuis'" class="wealth-panel p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+    <div x-show="komitmenTab === 'kuis'" class="wealth-panel p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
-                <h3 class="text-lg font-bold text-slate-900">Uji Pemahaman: Pre-Test vs. Post-Test</h3>
-                <p class="text-xs text-slate-500">5 skenario berbeda untuk mengukur penurunan bias FOMO secara objektif.</p>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900">Uji Pemahaman: Pre-Test vs. Post-Test</h3>
+                <p class="mt-0.5 text-sm text-slate-500">5 skenario singkat untuk mengukur kesiapanmu menghindari bias &amp; FOMO.</p>
             </div>
-            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
-                <button type="button" @click="quizActiveTab = 'pre'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="quizActiveTab === 'pre' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'">Pre-Test</button>
-                <button type="button" @click="quizActiveTab = 'post'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="quizActiveTab === 'post' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'">Post-Test</button>
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 shrink-0">
+                <button type="button" @click="switchQuizTab('pre')" class="h-9 rounded-lg px-4 text-xs font-semibold transition" :class="quizActiveTab === 'pre' ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">Pre-Test</button>
+                <button type="button" @click="switchQuizTab('post')" class="h-9 rounded-lg px-4 text-xs font-semibold transition" :class="quizActiveTab === 'post' ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">Post-Test</button>
             </div>
         </div>
 
         <template x-if="literacyDelta">
-            <div class="rounded-xl border border-emerald-200 bg-[#ecfdf5] p-3 flex flex-wrap items-center justify-between gap-3 text-sm num-tabular">
-                <span class="font-semibold text-[#065f46]">Skor: <strong x-text="`${preTestResult.score_correct}/5 → ${postTestResult.score_correct}/5`"></strong></span>
-                <span class="font-semibold text-[#059669]" x-text="`Penurunan Bias FOMO: ${literacyDelta.fomoReduction >= 0 ? `-${literacyDelta.fomoReduction}%` : `+${Math.abs(literacyDelta.fomoReduction)}%`}`"></span>
+            <div class="rounded-2xl border border-emerald-200/80 bg-[#F0FDF7] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm num-tabular">
+                <span class="font-semibold text-[#065F46]">Skor Pemahaman: <strong x-text="`${preTestResult.score_correct}/5 → ${postTestResult.score_correct}/5`"></strong></span>
+                <span class="font-bold text-[#059669]" x-text="literacyDelta.fomoReduction >= 0 ? `Bias FOMO Turun ${literacyDelta.fomoReduction}%` : `Perubahan Bias +${Math.abs(literacyDelta.fomoReduction)}%`"></span>
             </div>
         </template>
 
-        <div x-show="quizActiveTab === 'pre'" class="space-y-3">
-            <template x-for="(q, idx) in preQuizQuestions" :key="`pre_${q.id}`">
-                <div class="wealth-subpanel p-4">
-                    <p class="text-sm font-medium text-slate-900"><span class="num-tabular font-bold text-[#0F3D3E] mr-1" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
-                    <div class="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <template x-for="(optText, optKey) in q.options" :key="`pre_${q.id}_${optKey}`">
-                            <label class="flex items-start gap-2 rounded-xl border p-2.5 text-xs sm:text-sm cursor-pointer transition"
-                                   :class="preAnswers[q.id] === optKey ? 'border-[#0F3D3E] bg-white font-medium text-slate-900 ring-1 ring-[#0F3D3E]' : 'border-slate-200 bg-white text-slate-700'">
-                                <input type="radio" :name="`pre_${q.id}`" :value="optKey" x-model="preAnswers[q.id]" class="mt-0.5 text-[#0F3D3E] focus:ring-[#0F3D3E]">
-                                <span><strong class="uppercase mr-1" x-text="`${optKey}.`"></strong><span x-text="optText"></span></span>
-                            </label>
-                        </template>
-                    </div>
-                    <template x-if="getQuestionBreakdown(preTestResult, q.id)">
-                        <div class="mt-2 rounded-lg border p-2.5 text-xs"
-                             :class="getQuestionBreakdown(preTestResult, q.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
-                            <span class="font-semibold" x-text="getQuestionBreakdown(preTestResult, q.id).is_correct ? 'Tepat. ' : `Kurang tepat (benar: ${getQuestionBreakdown(preTestResult, q.id).correct.toUpperCase()}). `"></span>
-                            <span class="text-slate-700" x-text="getQuestionBreakdown(preTestResult, q.id).explanation"></span>
-                        </div>
+        <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]" x-text="`Soal ${quizQuestionIdx + 1} dari ${activeQuizQuestions.length}`"></span>
+
+                <div class="flex items-center gap-1.5">
+                    <template x-for="(qItem, idx) in activeQuizQuestions" :key="`step_${quizActiveTab}_${qItem.id}`">
+                        <button type="button"
+                                @click="quizQuestionIdx = idx; quizShowAllReview = false"
+                                class="h-8 w-8 rounded-lg text-xs font-bold num-tabular transition"
+                                :class="quizQuestionIdx === idx
+                                    ? 'bg-[#0F3D3E] text-white shadow-sm'
+                                    : (activeQuizAnswers[qItem.id]
+                                        ? 'bg-[#ECFDF5] text-[#065F46] border border-emerald-200'
+                                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200')"
+                                x-text="idx + 1"></button>
                     </template>
                 </div>
-            </template>
-            <button type="button" @click="submitQuiz('PRE_TEST')" :disabled="quizSubmitting" class="wealth-btn-primary">Simpan Pre-Test</button>
+            </div>
+
+            <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-[#059669] transition-all duration-300" :style="`width: ${((quizQuestionIdx + 1) / Math.max(1, activeQuizQuestions.length)) * 100}%`"></div>
+            </div>
         </div>
 
-        <div x-show="quizActiveTab === 'post'" class="space-y-3">
-            <template x-for="(q, idx) in postQuizQuestions" :key="`post_${q.id}`">
-                <div class="wealth-subpanel p-4">
-                    <p class="text-sm font-medium text-slate-900"><span class="num-tabular font-bold text-[#0F3D3E] mr-1" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
-                    <div class="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <template x-for="(optText, optKey) in q.options" :key="`post_${q.id}_${optKey}`">
-                            <label class="flex items-start gap-2 rounded-xl border p-2.5 text-xs sm:text-sm cursor-pointer transition"
-                                   :class="postAnswers[q.id] === optKey ? 'border-[#0F3D3E] bg-white font-medium text-slate-900 ring-1 ring-[#0F3D3E]' : 'border-slate-200 bg-white text-slate-700'">
-                                <input type="radio" :name="`post_${q.id}`" :value="optKey" x-model="postAnswers[q.id]" class="mt-0.5 text-[#0F3D3E] focus:ring-[#0F3D3E]">
-                                <span><strong class="uppercase mr-1" x-text="`${optKey}.`"></strong><span x-text="optText"></span></span>
-                            </label>
-                        </template>
-                    </div>
-                    <template x-if="getQuestionBreakdown(postTestResult, q.id)">
-                        <div class="mt-2 rounded-lg border p-2.5 text-xs"
-                             :class="getQuestionBreakdown(postTestResult, q.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
-                            <span class="font-semibold" x-text="getQuestionBreakdown(postTestResult, q.id).is_correct ? 'Tepat. ' : `Kurang tepat (benar: ${getQuestionBreakdown(postTestResult, q.id).correct.toUpperCase()}). `"></span>
-                            <span class="text-slate-700" x-text="getQuestionBreakdown(postTestResult, q.id).explanation"></span>
-                        </div>
+        <template x-if="currentQuizQuestion && !quizShowAllReview">
+            <div class="mx-auto max-w-3xl py-2 space-y-5">
+                <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed" x-text="currentQuizQuestion.prompt"></p>
+
+                <div class="space-y-2.5">
+                    <template x-for="(optText, optKey) in currentQuizQuestion.options" :key="`opt_${quizActiveTab}_${currentQuizQuestion.id}_${optKey}`">
+                        <button type="button"
+                                @click="selectQuizAnswer(currentQuizQuestion.id, optKey)"
+                                class="w-full text-left flex items-start gap-3.5 rounded-xl border p-4 transition"
+                                :class="activeQuizAnswers[currentQuizQuestion.id] === optKey
+                                    ? 'border-[#0F3D3E] bg-[#F4F8F7] ring-1 ring-[#0F3D3E]'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50'">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold uppercase transition"
+                                  :class="activeQuizAnswers[currentQuizQuestion.id] === optKey ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-600'"
+                                  x-text="optKey"></span>
+                            <span class="text-sm text-slate-800 leading-relaxed pt-0.5" x-text="optText"></span>
+                        </button>
                     </template>
                 </div>
-            </template>
-            <button type="button" @click="submitQuiz('POST_TEST')" :disabled="quizSubmitting" class="wealth-btn-primary">Simpan Post-Test</button>
+
+                <template x-if="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id)">
+                    <div class="rounded-xl border p-4 text-sm leading-relaxed"
+                         :class="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
+                        <p class="font-bold mb-1" x-text="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).is_correct ? 'Jawaban Tepat' : `Kurang tepat — jawaban benar: ${getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).correct.toUpperCase()}`"></p>
+                        <p class="text-slate-700" x-text="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).explanation"></p>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template x-if="quizShowAllReview && activeQuizResult">
+            <div class="space-y-3">
+                <template x-for="(q, idx) in activeQuizQuestions" :key="`rev_${quizActiveTab}_${q.id}`">
+                    <div class="rounded-xl border border-slate-200 bg-[#F8FAFB] p-4 space-y-1.5">
+                        <p class="text-sm font-semibold text-slate-900"><span class="num-tabular text-[#0F3D3E] mr-1" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
+                        <template x-if="getQuestionBreakdown(activeQuizResult, q.id)">
+                            <p class="text-xs leading-relaxed" :class="getQuestionBreakdown(activeQuizResult, q.id).is_correct ? 'text-[#065F46]' : 'text-[#DC2626]'">
+                                <strong x-text="getQuestionBreakdown(activeQuizResult, q.id).is_correct ? 'Benar:' : `Salah (Benar: ${getQuestionBreakdown(activeQuizResult, q.id).correct.toUpperCase()}):`"></strong>
+                                <span class="text-slate-700" x-text="getQuestionBreakdown(activeQuizResult, q.id).explanation"></span>
+                            </p>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+            <div class="flex items-center gap-2">
+                <button type="button"
+                        @click="quizQuestionIdx = Math.max(0, quizQuestionIdx - 1); quizShowAllReview = false"
+                        :disabled="quizQuestionIdx === 0 && !quizShowAllReview"
+                        class="wealth-btn-secondary"
+                        :class="quizQuestionIdx === 0 && !quizShowAllReview ? 'opacity-40 cursor-not-allowed' : ''">
+                    &larr; Sebelumnya
+                </button>
+                <button type="button"
+                        x-show="activeQuizResult"
+                        @click="quizShowAllReview = !quizShowAllReview"
+                        class="text-xs font-semibold text-[#0F3D3E] hover:underline px-2">
+                    <span x-text="quizShowAllReview ? 'Kembali ke Mode 1 Soal' : 'Lihat Ringkasan Pembahasan'"></span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-medium text-slate-500 num-tabular" x-text="`${activeQuizAnsweredCount}/5 terjawab`"></span>
+
+                <button type="button"
+                        x-show="quizQuestionIdx < activeQuizQuestions.length - 1 && !quizShowAllReview"
+                        @click="quizQuestionIdx = Math.min(activeQuizQuestions.length - 1, quizQuestionIdx + 1)"
+                        class="wealth-btn-primary">
+                    Soal Berikutnya &rarr;
+                </button>
+
+                <button type="button"
+                        x-show="quizQuestionIdx === activeQuizQuestions.length - 1 || activeQuizAnsweredCount === 5"
+                        @click="submitQuiz(quizActiveTab === 'pre' ? 'PRE_TEST' : 'POST_TEST')"
+                        :disabled="quizSubmitting"
+                        class="wealth-btn-primary">
+                    <span x-show="!quizSubmitting" x-text="quizActiveTab === 'pre' ? 'Simpan Pre-Test' : 'Simpan Post-Test'"></span>
+                    <span x-show="quizSubmitting">Menyimpan...</span>
+                </button>
+            </div>
         </div>
     </div>
 

@@ -158,6 +158,8 @@ export function compoundingEngine(passedConfig) {
         activeBookTab: 'graham',
         mrMarketMood: 25,
         quizActiveTab: 'pre',
+        quizQuestionIdx: 0,
+        quizShowAllReview: false,
         preAnswers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
         postAnswers: { q1: '', q2: '', q3: '', q4: '', q5: '' },
         preTestResult: config.preTest || null,
@@ -1800,6 +1802,42 @@ export function compoundingEngine(passedConfig) {
                     },
                 },
             }));
+        },
+
+        get activeQuizQuestions() {
+            return this.quizActiveTab === 'pre' ? this.preQuizQuestions : this.postQuizQuestions;
+        },
+
+        get activeQuizAnswers() {
+            return this.quizActiveTab === 'pre' ? this.preAnswers : this.postAnswers;
+        },
+
+        get activeQuizResult() {
+            return this.quizActiveTab === 'pre' ? this.preTestResult : this.postTestResult;
+        },
+
+        get currentQuizQuestion() {
+            const list = this.activeQuizQuestions;
+            return list[this.quizQuestionIdx] || list[0] || null;
+        },
+
+        get activeQuizAnsweredCount() {
+            const ans = this.activeQuizAnswers;
+            return ['q1', 'q2', 'q3', 'q4', 'q5'].filter((k) => Boolean(ans[k])).length;
+        },
+
+        switchQuizTab(tab) {
+            this.quizActiveTab = tab;
+            this.quizQuestionIdx = 0;
+            this.quizShowAllReview = false;
+        },
+
+        selectQuizAnswer(questionId, optKey) {
+            if (this.quizActiveTab === 'pre') {
+                this.preAnswers[questionId] = optKey;
+            } else {
+                this.postAnswers[questionId] = optKey;
+            }
         },
 
         getQuestionBreakdown(resultObj, questionId) {
