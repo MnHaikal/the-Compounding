@@ -252,12 +252,6 @@ export function compoundingEngine(passedConfig) {
                 this.renderAllCharts();
                 this.initSignatureCanvas();
             });
-
-            window.addEventListener('switch-module', (e) => {
-                if (e.detail) {
-                    this.setModule(e.detail);
-                }
-            });
         },
 
         destroy() {

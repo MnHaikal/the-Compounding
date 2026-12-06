@@ -18,18 +18,11 @@
                         <path d="M15 5h4v4" />
                     </svg>
                 </div>
-                <span class="font-sans text-lg font-bold tracking-tight text-slate-900">The Compounding</span>
+                <div>
+                    <span class="font-sans text-lg font-bold tracking-tight text-slate-900">The Compounding</span>
+                    <span class="hidden md:inline-block ml-2 text-xs font-medium text-slate-400">Simulasi Investasi Mandiri</span>
+                </div>
             </a>
-
-            @if (request()->routeIs('home'))
-                <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
-                    <a href="#workspace-nav" data-module-link="profil" class="hover:text-[#0F3D3E] transition">Cek Profil</a>
-                    <a href="#workspace-nav" data-module-link="kalkulator" class="hover:text-[#0F3D3E] transition">Kalkulator</a>
-                    <a href="#workspace-nav" data-module-link="antifomo" class="hover:text-[#0F3D3E] transition">Anti-FOMO</a>
-                    <a href="#workspace-nav" data-module-link="krisis" class="hover:text-[#0F3D3E] transition">Uji Krisis</a>
-                    <a href="#workspace-nav" data-module-link="komitmen" class="hover:text-[#0F3D3E] transition">Cetak &amp; Simpan</a>
-                </nav>
-            @endif
 
             <div class="flex items-center gap-2.5">
                 @auth
