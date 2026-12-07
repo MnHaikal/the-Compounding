@@ -109,6 +109,131 @@
         </div>
     </div>
 
+    <div class="rounded-3xl border border-slate-200/80 bg-[#F8FAFB] p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]">Disiplin Keuangan Langkah Pertama</p>
+                <h2 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                    Catat Pemasukan &amp; Pengeluaranmu
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Ubah kebiasaan mencatat arus kas harian &amp; bulanan menjadi sisa uang dingin siap investasi.
+                </p>
+            </div>
+            <button type="button" @click="clearCashflowEntries()" x-show="cashflowEntries.length > 0" class="text-xs font-semibold text-slate-500 hover:text-[#DC2626] transition shrink-0">
+                Kosongkan Catatan
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+                    <button type="button"
+                            @click="cashflowType = 'income'"
+                            class="h-10 rounded-lg text-xs sm:text-sm font-semibold transition"
+                            :class="cashflowType === 'income' ? 'bg-[#059669] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'">
+                        + Pemasukan
+                    </button>
+                    <button type="button"
+                            @click="cashflowType = 'expense'"
+                            class="h-10 rounded-lg text-xs sm:text-sm font-semibold transition"
+                            :class="cashflowType === 'expense' ? 'bg-[#DC2626] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'">
+                        &minus; Pengeluaran
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" @click="setCashflowPreset('income', 'Gaji Bulanan', 6000000)" class="wealth-chip text-xs">+ Gaji</button>
+                    <button type="button" @click="setCashflowPreset('income', 'Bonus / Freelance', 500000)" class="wealth-chip text-xs">+ Bonus</button>
+                    <button type="button" @click="setCashflowPreset('expense', 'Makan Harian', 35000)" class="wealth-chip text-xs">&minus; Makan</button>
+                    <button type="button" @click="setCashflowPreset('expense', 'Kopi & Jajan', 25000)" class="wealth-chip text-xs">&minus; Jajan</button>
+                    <button type="button" @click="setCashflowPreset('expense', 'Transport & Kos', 1500000)" class="wealth-chip text-xs">&minus; Tagihan</button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label for="cf-title" class="block text-xs font-semibold text-slate-700 mb-1">Keterangan</label>
+                        <input id="cf-title" type="text" maxlength="60" x-model="cashflowTitle"
+                               @keydown.enter.prevent="addCashflowEntry()"
+                               class="wealth-input text-sm"
+                               :placeholder="cashflowType === 'income' ? 'Contoh: Gaji, Usaha, Bonus' : 'Contoh: Makan siang, Cicilan, Kopi'">
+                    </div>
+
+                    <div>
+                        <label for="cf-amount" class="block text-xs font-semibold text-slate-700 mb-1">Nominal</label>
+                        <div class="relative">
+                            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">Rp</span>
+                            <input id="cf-amount" type="text" inputmode="numeric"
+                                   x-effect="if (document.activeElement !== $el) $el.value = formatThousands(cashflowAmount)"
+                                   @focus="$el.value = cashflowAmount ? String(cashflowAmount) : ''; $el.select()"
+                                   @input="updateRawCashflowAmount($event.target.value)"
+                                   @blur="normalizeCashflowAmount(); $el.value = formatThousands(cashflowAmount)"
+                                   @keydown.enter.prevent="addCashflowEntry()"
+                                   class="wealth-input num-tabular pl-10 font-semibold">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" @click="addCashflowEntry()" class="wealth-btn-primary w-full">
+                    Catat ke Buku Kas
+                </button>
+            </div>
+
+            <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="rounded-xl border border-emerald-200/80 bg-[#F0FDF7] p-3.5">
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-[#065f46]">Pemasukan</p>
+                        <p class="mt-1 num-tabular text-base sm:text-lg font-bold text-[#059669]" x-text="formatCompactIDR(cashflowSummary.totalIncome)"></p>
+                    </div>
+                    <div class="rounded-xl border border-red-200/80 bg-red-50/70 p-3.5">
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-red-800">Pengeluaran</p>
+                        <p class="mt-1 num-tabular text-base sm:text-lg font-bold text-[#DC2626]" x-text="formatCompactIDR(cashflowSummary.totalExpense)"></p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 bg-[#F8FAFB] p-3.5">
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600">Sisa Uang</p>
+                        <p class="mt-1 num-tabular text-base sm:text-lg font-bold"
+                           :class="cashflowSummary.surplus >= 0 ? 'text-[#0F3D3E]' : 'text-[#DC2626]'"
+                           x-text="formatCompactIDR(cashflowSummary.surplus)"></p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border px-3.5 py-2.5 text-xs font-medium flex items-center justify-between gap-2"
+                     :class="cashflowSummary.statusTone === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : (cashflowSummary.statusTone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : (cashflowSummary.statusTone === 'neutral' ? 'border-slate-200 bg-slate-50 text-slate-600' : 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]'))">
+                    <span x-text="cashflowSummary.statusText"></span>
+                    <span class="num-tabular font-bold shrink-0" x-show="cashflowSummary.totalIncome > 0" x-text="`Tabung ${cashflowSummary.savingRatePct}%`"></span>
+                </div>
+
+                <div class="max-h-52 overflow-y-auto divide-y divide-slate-100 pr-1" x-show="cashflowEntries.length > 0">
+                    <template x-for="item in cashflowEntries" :key="item.id">
+                        <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
+                                      :class="item.type === 'income' ? 'bg-[#ecfdf5] text-[#059669]' : 'bg-red-50 text-[#DC2626]'"
+                                      x-text="item.type === 'income' ? '+' : '−'"></span>
+                                <div class="min-w-0">
+                                    <p class="font-medium text-slate-900 truncate" x-text="item.title"></p>
+                                    <p class="text-[11px] text-slate-400 num-tabular" x-text="item.date"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 shrink-0">
+                                <strong class="num-tabular text-sm"
+                                        :class="item.type === 'income' ? 'text-[#059669]' : 'text-[#DC2626]'"
+                                        x-text="`${item.type === 'income' ? '+' : '-'}${formatIDR(item.amount)}`"></strong>
+                                <button type="button" @click="removeCashflowEntry(item.id)" class="text-slate-400 hover:text-[#DC2626] text-base leading-none px-1" title="Hapus catatan">&times;</button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="pt-1" x-show="cashflowSummary.surplus >= 100000">
+                    <button type="button" @click="applyCashflowToInvestment()" class="wealth-btn-secondary w-full border-[#0F3D3E]/30 text-[#0F3D3E] hover:bg-[#f0f7f7]">
+                        Jadikan Sisa <span class="num-tabular font-bold" x-text="formatIDR(cashflowSummary.surplus)"></span> Sebagai Budget Investasi &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="rounded-3xl bg-[#F6FAF8] p-7 sm:p-10 space-y-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-emerald-900/10 pb-8">
             <div class="space-y-2 max-w-2xl">

@@ -91,6 +91,14 @@ export function compoundingEngine(passedConfig) {
 
         activeModule: 'beranda',
         heroAgeTab: '21',
+        cashflowEntries: [
+            { id: 1, type: 'income', title: 'Gaji / Pemasukan Utama', amount: 6000000, date: new Date().toISOString().slice(0, 10) },
+            { id: 2, type: 'expense', title: 'Kebutuhan Pokok & Makan', amount: 2500000, date: new Date().toISOString().slice(0, 10) },
+            { id: 3, type: 'expense', title: 'Transport & Tagihan', amount: 1500000, date: new Date().toISOString().slice(0, 10) },
+        ],
+        cashflowType: 'expense',
+        cashflowTitle: '',
+        cashflowAmount: 50000,
         modules: [
             { id: 'beranda', step: '0', label: 'Beranda' },
             { id: 'profil', step: '1', label: 'Cek Profil' },
@@ -368,6 +376,103 @@ export function compoundingEngine(passedConfig) {
         startWithAgePreset(preset) {
             this.applyPersonaPreset(preset);
             this.setModule('profil');
+        },
+
+        get cashflowSummary() {
+            const entries = Array.isArray(this.cashflowEntries) ? this.cashflowEntries : [];
+            const totalIncome = entries
+                .filter((e) => e.type === 'income')
+                .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+            const totalExpense = entries
+                .filter((e) => e.type === 'expense')
+                .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+            const surplus = totalIncome - totalExpense;
+            const savingRatePct = totalIncome > 0
+                ? Number(Math.max(0, (surplus / totalIncome) * 100).toFixed(1))
+                : 0;
+
+            let statusTone = 'safe';
+            let statusText = `Rasio tabungan sehat (${savingRatePct}%) siap dialokasikan ke aset investasi.`;
+            if (entries.length === 0) {
+                statusTone = 'neutral';
+                statusText = 'Belum ada catatan. Mulai catat pemasukan dan pengeluaranmu di sebelah kiri.';
+            } else if (surplus <= 0) {
+                statusTone = 'danger';
+                statusText = 'Pengeluaran melebihi atau menghabiskan pemasukan. Pangkas pos jajan sebelum berinvestasi.';
+            } else if (savingRatePct < 20) {
+                statusTone = 'warning';
+                statusText = `Tersisa ${savingRatePct}% untuk ditabung. Coba tingkatkan bertahap menuju minimal 20%.`;
+            }
+
+            return {
+                totalIncome,
+                totalExpense,
+                surplus,
+                savingRatePct,
+                statusTone,
+                statusText,
+            };
+        },
+
+        updateRawCashflowAmount(raw) {
+            const parsed = parseDigits(raw);
+            this.cashflowAmount = Math.min(1000000000, parsed);
+        },
+
+        normalizeCashflowAmount() {
+            if (!this.cashflowAmount || this.cashflowAmount < 1000) {
+                this.cashflowAmount = 10000;
+            }
+        },
+
+        setCashflowPreset(type, title, amount) {
+            this.cashflowType = type;
+            this.cashflowTitle = title;
+            this.cashflowAmount = amount;
+        },
+
+        addCashflowEntry() {
+            const amount = Math.max(1000, Number(this.cashflowAmount) || 0);
+            const fallbackTitle = this.cashflowType === 'income' ? 'Pemasukan Tambahan' : 'Pengeluaran Harian';
+            const title = (this.cashflowTitle || '').trim() || fallbackTitle;
+
+            this.cashflowEntries.unshift({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                type: this.cashflowType === 'income' ? 'income' : 'expense',
+                title: title.slice(0, 60),
+                amount,
+                date: new Date().toISOString().slice(0, 10),
+            });
+
+            this.cashflowTitle = '';
+            this.saveDraft();
+            this.showToast(
+                this.cashflowType === 'income'
+                    ? `Pemasukan ${formatIDR(amount)} dicatat.`
+                    : `Pengeluaran ${formatIDR(amount)} dicatat.`
+            );
+        },
+
+        removeCashflowEntry(id) {
+            this.cashflowEntries = this.cashflowEntries.filter((e) => e.id !== id);
+            this.saveDraft();
+        },
+
+        clearCashflowEntries() {
+            this.cashflowEntries = [];
+            this.saveDraft();
+            this.showToast('Buku kas dikosongkan. Silakan catat dari awal.');
+        },
+
+        applyCashflowToInvestment() {
+            if (this.cashflowSummary.surplus < 100000) {
+                this.showToast('Pastikan sisa uang dingin minimal Rp 100.000 terlebih dahulu.', 'error');
+                return;
+            }
+            this.monthlyBudget = Math.round(this.cashflowSummary.surplus);
+            this.saveDraft();
+            this.setModule('profil');
+            this.showToast(`Sisa uang dingin ${formatIDR(this.monthlyBudget)} diterapkan ke Peta Investasi.`);
         },
 
         applyPersonaPreset(preset) {
@@ -1881,6 +1986,7 @@ export function compoundingEngine(passedConfig) {
                     blueprintLabel: this.blueprintLabel,
                     contractSigned: this.contractSigned,
                     contractSignerName: this.contractSignerName,
+                    cashflowEntries: this.cashflowEntries,
                 };
                 localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(payload));
             } catch (_) {
@@ -1903,6 +2009,7 @@ export function compoundingEngine(passedConfig) {
                 if (typeof d.blueprintLabel === 'string') this.blueprintLabel = d.blueprintLabel;
                 if (typeof d.contractSigned === 'boolean') this.contractSigned = d.contractSigned;
                 if (typeof d.contractSignerName === 'string' && d.contractSignerName) this.contractSignerName = d.contractSignerName;
+                if (Array.isArray(d.cashflowEntries)) this.cashflowEntries = d.cashflowEntries;
             } catch (_) {
             }
         },
