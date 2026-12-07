@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-md px-4 py-12 sm:px-6">
     <div class="wealth-panel p-7 sm:p-8">
         <div class="mb-6">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Akun Investor Mandiri</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#132238]">Akun Investor Mandiri</p>
             <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-900">Masuk ke Ruang Pribadi</h1>
             <p class="mt-2 text-base text-slate-600">Simpan Peta Finansial Anda dan catat kedisiplinan menabung setiap bulan.</p>
         </div>
@@ -35,10 +35,10 @@
 
             <div class="flex items-center justify-between">
                 <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
-                    <input type="checkbox" name="remember" value="1" class="rounded border-slate-300 text-[#0F3D3E] focus:ring-[#0F3D3E]">
+                    <input type="checkbox" name="remember" value="1" class="rounded border-slate-300 text-[#132238] focus:ring-[#132238]">
                     Ingat sesi saya
                 </label>
-                <a href="{{ route('register') }}" class="text-sm font-medium text-[#0F3D3E] hover:underline">Daftar akun baru</a>
+                <a href="{{ route('register') }}" class="text-sm font-medium text-[#132238] hover:underline">Daftar akun baru</a>
             </div>
 
             <button type="submit" class="wealth-btn-primary w-full">Masuk</button>

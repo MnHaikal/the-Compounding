@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-md px-4 py-12 sm:px-6">
     <div class="wealth-panel p-7 sm:p-8">
         <div class="mb-6">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#0F3D3E]">Pendaftaran Gratis</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#132238]">Pendaftaran Gratis</p>
             <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-900">Buat Akun Investor</h1>
             <p class="mt-2 text-base text-slate-600">Simpan rancangan alokasi aset, komitmen anti-panik, dan catatan setoran bulananmu.</p>
         </div>
@@ -47,7 +47,7 @@
         </form>
 
         <p class="mt-5 text-center text-sm text-slate-600">
-            Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-[#0F3D3E] hover:underline">Masuk di sini</a>
+            Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-[#132238] hover:underline">Masuk di sini</a>
         </p>
     </div>
 </div>

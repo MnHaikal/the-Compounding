@@ -2,14 +2,14 @@
     <div class="py-4 sm:py-8 lg:py-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div class="lg:col-span-6 space-y-6">
-                <span class="inline-flex items-center gap-2 rounded-full bg-[#ECFDF5] px-4 py-1.5 text-xs font-semibold text-[#065F46]">
-                    <span class="h-2 w-2 rounded-full bg-[#059669]"></span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] px-4 py-1.5 text-xs font-semibold text-[#1E40AF]">
+                    <span class="h-2 w-2 rounded-full bg-[#1D4ED8]"></span>
                     Netral &amp; Edukatif &bull; Tanpa Jualan Produk
                 </span>
 
                 <h1 class="font-sans text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.12]">
                     Investasi Tenang untuk
-                    <span class="block sm:inline text-[#059669] underline decoration-emerald-400/70 decoration-4 underline-offset-8">Semua Usia</span>
+                    <span class="block sm:inline text-[#1D4ED8] underline decoration-blue-500/60 decoration-4 underline-offset-8">Semua Usia</span>
                 </h1>
 
                 <p class="text-lg text-slate-500 leading-relaxed max-w-lg">
@@ -27,19 +27,19 @@
             </div>
 
             <div class="lg:col-span-6 flex justify-center lg:justify-end">
-                <div class="w-full max-w-[460px] rounded-[2rem] bg-[#EBF8F2] p-6 sm:p-8">
-                    <div class="rounded-2xl bg-white p-6 shadow-[0_16px_40px_rgba(15,61,62,0.08)] space-y-5">
+                <div class="w-full max-w-[460px] rounded-[2rem] bg-[#EDF3FC] p-6 sm:p-8">
+                    <div class="rounded-2xl bg-white p-6 shadow-[0_16px_40px_rgba(19,34,56,0.08)] space-y-5">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Simulasi Usia</span>
                             <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs">
-                                <button type="button" @click="heroAgeTab = '21'" class="rounded-lg px-3 py-1 font-semibold transition" :class="heroAgeTab === '21' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600'">21 Thn</button>
-                                <button type="button" @click="heroAgeTab = '32'" class="rounded-lg px-3 py-1 font-semibold transition" :class="heroAgeTab === '32' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600'">32 Thn</button>
-                                <button type="button" @click="heroAgeTab = '45'" class="rounded-lg px-3 py-1 font-semibold transition" :class="heroAgeTab === '45' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600'">45+ Thn</button>
+                                <button type="button" @click="heroAgeTab = '21'" class="rounded-lg px-3 py-1 font-semibold transition" :class="heroAgeTab === '21' ? 'bg-[#132238] text-white' : 'text-slate-600'">21 Thn</button>
+                                <button type="button" @click="heroAgeTab = '32'" class="rounded-lg px-3 py-1 font-semibold transition" :class="heroAgeTab === '32' ? 'bg-[#132238] text-white' : 'text-slate-600'">32 Thn</button>
+                                <button type="button" @click="heroAgeTab = '45'" class="rounded-lg px-3 py-1 font-semibold transition" :class="heroAgeTab === '45' ? 'bg-[#132238] text-white' : 'text-slate-600'">45+ Thn</button>
                             </div>
                         </div>
 
                         <div class="space-y-1.5">
-                            <p class="text-xs font-bold text-[#059669]" x-text="heroAgePreview.badge"></p>
+                            <p class="text-xs font-bold text-[#1D4ED8]" x-text="heroAgePreview.badge"></p>
                             <p class="text-sm sm:text-[15px] font-medium text-slate-700 leading-relaxed" x-text="heroAgePreview.headline"></p>
                         </div>
 
@@ -47,20 +47,20 @@
                             <div class="space-y-1.5">
                                 <div class="flex justify-between font-medium text-slate-600">
                                     <span>Indeks / Saham Sehat</span>
-                                    <strong class="num-tabular text-[#0F3D3E]" x-text="`${heroAgePreview.equity}%`"></strong>
+                                    <strong class="num-tabular text-[#132238]" x-text="`${heroAgePreview.equity}%`"></strong>
                                 </div>
                                 <div class="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                                    <div class="h-full rounded-full bg-[#0F3D3E] transition-all duration-300" :style="`width: ${heroAgePreview.equity}%`"></div>
+                                    <div class="h-full rounded-full bg-[#132238] transition-all duration-300" :style="`width: ${heroAgePreview.equity}%`"></div>
                                 </div>
                             </div>
 
                             <div class="space-y-1.5">
                                 <div class="flex justify-between font-medium text-slate-600">
                                     <span>Obligasi / SBN Ritel</span>
-                                    <strong class="num-tabular text-[#059669]" x-text="`${heroAgePreview.fixed}%`"></strong>
+                                    <strong class="num-tabular text-[#1D4ED8]" x-text="`${heroAgePreview.fixed}%`"></strong>
                                 </div>
                                 <div class="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                                    <div class="h-full rounded-full bg-[#059669] transition-all duration-300" :style="`width: ${heroAgePreview.fixed}%`"></div>
+                                    <div class="h-full rounded-full bg-[#1D4ED8] transition-all duration-300" :style="`width: ${heroAgePreview.fixed}%`"></div>
                                 </div>
                             </div>
 
@@ -84,35 +84,35 @@
         </div>
     </div>
 
-    <div class="rounded-3xl bg-white border border-slate-100 shadow-[0_12px_40px_rgba(15,61,62,0.06)] px-6 py-7 sm:px-10">
+    <div class="rounded-3xl bg-white border border-slate-100 shadow-[0_12px_40px_rgba(19,34,56,0.06)] px-6 py-7 sm:px-10">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-center">
             <div>
                 <p class="text-xs font-medium text-slate-400">Modal Terjangkau</p>
-                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#059669] num-tabular">Mulai Rp 100 rb</p>
+                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#1D4ED8] num-tabular">Mulai Rp 100 rb</p>
                 <p class="mt-1 text-xs text-slate-500">Tak perlu menunggu kaya</p>
             </div>
             <div>
                 <p class="text-xs font-medium text-slate-400">Lintas Generasi</p>
-                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#059669] num-tabular">Usia 17 – 60+</p>
+                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#1D4ED8] num-tabular">Usia 17 – 60+</p>
                 <p class="mt-1 text-xs text-slate-500">Tidak pernah kata terlambat</p>
             </div>
             <div>
                 <p class="text-xs font-medium text-slate-400">Prinsip Teruji</p>
-                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#059669]">Buffett &amp; Housel</p>
+                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#1D4ED8]">Buffett &amp; Housel</p>
                 <p class="mt-1 text-xs text-slate-500">Fokus fundamental &amp; mental</p>
             </div>
             <div>
                 <p class="text-xs font-medium text-slate-400">Bebas Bias Komisi</p>
-                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#059669]">100% Netral</p>
+                <p class="mt-1.5 text-xl sm:text-2xl font-bold text-[#1D4ED8]">100% Netral</p>
                 <p class="mt-1 text-xs text-slate-500">Bukan promosi broker</p>
             </div>
         </div>
     </div>
 
-    <div class="rounded-3xl bg-[#F6FAF8] p-7 sm:p-10 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-emerald-900/10 pb-8">
+    <div class="rounded-3xl bg-[#F6F8FC] p-7 sm:p-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-900/10 pb-8">
             <div class="space-y-2 max-w-2xl">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#059669]">Belum Terlambat di Usia Matang</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Belum Terlambat di Usia Matang</p>
                 <h2 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                     90%+ kekayaan Warren Buffett terkumpul setelah usia 65 tahun.
                 </h2>
@@ -128,33 +128,33 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="rounded-2xl bg-white p-6 shadow-sm flex flex-col justify-between space-y-4">
                 <div class="space-y-2">
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F7F7] text-xs font-bold text-[#0F3D3E]">01</span>
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF2F7] text-xs font-bold text-[#132238]">01</span>
                     <h3 class="text-lg font-bold text-slate-900">Punya Alasan Beli &amp; Jual</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Tulis alasan fundamental &amp; harga wajar sebelum membeli agar terhindar dari FOMO.</p>
                 </div>
-                <button type="button" @click="setModule('antifomo'); antiFomoTab = 'mos'" class="text-left text-sm font-semibold text-[#059669] hover:underline">
+                <button type="button" @click="setModule('antifomo'); antiFomoTab = 'mos'" class="text-left text-sm font-semibold text-[#1D4ED8] hover:underline">
                     Uji Harga Wajar &rarr;
                 </button>
             </div>
 
             <div class="rounded-2xl bg-white p-6 shadow-sm flex flex-col justify-between space-y-4">
                 <div class="space-y-2">
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECFDF5] text-xs font-bold text-[#059669]">02</span>
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EFF6FF] text-xs font-bold text-[#1D4ED8]">02</span>
                     <h3 class="text-lg font-bold text-slate-900">Bertahan Saat Krisis</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Bantalan dana darurat &amp; SBN mencegahmu menjual rugi ketika pasar turun tajam.</p>
                 </div>
-                <button type="button" @click="setModule('krisis'); krisisTab = 'mesinwaktu'" class="text-left text-sm font-semibold text-[#059669] hover:underline">
+                <button type="button" @click="setModule('krisis'); krisisTab = 'mesinwaktu'" class="text-left text-sm font-semibold text-[#1D4ED8] hover:underline">
                     Coba Mesin Waktu Krisis &rarr;
                 </button>
             </div>
 
             <div class="rounded-2xl bg-white p-6 shadow-sm flex flex-col justify-between space-y-4">
                 <div class="space-y-2">
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0F7F7] text-xs font-bold text-[#0F3D3E]">03</span>
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF2F7] text-xs font-bold text-[#132238]">03</span>
                     <h3 class="text-lg font-bold text-slate-900">Sabar &amp; Konsisten</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Setoran rutin bulanan jauh lebih efektif daripada sering bertransaksi mengejar tren.</p>
                 </div>
-                <button type="button" @click="setModule('kalkulator')" class="text-left text-sm font-semibold text-[#059669] hover:underline">
+                <button type="button" @click="setModule('kalkulator')" class="text-left text-sm font-semibold text-[#1D4ED8] hover:underline">
                     Hitung Masa Depanmu &rarr;
                 </button>
             </div>

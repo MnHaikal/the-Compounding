@@ -10,9 +10,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" @click="applyPersonaPreset('genz')" class="wealth-chip" :class="age <= 25 && burdenCategory === 0 ? 'border-[#0F3D3E] bg-[#f0f7f7] text-[#0F3D3E] font-semibold' : ''">Gen Z (21 Thn)</button>
+            <button type="button" @click="applyPersonaPreset('genz')" class="wealth-chip" :class="age <= 25 && burdenCategory === 0 ? 'border-[#132238] bg-[#EEF2F7] text-[#132238] font-semibold' : ''">Gen Z (21 Thn)</button>
             <button type="button" @click="applyPersonaPreset('sandwich')" class="wealth-chip" :class="burdenCategory === 2 ? 'border-[#D97706] bg-amber-50 text-amber-900 font-semibold' : ''">Sandwich (32 Thn)</button>
-            <button type="button" @click="applyPersonaPreset('latestarter')" class="wealth-chip" :class="age >= 40 && burdenCategory !== 2 ? 'border-[#0F3D3E] bg-[#f0f7f7] text-[#0F3D3E] font-semibold' : ''">Usia Matang (43 Thn)</button>
+            <button type="button" @click="applyPersonaPreset('latestarter')" class="wealth-chip" :class="age >= 40 && burdenCategory !== 2 ? 'border-[#132238] bg-[#EEF2F7] text-[#132238] font-semibold' : ''">Usia Matang (43 Thn)</button>
         </div>
     </div>
 
@@ -21,7 +21,7 @@
             <div>
                 <div class="flex items-center justify-between mb-2">
                     <label for="hero-age" class="text-sm font-semibold text-slate-800">Usia Saat Ini</label>
-                    <span class="num-tabular text-base font-bold text-[#0F3D3E]" x-text="`${age} Tahun`"></span>
+                    <span class="num-tabular text-base font-bold text-[#132238]" x-text="`${age} Tahun`"></span>
                 </div>
                 <input id="hero-age" type="range" min="17" max="65" step="1" x-model.number="age" class="range-slider">
             </div>
@@ -29,8 +29,8 @@
             <div>
                 <p class="text-sm font-semibold text-slate-800 mb-2">Tanggungan Keluarga</p>
                 <div class="grid grid-cols-3 gap-2">
-                    <button type="button" @click="burdenCategory = 0" class="h-11 rounded-xl border text-sm font-medium transition" :class="burdenCategory === 0 ? 'border-[#0F3D3E] bg-[#0F3D3E] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">Lajang</button>
-                    <button type="button" @click="burdenCategory = 1" class="h-11 rounded-xl border text-sm font-medium transition" :class="burdenCategory === 1 ? 'border-[#0F3D3E] bg-[#0F3D3E] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">Berkeluarga</button>
+                    <button type="button" @click="burdenCategory = 0" class="h-11 rounded-xl border text-sm font-medium transition" :class="burdenCategory === 0 ? 'border-[#132238] bg-[#132238] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">Lajang</button>
+                    <button type="button" @click="burdenCategory = 1" class="h-11 rounded-xl border text-sm font-medium transition" :class="burdenCategory === 1 ? 'border-[#132238] bg-[#132238] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">Berkeluarga</button>
                     <button type="button" @click="burdenCategory = 2" class="h-11 rounded-xl border text-sm font-medium transition" :class="burdenCategory === 2 ? 'border-[#D97706] bg-[#D97706] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">Sandwich</button>
                 </div>
             </div>
@@ -90,7 +90,7 @@
                 </div>
 
                 <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
-                    <input type="checkbox" x-model="hasStarterEmergency" class="h-4 w-4 rounded border-slate-300 text-[#059669] focus:ring-[#059669]">
+                    <input type="checkbox" x-model="hasStarterEmergency" class="h-4 w-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]">
                     <span>Sudah punya dana darurat 1–3 bulan</span>
                 </label>
             </div>
@@ -98,7 +98,7 @@
 
         <div class="lg:col-span-6 wealth-panel p-6 space-y-5">
             <div class="flex items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-sm"
-                 :class="readinessStatus.tone === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : (readinessStatus.tone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]')">
+                 :class="readinessStatus.tone === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : (readinessStatus.tone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-blue-200 bg-[#EFF6FF] text-[#1E40AF]')">
                 <span class="font-semibold" x-text="readinessStatus.badge"></span>
                 <span class="num-tabular text-xs font-bold" x-text="`~${allocationProfile.weightedCagr}%/thn`"></span>
             </div>
@@ -109,17 +109,17 @@
                 </div>
 
                 <div class="sm:col-span-7 space-y-2.5">
-                    <div class="rounded-xl bg-[#f0f7f7] border border-[#b3d7d7] p-3 flex items-center justify-between">
+                    <div class="rounded-xl bg-[#EEF2F7] border border-[#CBD5E1] p-3 flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold text-[#0F3D3E]">Indeks / Saham (<span x-text="allocationProfile.equityPct"></span>%)</p>
+                            <p class="text-xs font-semibold text-[#132238]">Indeks / Saham (<span x-text="allocationProfile.equityPct"></span>%)</p>
                             <p class="text-[11px] text-slate-600">Tumbuh jangka panjang</p>
                         </div>
                         <strong class="num-tabular text-sm font-bold text-slate-900" x-text="formatIDR(allocationProfile.equityNominal)"></strong>
                     </div>
 
-                    <div class="rounded-xl bg-[#ecfdf5] border border-emerald-200 p-3 flex items-center justify-between">
+                    <div class="rounded-xl bg-[#EFF6FF] border border-blue-200 p-3 flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold text-[#065f46]">SBN Ritel (<span x-text="allocationProfile.fixedPct"></span>%)</p>
+                            <p class="text-xs font-semibold text-[#1E40AF]">SBN Ritel (<span x-text="allocationProfile.fixedPct"></span>%)</p>
                             <p class="text-[11px] text-slate-600">Aman dijamin negara</p>
                         </div>
                         <strong class="num-tabular text-sm font-bold text-slate-900" x-text="formatIDR(allocationProfile.fixedNominal)"></strong>
@@ -136,10 +136,10 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-t border-slate-100 pt-3">
-                <button type="button" @click="showAllocationDetail = !showAllocationDetail" class="font-semibold text-[#0F3D3E] hover:underline">
+                <button type="button" @click="showAllocationDetail = !showAllocationDetail" class="font-semibold text-[#132238] hover:underline">
                     <span x-text="showAllocationDetail ? 'Tutup Penjelasan' : 'Kenapa pembagiannya seperti ini?'"></span>
                 </button>
-                <button type="button" @click="setModule('komitmen'); komitmenTab = 'kuis'; quizActiveTab = 'pre'" class="font-semibold text-slate-600 hover:text-[#0F3D3E]">
+                <button type="button" @click="setModule('komitmen'); komitmenTab = 'kuis'; quizActiveTab = 'pre'" class="font-semibold text-slate-600 hover:text-[#132238]">
                     <span x-text="preTestResult ? `Skor Pre-Test: ${preTestResult.score_correct}/5` : 'Tes Insting FOMO (1 Menit)'"></span>
                 </button>
             </div>

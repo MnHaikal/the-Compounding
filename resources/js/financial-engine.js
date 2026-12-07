@@ -1277,7 +1277,7 @@ export function compoundingEngine(passedConfig) {
             canvas.dataset.initialized = 'true';
 
             const ctx = canvas.getContext('2d');
-            ctx.strokeStyle = '#0F3D3E';
+            ctx.strokeStyle = '#132238';
             ctx.lineWidth = 2.4;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
@@ -1527,7 +1527,7 @@ export function compoundingEngine(passedConfig) {
                     ],
                     datasets: [{
                         data: [prof.equityPct, prof.fixedPct, prof.cashPct],
-                        backgroundColor: ['#0F3D3E', '#059669', '#94A3B8'],
+                        backgroundColor: ['#132238', '#1D4ED8', '#94A3B8'],
                         borderWidth: 2,
                         borderColor: '#ffffff',
                         hoverOffset: 4,
@@ -1558,8 +1558,8 @@ export function compoundingEngine(passedConfig) {
                         {
                             label: 'Hasil Investasi (Nominal)',
                             data: sim.nominalSeries,
-                            borderColor: '#059669',
-                            backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                            borderColor: '#1D4ED8',
+                            backgroundColor: 'rgba(29, 78, 216, 0.08)',
                             borderWidth: 2.5,
                             fill: true,
                             tension: 0.25,
@@ -1580,7 +1580,7 @@ export function compoundingEngine(passedConfig) {
                         {
                             label: 'Uang Modal Sendiri',
                             data: sim.principalSeries,
-                            borderColor: '#0F3D3E',
+                            borderColor: '#132238',
                             borderWidth: 2,
                             fill: false,
                             tension: 0.2,
@@ -1635,7 +1635,7 @@ export function compoundingEngine(passedConfig) {
                         {
                             label: 'Jika Diinvestasikan (Aset Produktif)',
                             data: sim.assetSeries,
-                            backgroundColor: '#059669',
+                            backgroundColor: '#1D4ED8',
                             borderRadius: 4,
                         },
                         {
@@ -1685,8 +1685,8 @@ export function compoundingEngine(passedConfig) {
                         {
                             label: 'Investor Sabar (Rutin & Minim Biaya)',
                             data: sim.patientSeries,
-                            borderColor: '#059669',
-                            backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                            borderColor: '#1D4ED8',
+                            backgroundColor: 'rgba(29, 78, 216, 0.08)',
                             borderWidth: 2.5,
                             fill: true,
                             tension: 0.25,
@@ -1740,8 +1740,8 @@ export function compoundingEngine(passedConfig) {
                 {
                     label: this.crisisUseMyPortfolio ? `Portofolio Profilmu (${sim.equityPct}% Saham + ${sim.defensivePct}% Aman)` : 'Bertahan & Tetap Menabung (100% IHSG)',
                     data: sim.dcaPortfolio,
-                    borderColor: '#059669',
-                    backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                    borderColor: '#1D4ED8',
+                    backgroundColor: 'rgba(29, 78, 216, 0.08)',
                     borderWidth: 2.5,
                     fill: true,
                     tension: 0.25,

@@ -1,16 +1,16 @@
 <section id="kalkulator" class="scroll-mt-24 space-y-6">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
         <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]">Langkah 2 &bull; Kalkulator Masa Depan</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#132238]">Langkah 2 &bull; Kalkulator Masa Depan</p>
             <h2 class="mt-0.5 font-sans text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Hitung Pertumbuhan Tabunganmu</h2>
             <p class="mt-1 text-sm text-slate-600">Compounding = bunga berbunga saat keuntungan ikut menghasilkan keuntungan baru.</p>
         </div>
 
         <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shrink-0">
-            <button type="button" @click="plannerMode = 'forward'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'forward' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
+            <button type="button" @click="plannerMode = 'forward'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'forward' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:text-slate-900'">
                 Jika Saya Rutin Menabung (DCA)
             </button>
-            <button type="button" @click="plannerMode = 'reverse'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'reverse' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
+            <button type="button" @click="plannerMode = 'reverse'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'reverse' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:text-slate-900'">
                 Hitung Target Dana Pensiun
             </button>
         </div>
@@ -21,9 +21,9 @@
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <span class="text-sm font-semibold text-slate-900">Atur Angka</span>
                 <div class="flex gap-1.5">
-                    <button type="button" @click="compoundingStep = 1" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="compoundingStep === 1 ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-600'">1. Setoran</button>
-                    <button type="button" @click="compoundingStep = 2" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="compoundingStep === 2 ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-600'">2. Target</button>
-                    <button type="button" @click="compoundingStep = 3" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="compoundingStep === 3 ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-600'">3. Jajan</button>
+                    <button type="button" @click="compoundingStep = 1" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="compoundingStep === 1 ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-600'">1. Setoran</button>
+                    <button type="button" @click="compoundingStep = 2" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="compoundingStep === 2 ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-600'">2. Target</button>
+                    <button type="button" @click="compoundingStep = 3" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="compoundingStep === 3 ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-600'">3. Jajan</button>
                 </div>
             </div>
 
@@ -31,7 +31,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label for="calc-budget-text" class="text-sm font-medium text-slate-800">Tabungan per Bulan (DCA)</label>
-                        <span class="num-tabular text-sm font-bold text-[#0F3D3E]" x-text="formatIDR(monthlyBudget)"></span>
+                        <span class="num-tabular text-sm font-bold text-[#132238]" x-text="formatIDR(monthlyBudget)"></span>
                     </div>
                     <p class="mb-2 text-xs text-slate-500">Menabung nominal tetap rutin tiap bulan.</p>
                     <div class="relative mb-2.5">
@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label for="calc-stepup" class="text-sm font-medium text-slate-800">Kenaikan Tahunan (Step-Up)</label>
-                        <span class="num-tabular text-sm font-bold text-[#0F3D3E]" x-text="`${stepUpRatePct}% / thn`"></span>
+                        <span class="num-tabular text-sm font-bold text-[#132238]" x-text="`${stepUpRatePct}% / thn`"></span>
                     </div>
                     <p class="mb-2 text-xs text-slate-500">Tabungan naik bertahap seiring gaji naik.</p>
                     <input id="calc-stepup" type="range" min="0" max="15" step="1" x-model.number="stepUpRatePct" class="range-slider">
@@ -70,7 +70,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label for="calc-horizon" class="text-sm font-medium text-slate-800">Lama Menabung</label>
-                        <span class="num-tabular text-sm font-bold text-[#0F3D3E]" x-text="`${horizonYears} Tahun`"></span>
+                        <span class="num-tabular text-sm font-bold text-[#132238]" x-text="`${horizonYears} Tahun`"></span>
                     </div>
                     <input id="calc-horizon" type="range" min="1" max="50" step="1" x-model.number="horizonYears" class="range-slider">
                 </div>
@@ -78,7 +78,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label for="calc-return" class="text-sm font-medium text-slate-800">Hasil per Tahun (CAGR)</label>
-                        <span class="num-tabular text-sm font-bold" :class="expectedReturnPct > 15 ? 'text-[#DC2626]' : 'text-[#059669]'" x-text="`${Number(expectedReturnPct).toFixed(1).replace('.', ',')}%`"></span>
+                        <span class="num-tabular text-sm font-bold" :class="expectedReturnPct > 15 ? 'text-[#DC2626]' : 'text-[#1D4ED8]'" x-text="`${Number(expectedReturnPct).toFixed(1).replace('.', ',')}%`"></span>
                     </div>
                     <p class="mb-2 text-xs text-slate-500">CAGR = rata-rata pertumbuhan per tahun.</p>
                     <input id="calc-return" type="range" min="3" max="25" step="0.1" x-model.number="expectedReturnPct" class="range-slider">
@@ -122,8 +122,8 @@
 
                 <div class="divide-y divide-slate-200 border-t border-slate-200 text-sm num-tabular">
                     <div class="flex justify-between py-2"><span class="text-slate-600">10 Tahun:</span><strong class="text-slate-900" x-text="formatCompactIDR(latteFactorResult.fv10)"></strong></div>
-                    <div class="flex justify-between py-2"><span class="text-slate-600">20 Tahun:</span><strong class="text-[#059669]" x-text="formatCompactIDR(latteFactorResult.fv20)"></strong></div>
-                    <div class="flex justify-between py-2"><span class="text-slate-600">30 Tahun:</span><strong class="text-[#0F3D3E]" x-text="formatCompactIDR(latteFactorResult.fv30)"></strong></div>
+                    <div class="flex justify-between py-2"><span class="text-slate-600">20 Tahun:</span><strong class="text-[#1D4ED8]" x-text="formatCompactIDR(latteFactorResult.fv20)"></strong></div>
+                    <div class="flex justify-between py-2"><span class="text-slate-600">30 Tahun:</span><strong class="text-[#132238]" x-text="formatCompactIDR(latteFactorResult.fv30)"></strong></div>
                 </div>
 
                 <div class="flex justify-between pt-1">
@@ -135,7 +135,7 @@
 
         <div class="lg:col-span-7 space-y-4">
             <div class="rounded-lg border px-4 py-3 flex items-start gap-3 text-sm"
-                 :class="realityCheck.status === 'danger' ? 'border-red-300 bg-red-50 text-red-900' : (realityCheck.status === 'warning' ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]')">
+                 :class="realityCheck.status === 'danger' ? 'border-red-300 bg-red-50 text-red-900' : (realityCheck.status === 'warning' ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-blue-200 bg-[#EFF6FF] text-[#1E40AF]')">
                 <svg class="h-5 w-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
                 <div>
                     <p class="font-semibold" x-text="realityCheck.zoneLabel"></p>
@@ -147,11 +147,11 @@
                 <div class="grid grid-cols-3 gap-3 border-b border-slate-200 pb-4">
                     <div>
                         <p class="text-xs text-slate-500">Modal Sendiri</p>
-                        <p class="mt-0.5 num-tabular text-lg font-bold text-[#0F3D3E]" x-text="formatCompactIDR(forwardSimulation.finalPrincipal)"></p>
+                        <p class="mt-0.5 num-tabular text-lg font-bold text-[#132238]" x-text="formatCompactIDR(forwardSimulation.finalPrincipal)"></p>
                     </div>
                     <div>
                         <p class="text-xs text-slate-500">Hasil Akhir</p>
-                        <p class="mt-0.5 num-tabular text-lg font-bold text-[#059669]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
+                        <p class="mt-0.5 num-tabular text-lg font-bold text-[#1D4ED8]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
                     </div>
                     <div>
                         <p class="text-xs text-slate-500">Setelah Inflasi 3,5%</p>
@@ -169,12 +169,12 @@
                         <p class="mt-0.5 font-bold text-slate-700" x-text="formatCompactIDR(forwardSimulation.conservativeNominal)"></p>
                     </div>
                     <div class="border-x border-slate-200 px-2.5">
-                        <p class="text-[#0F3D3E] font-semibold">Target Utama (<span x-text="`${Number(expectedReturnPct).toFixed(1)}%`"></span>)</p>
-                        <p class="mt-0.5 font-bold text-[#059669]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
+                        <p class="text-[#132238] font-semibold">Target Utama (<span x-text="`${Number(expectedReturnPct).toFixed(1)}%`"></span>)</p>
+                        <p class="mt-0.5 font-bold text-[#1D4ED8]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
                     </div>
                     <div class="pl-1">
                         <p class="text-slate-500">Optimis (<span x-text="`${forwardSimulation.optimisticPct}%`"></span>)</p>
-                        <p class="mt-0.5 font-bold text-[#0F3D3E]" x-text="formatCompactIDR(forwardSimulation.optimisticNominal)"></p>
+                        <p class="mt-0.5 font-bold text-[#132238]" x-text="formatCompactIDR(forwardSimulation.optimisticNominal)"></p>
                     </div>
                 </div>
 
@@ -182,8 +182,8 @@
                     <p class="text-sm font-medium text-slate-800" x-text="forwardInsightText"></p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-200 pt-3">
-                        <div class="rounded-lg border border-emerald-200 bg-white p-3">
-                            <p class="text-xs font-semibold text-[#059669]">Gaji Pensiun (Aturan 4%/thn)</p>
+                        <div class="rounded-lg border border-blue-200 bg-white p-3">
+                            <p class="text-xs font-semibold text-[#1D4ED8]">Gaji Pensiun (Aturan 4%/thn)</p>
                             <p class="mt-0.5 num-tabular text-base font-bold text-slate-900" x-text="`${formatIDR(forwardSimulation.safeMonthlyIncomeReal)} / bln`"></p>
                             <p class="text-xs text-slate-500">Setara daya beli hari ini</p>
                         </div>
@@ -223,7 +223,7 @@
             <div>
                 <div class="flex justify-between text-sm mb-1">
                     <label for="rev-years" class="font-medium text-slate-800">Jangka Waktu</label>
-                    <span class="num-tabular font-bold text-[#0F3D3E]" x-text="`${reverseYears} Tahun`"></span>
+                    <span class="num-tabular font-bold text-[#132238]" x-text="`${reverseYears} Tahun`"></span>
                 </div>
                 <input id="rev-years" type="range" min="1" max="50" step="1" x-model.number="reverseYears" class="range-slider">
             </div>
@@ -231,7 +231,7 @@
             <div>
                 <div class="flex justify-between text-sm mb-1">
                     <label for="rev-return" class="font-medium text-slate-800">Hasil Tahunan</label>
-                    <span class="num-tabular font-bold text-[#059669]" x-text="`${Number(reverseReturnPct).toFixed(1).replace('.', ',')}%`"></span>
+                    <span class="num-tabular font-bold text-[#1D4ED8]" x-text="`${Number(reverseReturnPct).toFixed(1).replace('.', ',')}%`"></span>
                 </div>
                 <input id="rev-return" type="range" min="4" max="15" step="0.1" x-model.number="reverseReturnPct" class="range-slider">
             </div>
@@ -239,13 +239,13 @@
 
         <div class="lg:col-span-7 wealth-panel p-6 space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="rounded-lg bg-[#0F3D3E] p-4 text-white">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Sisihkan per Bulan</p>
+                <div class="rounded-lg bg-[#132238] p-4 text-white">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">Sisihkan per Bulan</p>
                     <p class="mt-1 num-tabular text-2xl font-bold" x-text="formatIDR(reverseGoalResult.requiredMonthly)"></p>
                 </div>
-                <div class="rounded-lg border border-emerald-200 bg-[#ecfdf5] p-4">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-[#065f46]">Ekuivalen per Hari</p>
-                    <p class="mt-1 num-tabular text-2xl font-bold text-[#065f46]" x-text="formatIDR(reverseGoalResult.requiredDaily)"></p>
+                <div class="rounded-lg border border-blue-200 bg-[#EFF6FF] p-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#1E40AF]">Ekuivalen per Hari</p>
+                    <p class="mt-1 num-tabular text-2xl font-bold text-[#1E40AF]" x-text="formatIDR(reverseGoalResult.requiredDaily)"></p>
                 </div>
             </div>
 
@@ -255,8 +255,8 @@
                     <span class="num-tabular" x-text="`Bunga Berbunga: ${reverseGoalResult.interestSharePct}%`"></span>
                 </div>
                 <div class="flex h-4 w-full overflow-hidden rounded-md border border-slate-200">
-                    <div class="bg-[#0F3D3E]" :style="`width: ${reverseGoalResult.principalSharePct}%`"></div>
-                    <div class="bg-[#059669]" :style="`width: ${reverseGoalResult.interestShareNum}%`"></div>
+                    <div class="bg-[#132238]" :style="`width: ${reverseGoalResult.principalSharePct}%`"></div>
+                    <div class="bg-[#1D4ED8]" :style="`width: ${reverseGoalResult.interestShareNum}%`"></div>
                 </div>
                 <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-700 num-tabular">
                     <span>Modal Sendiri: <strong x-text="formatCompactIDR(reverseGoalResult.totalPrincipal)"></strong></span>
@@ -317,7 +317,7 @@
                     <template x-for="asset in assetClasses" :key="asset.code">
                         <tr>
                             <td class="py-2 pr-3 font-semibold text-slate-900" x-text="asset.name"></td>
-                            <td class="py-2 px-3 num-tabular font-bold text-[#059669]" x-text="`${asset.historical_return_min.toFixed(1)}% – ${asset.historical_return_max.toFixed(1)}%`"></td>
+                            <td class="py-2 px-3 num-tabular font-bold text-[#1D4ED8]" x-text="`${asset.historical_return_min.toFixed(1)}% – ${asset.historical_return_max.toFixed(1)}%`"></td>
                             <td class="py-2 px-3 text-xs font-semibold text-slate-700" x-text="asset.volatility_level"></td>
                             <td class="py-2 pl-3 text-xs text-slate-600" x-text="asset.historical_basis"></td>
                         </tr>
