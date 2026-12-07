@@ -154,7 +154,7 @@
                         <p class="mt-0.5 num-tabular text-lg font-bold text-[#059669]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
                     </div>
                     <div>
-                        <p class="text-xs text-slate-500">Setelah Inflasi 3,5%</p>
+                        <p class="text-xs text-slate-500">Setelah Inflasi 4,5%</p>
                         <p class="mt-0.5 num-tabular text-lg font-bold text-[#DC2626]" x-text="formatCompactIDR(forwardSimulation.finalReal)"></p>
                     </div>
                 </div>

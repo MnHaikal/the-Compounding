@@ -2,7 +2,7 @@ import Chart from 'chart.js/auto';
 
 const chartRegistry = new Map();
 
-const INFLATION_ANNUAL = 0.035;
+const INFLATION_ANNUAL = 0.045; // Rata-rata historis inflasi BPS 20 tahun (2006-2025: ~4,5%)
 const FORMAL_RETIREMENT_AGE = 59;
 const LOCAL_STATE_KEY = 'the_compounding_draft_v3';
 
@@ -1567,7 +1567,7 @@ export function compoundingEngine(passedConfig) {
                             pointHoverRadius: 5,
                         },
                         {
-                            label: 'Nilai Asli Setelah Inflasi (3,5%/thn)',
+                            label: 'Nilai Asli Setelah Inflasi (4,5%/thn)',
                             data: sim.realSeries,
                             borderColor: '#DC2626',
                             borderDash: [5, 4],

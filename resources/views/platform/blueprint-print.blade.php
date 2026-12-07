@@ -150,7 +150,7 @@
                         <strong class="num-tabular text-[#059669]">Rp{{ number_format($projectedNominal, 0, ',', '.') }}</strong>
                     </div>
                     <div class="py-1.5 flex justify-between gap-2">
-                        <span class="text-slate-600">Nilai Riil (Inflasi 3,5%)</span>
+                        <span class="text-slate-600">Nilai Riil (Inflasi 4,5%)</span>
                         <strong class="num-tabular text-slate-800">Rp{{ number_format($realPurchasingPower, 0, ',', '.') }}</strong>
                     </div>
                 </div>

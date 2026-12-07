@@ -4,7 +4,8 @@ namespace App\Services;
 
 class CompoundingMathService
 {
-    public const INFLATION_ANNUAL = 0.035;
+    // Rata-rata historis inflasi Indonesia 20 tahun BPS (2006-2025: 4,54% aritmatik / 4,51% geometrik)
+    public const INFLATION_ANNUAL = 0.045;
 
     /**
      * Exact parity with financial-engine.js forwardSimulation.
