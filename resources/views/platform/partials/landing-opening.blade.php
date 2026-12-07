@@ -232,6 +232,24 @@
                 </div>
             </div>
         </div>
+
+        <div x-show="showCashflowAppreciation" x-transition
+             class="rounded-2xl border border-emerald-200 bg-[#F0FDF7] p-5 sm:p-6 flex items-start justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+                <p class="font-sans text-base sm:text-lg font-bold text-[#0F3D3E]">
+                    Langkah Kecilmu Hari Ini Sedang Membangun Sejarah Besar.
+                </p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Di tengah dunia yang serba instan dan penuh godaan untuk mengambil jalan pintas, memilih untuk tetap disiplin mencatat dan menjaga komitmen setiap bulan adalah bentuk keberanian yang langka.
+                </p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Setiap catatan yang kamu buat bukan sekadar angka&mdash;itu adalah bukti kendali diri, kesabaran, dan penghormatan terhadap masa depanmu sendiri. Efek bola salju (<em>compounding</em>) tidak pernah dimulai dari satu lompatan raksasa, melainkan dari ketekunan orang-orang seperti kamu yang tetap bertahan saat orang lain menyerah.
+                </p>
+            </div>
+            <button type="button" @click="showCashflowAppreciation = false" class="text-xs font-semibold text-slate-500 hover:text-slate-900 shrink-0 px-2.5 py-1 rounded-lg hover:bg-white/80 transition">
+                Tutup
+            </button>
+        </div>
     </div>
 
     <div class="rounded-3xl bg-[#F6FAF8] p-7 sm:p-10 space-y-8">

@@ -99,6 +99,8 @@ export function compoundingEngine(passedConfig) {
         cashflowType: 'expense',
         cashflowTitle: '',
         cashflowAmount: 50000,
+        showCashflowAppreciation: false,
+        showDisciplineAppreciation: false,
         modules: [
             { id: 'beranda', step: '0', label: 'Beranda' },
             { id: 'profil', step: '1', label: 'Cek Profil' },
@@ -445,6 +447,7 @@ export function compoundingEngine(passedConfig) {
             });
 
             this.cashflowTitle = '';
+            this.showCashflowAppreciation = true;
             this.saveDraft();
             this.showToast(
                 this.cashflowType === 'income'
@@ -1553,6 +1556,7 @@ export function compoundingEngine(passedConfig) {
                 this.disciplineLogs.unshift(data.log);
                 this.disciplineSummary = data.summary;
                 this.newLog.reflection_note = '';
+                this.showDisciplineAppreciation = true;
                 this.showToast(data.message);
             } catch (err) {
                 this.showToast(err.message || 'Terjadi kendala saat menyimpan catatan.', 'error');
