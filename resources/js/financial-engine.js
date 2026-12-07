@@ -3,7 +3,7 @@ import Chart from 'chart.js/auto';
 const chartRegistry = new Map();
 
 const INFLATION_ANNUAL = 0.035;
-const FORMAL_RETIREMENT_AGE = 56;
+const FORMAL_RETIREMENT_AGE = 59;
 const LOCAL_STATE_KEY = 'the_compounding_draft_v3';
 
 export function formatIDR(value) {
@@ -577,7 +577,7 @@ export function compoundingEngine(passedConfig) {
                         emergencyMonths = 4;
                     }
                     modeLabel = 'Memenangkan Waktu (Usia Muda)';
-                    rationale = 'Dengan waktu 30+ tahun sebelum usia 56, kamu punya keunggulan terbesar. Porsi ekuitas 70%–75% memaksimalkan pertumbuhan jangka panjang tanpa khawatir gejolak jangka pendek.';
+                    rationale = 'Dengan waktu 30+ tahun sebelum usia pensiun 59, kamu punya keunggulan terbesar. Porsi ekuitas 70%–75% memaksimalkan pertumbuhan jangka panjang tanpa khawatir gejolak jangka pendek.';
                     personaLabel = 'Usia Muda (17–25 Tahun)';
                 } else {
                     if (burden === 1) {
@@ -750,7 +750,7 @@ export function compoundingEngine(passedConfig) {
         get forwardInsightText() {
             const sim = this.forwardSimulation;
             const targetNote = sim.freedomAge !== null
-                ? (sim.yearsEarlier > 0 ? `Tercapai usia ${sim.freedomAge} thn (${sim.yearsEarlier} thn sebelum pensiun 56).` : `Tercapai di usia ${sim.freedomAge} thn.`)
+                ? (sim.yearsEarlier > 0 ? `Tercapai usia ${sim.freedomAge} thn (${sim.yearsEarlier} thn sebelum pensiun 59).` : `Tercapai di usia ${sim.freedomAge} thn.`)
                 : `Target ${formatCompactIDR(this.targetFutureValue)} belum tercapai dalam ${this.horizonYears} thn.`;
 
             return `Modal ${formatCompactIDR(sim.finalPrincipal)} tumbuh menjadi ${formatCompactIDR(sim.finalNominal)} (daya beli ${formatCompactIDR(sim.finalReal)} hari ini). ${targetNote}`;

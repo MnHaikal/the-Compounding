@@ -18,8 +18,8 @@ class AssetClassSeeder extends Seeder
                 'historical_return_max' => 5.50,
                 'default_benchmark_cagr' => 5.15,
                 'volatility_level' => VolatilityLevel::LOW,
-                'description' => 'Instrumen likuiditas tinggi yang menempatkan dana pada deposito bank umum BUKU IV dan obligasi jangka pendek di bawah 1 tahun. Berfungsi sebagai sabuk pengaman dana darurat dan perisai volatilitas.',
-                'historical_basis' => 'Rata-rata suku bunga deposito bank umum BUKU IV + SBI 2004–2024',
+                'description' => 'Instrumen likuiditas tinggi yang menempatkan dana pada deposito bank umum KBMI 4 (POJK 12/2021) dan obligasi/SRBI jangka pendek di bawah 1 tahun. Berfungsi sebagai sabuk pengaman dana darurat dan perisai volatilitas.',
+                'historical_basis' => 'Rata-rata imbal hasil deposito bank umum KBMI 4 + SRBI/SBI 2006–2026',
             ],
             [
                 'code' => 'SBN',
@@ -28,8 +28,8 @@ class AssetClassSeeder extends Seeder
                 'historical_return_max' => 6.80,
                 'default_benchmark_cagr' => 6.40,
                 'volatility_level' => VolatilityLevel::LOW,
-                'description' => 'Obligasi ritel negara (ORI, SBR, ST, SR) dengan kupon berkala dan jaminan pembayaran pokok serta imbal hasil oleh negara melalui APBN. Cocok sebagai jangkar pendapatan tetap dan perlindungan modal.',
-                'historical_basis' => 'Seri penerbitan ORI & SBR Kementerian Keuangan RI 2014–2024',
+                'description' => 'Obligasi ritel negara (ORI, SBR, ST, SR) dengan kupon berkala (PPh final 10% sesuai PP 91/2021) dan jaminan pembayaran pokok serta imbal hasil oleh negara melalui APBN. Cocok sebagai jangkar pendapatan tetap dan perlindungan modal.',
+                'historical_basis' => 'Rata-rata hasil bersih seri ORI, SBR, SR & ST Kementerian Keuangan RI 2014–2026 (setelah PPh 10%)',
             ],
             [
                 'code' => 'GOLD',
@@ -38,8 +38,8 @@ class AssetClassSeeder extends Seeder
                 'historical_return_max' => 9.00,
                 'default_benchmark_cagr' => 8.25,
                 'volatility_level' => VolatilityLevel::MODERATE,
-                'description' => 'Aset pelindung daya beli (inflation hedge) terhadap depresiasi mata uang jangka panjang dan guncangan geopolitik, meski tidak menghasilkan arus kas kupon maupun dividen.',
-                'historical_basis' => 'Data historis harga spot emas batangan PT Antam Tbk 2003–2023',
+                'description' => 'Aset pelindung daya beli (inflation hedge) terhadap depresiasi mata uang jangka panjang dan guncangan geopolitik, tanpa arus kas kupon/dividen serta perlu memperhitungkan selisih buyback dan PPh 22.',
+                'historical_basis' => 'Asumsi moderat jangka panjang berbasis harga emas batangan PT Antam Tbk 2006–2026 (bukan proyeksi reli sesaat)',
             ],
             [
                 'code' => 'INDEX_STOCK',
@@ -49,7 +49,7 @@ class AssetClassSeeder extends Seeder
                 'default_benchmark_cagr' => 11.50,
                 'volatility_level' => VolatilityLevel::HIGH,
                 'description' => 'Kepemilikan atas kumpulan perusahaan berfundamental kuat dengan rekam jejak arus kas operasional positif dan keunggulan kompetitif (economic moat). Fluktuatif jangka pendek, unggul secara majemuk multi-dekade.',
-                'historical_basis' => 'Total return historis (price appreciation + dividen) IHSG & Indeks IDX30 rentang 20 tahun',
+                'historical_basis' => 'Rata-rata total return historis 20 tahun (2006–2026, termasuk dividen) IHSG & IDX30 — gunakan skenario Konservatif (-2%) untuk batas aman',
             ],
         ];
 

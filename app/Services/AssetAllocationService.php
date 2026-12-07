@@ -74,7 +74,7 @@ class AssetAllocationService
                     $fixed = 45.0;
                     $equity = 30.0;
                     $modeLabel = 'Sabuk Pengaman Sandwich + Catch-Up Mode';
-                    $rationale = 'Prioritas utama melindungi arus kas dua generasi sekaligus mengamankan modal menjelang usia pensiun 56 tahun. Porsi RDPU (25%) dan SBN Ritel (45%) menjaga likuiditas, sementara 30% dialokasikan pada ekuitas dividen stabil.';
+                    $rationale = 'Prioritas utama melindungi arus kas dua generasi sekaligus mengamankan modal menjelang usia pensiun 59 tahun (BPJS JP 2025+). Porsi RDPU (25%) dan SBN Ritel (45%) menjaga likuiditas, sementara 30% dialokasikan pada ekuitas dividen stabil.';
                 } else {
                     $cash = 22.0;
                     $fixed = 45.0;
@@ -112,7 +112,7 @@ class AssetAllocationService
                     $emergencyMonths = 4;
                 }
                 $modeLabel = 'Memenangkan Waktu (Runway Muda)';
-                $rationale = 'Horizon 30+ tahun sebelum usia pensiun 56 memberi keunggulan majemuk terbesar. Porsi ekuitas/indeks 70%–75% memaksimalkan pertumbuhan jangka panjang dengan 20% jangkar SBN.';
+                $rationale = 'Horizon 30+ tahun sebelum usia pensiun 59 tahun memberi keunggulan majemuk terbesar. Porsi ekuitas/indeks 70%–75% memaksimalkan pertumbuhan jangka panjang dengan 20% jangkar SBN.';
                 $personaLabel = 'Gen Z / Pemula Usia 17–25';
             } else {
                 if ($burden === BurdenCategory::MARRIED_WITH_CHILDREN) {
@@ -128,7 +128,7 @@ class AssetAllocationService
                     $equity = 65.0;
                     $emergencyMonths = 6;
                     $modeLabel = 'Akselerasi Karir Awal';
-                    $rationale = 'Fleksibilitas tanggungan tinggi dengan runway >16 tahun sebelum usia 56 memungkinkan porsi pertumbuhan 65% ekuitas indeks yang ditopang 35% aset stabil.';
+                    $rationale = 'Fleksibilitas tanggungan tinggi dengan runway >19 tahun sebelum usia pensiun 59 memungkinkan porsi pertumbuhan 65% ekuitas indeks yang ditopang 35% aset stabil.';
                 }
                 $personaLabel = 'Pekerja Produktif Usia 26–39';
             }
