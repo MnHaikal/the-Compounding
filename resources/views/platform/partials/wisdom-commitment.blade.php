@@ -6,10 +6,10 @@
         </div>
 
         <div class="inline-flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 gap-1">
-            <button type="button" @click="komitmenTab = 'kontrak'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'kontrak' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Cetak &amp; Tanda Tangan</button>
-            <button type="button" @click="komitmenTab = 'habit'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'habit' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Habit Tracker</button>
-            <button type="button" @click="komitmenTab = 'kuis'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'kuis' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Kuis Pre/Post</button>
-            <button type="button" @click="komitmenTab = 'buku'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'buku' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">3 Buku Klasik</button>
+            <button type="button" @click="komitmenTab = 'kontrak'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'kontrak' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Cetak &amp; Tanda Tangan</button>
+            <button type="button" @click="komitmenTab = 'habit'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'habit' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Habit Tracker</button>
+            <button type="button" @click="komitmenTab = 'kuis'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'kuis' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Kuis Pre/Post</button>
+            <button type="button" @click="komitmenTab = 'buku'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="komitmenTab === 'buku' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">3 Buku Klasik</button>
         </div>
     </div>
 
@@ -61,7 +61,7 @@
                                 <p class="text-slate-600 num-tabular" x-text="`Usia ${bp.profile_age} • ${formatCompactIDR(bp.monthly_budget)}/bln`"></p>
                             </div>
                             <div class="flex items-center gap-3 shrink-0">
-                                <a :href="bp.print_url" target="_blank" rel="noopener" class="font-semibold text-[#132238] hover:underline">Cetak A4</a>
+                                <a :href="bp.print_url" target="_blank" rel="noopener" class="font-semibold text-[#0F3D3E] hover:underline">Cetak A4</a>
                                 <button type="button" @click="deleteBlueprint(bp.id)" class="font-semibold text-[#DC2626] hover:underline">Hapus</button>
                             </div>
                         </div>
@@ -81,7 +81,7 @@
     <div x-show="komitmenTab === 'habit'" class="wealth-panel p-6 space-y-4">
         <div class="flex items-center justify-between">
             <h3 class="text-lg font-bold text-slate-900">Pelacak Kebiasaan &amp; Audit Emosi</h3>
-            <span class="num-tabular text-base font-bold text-[#1D4ED8]" x-text="`${disciplineSummary.current_streak} Bln Konsisten`"></span>
+            <span class="num-tabular text-base font-bold text-[#059669]" x-text="`${disciplineSummary.current_streak} Bln Konsisten`"></span>
         </div>
 
         @auth
@@ -90,7 +90,7 @@
                     <div class="grid grid-cols-3 gap-2.5 text-center num-tabular text-xs">
                         <div class="wealth-subpanel p-3">
                             <p class="text-slate-500">Kepatuhan</p>
-                            <p class="text-base font-bold text-[#1D4ED8]" x-text="`${disciplineSummary.compliance_rate_pct}%`"></p>
+                            <p class="text-base font-bold text-[#059669]" x-text="`${disciplineSummary.compliance_rate_pct}%`"></p>
                         </div>
                         <div class="wealth-subpanel p-3">
                             <p class="text-slate-500">Total Setor</p>
@@ -105,10 +105,10 @@
                     <div class="wealth-subpanel p-3.5 space-y-1.5" x-show="emotionalAuditStats.total > 0">
                         <div class="flex justify-between text-xs font-semibold text-slate-700">
                             <span>Audit Emosi Setoran</span>
-                            <span class="num-tabular text-[#1D4ED8]" x-text="`${emotionalAuditStats.tenangPct}% Tenang`"></span>
+                            <span class="num-tabular text-[#059669]" x-text="`${emotionalAuditStats.tenangPct}% Tenang`"></span>
                         </div>
                         <div class="flex h-3 w-full overflow-hidden rounded border border-slate-200">
-                            <div class="bg-[#1D4ED8]" :style="`width: ${emotionalAuditStats.tenangPct}%`"></div>
+                            <div class="bg-[#059669]" :style="`width: ${emotionalAuditStats.tenangPct}%`"></div>
                             <div class="bg-[#D97706]" :style="`width: ${emotionalAuditStats.cemasPct}%`"></div>
                             <div class="bg-slate-400" :style="`width: ${emotionalAuditStats.serakahPct}%`"></div>
                             <div class="bg-[#DC2626]" :style="`width: ${emotionalAuditStats.fomoPct}%`"></div>
@@ -134,7 +134,7 @@
                         </div>
                         <div class="flex items-center justify-between gap-2">
                             <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                <input type="checkbox" x-model="newLog.disciplined_status" class="h-4 w-4 rounded border-slate-300 text-[#132238]">
+                                <input type="checkbox" x-model="newLog.disciplined_status" class="h-4 w-4 rounded border-slate-300 text-[#0F3D3E]">
                                 Sesuai rencana awal
                             </label>
                             <button type="button" @click="addDisciplineLog()" :disabled="savingLog" class="wealth-btn-primary h-10 text-xs">Catat Setoran</button>
@@ -172,21 +172,21 @@
                 <p class="mt-0.5 text-sm text-slate-500">5 skenario singkat untuk mengukur kesiapanmu menghindari bias &amp; FOMO.</p>
             </div>
             <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 shrink-0">
-                <button type="button" @click="switchQuizTab('pre')" class="h-9 rounded-lg px-4 text-xs font-semibold transition" :class="quizActiveTab === 'pre' ? 'bg-white text-[#132238] shadow-sm' : 'text-slate-600'">Pre-Test</button>
-                <button type="button" @click="switchQuizTab('post')" class="h-9 rounded-lg px-4 text-xs font-semibold transition" :class="quizActiveTab === 'post' ? 'bg-white text-[#132238] shadow-sm' : 'text-slate-600'">Post-Test</button>
+                <button type="button" @click="switchQuizTab('pre')" class="h-9 rounded-lg px-4 text-xs font-semibold transition" :class="quizActiveTab === 'pre' ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">Pre-Test</button>
+                <button type="button" @click="switchQuizTab('post')" class="h-9 rounded-lg px-4 text-xs font-semibold transition" :class="quizActiveTab === 'post' ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">Post-Test</button>
             </div>
         </div>
 
         <template x-if="literacyDelta">
-            <div class="rounded-2xl border border-blue-200/80 bg-[#EFF6FF] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm num-tabular">
-                <span class="font-semibold text-[#1E40AF]">Skor Pemahaman: <strong x-text="`${preTestResult.score_correct}/5 → ${postTestResult.score_correct}/5`"></strong></span>
-                <span class="font-bold text-[#1D4ED8]" x-text="literacyDelta.fomoReduction >= 0 ? `Bias FOMO Turun ${literacyDelta.fomoReduction}%` : `Perubahan Bias +${Math.abs(literacyDelta.fomoReduction)}%`"></span>
+            <div class="rounded-2xl border border-emerald-200/80 bg-[#F0FDF7] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm num-tabular">
+                <span class="font-semibold text-[#065F46]">Skor Pemahaman: <strong x-text="`${preTestResult.score_correct}/5 → ${postTestResult.score_correct}/5`"></strong></span>
+                <span class="font-bold text-[#059669]" x-text="literacyDelta.fomoReduction >= 0 ? `Bias FOMO Turun ${literacyDelta.fomoReduction}%` : `Perubahan Bias +${Math.abs(literacyDelta.fomoReduction)}%`"></span>
             </div>
         </template>
 
         <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-[#132238]" x-text="`Soal ${quizQuestionIdx + 1} dari ${activeQuizQuestions.length}`"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]" x-text="`Soal ${quizQuestionIdx + 1} dari ${activeQuizQuestions.length}`"></span>
 
                 <div class="flex items-center gap-1.5">
                     <template x-for="(qItem, idx) in activeQuizQuestions" :key="`step_${quizActiveTab}_${qItem.id}`">
@@ -194,9 +194,9 @@
                                 @click="quizQuestionIdx = idx; quizShowAllReview = false"
                                 class="h-8 w-8 rounded-lg text-xs font-bold num-tabular transition"
                                 :class="quizQuestionIdx === idx
-                                    ? 'bg-[#132238] text-white shadow-sm'
+                                    ? 'bg-[#0F3D3E] text-white shadow-sm'
                                     : (activeQuizAnswers[qItem.id]
-                                        ? 'bg-[#EFF6FF] text-[#1E40AF] border border-blue-200'
+                                        ? 'bg-[#ECFDF5] text-[#065F46] border border-emerald-200'
                                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200')"
                                 x-text="idx + 1"></button>
                     </template>
@@ -204,7 +204,7 @@
             </div>
 
             <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full rounded-full bg-[#1D4ED8] transition-all duration-300" :style="`width: ${((quizQuestionIdx + 1) / Math.max(1, activeQuizQuestions.length)) * 100}%`"></div>
+                <div class="h-full rounded-full bg-[#059669] transition-all duration-300" :style="`width: ${((quizQuestionIdx + 1) / Math.max(1, activeQuizQuestions.length)) * 100}%`"></div>
             </div>
         </div>
 
@@ -218,10 +218,10 @@
                                 @click="selectQuizAnswer(currentQuizQuestion.id, optKey)"
                                 class="w-full text-left flex items-start gap-3.5 rounded-xl border p-4 transition"
                                 :class="activeQuizAnswers[currentQuizQuestion.id] === optKey
-                                    ? 'border-[#132238] bg-[#F4F7FB] ring-1 ring-[#132238]'
+                                    ? 'border-[#0F3D3E] bg-[#F4F8F7] ring-1 ring-[#0F3D3E]'
                                     : 'border-slate-200 bg-white hover:bg-slate-50'">
                             <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold uppercase transition"
-                                  :class="activeQuizAnswers[currentQuizQuestion.id] === optKey ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-600'"
+                                  :class="activeQuizAnswers[currentQuizQuestion.id] === optKey ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-600'"
                                   x-text="optKey"></span>
                             <span class="text-sm text-slate-800 leading-relaxed pt-0.5" x-text="optText"></span>
                         </button>
@@ -230,7 +230,7 @@
 
                 <template x-if="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id)">
                     <div class="rounded-xl border p-4 text-sm leading-relaxed"
-                         :class="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).is_correct ? 'border-blue-200 bg-[#EFF6FF] text-[#1E40AF]' : 'border-red-200 bg-red-50 text-red-900'">
+                         :class="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).is_correct ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'">
                         <p class="font-bold mb-1" x-text="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).is_correct ? 'Jawaban Tepat' : `Kurang tepat — jawaban benar: ${getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).correct.toUpperCase()}`"></p>
                         <p class="text-slate-700" x-text="getQuestionBreakdown(activeQuizResult, currentQuizQuestion.id).explanation"></p>
                     </div>
@@ -242,9 +242,9 @@
             <div class="space-y-3">
                 <template x-for="(q, idx) in activeQuizQuestions" :key="`rev_${quizActiveTab}_${q.id}`">
                     <div class="rounded-xl border border-slate-200 bg-[#F8FAFB] p-4 space-y-1.5">
-                        <p class="text-sm font-semibold text-slate-900"><span class="num-tabular text-[#132238] mr-1" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
+                        <p class="text-sm font-semibold text-slate-900"><span class="num-tabular text-[#0F3D3E] mr-1" x-text="`0${idx + 1}.`"></span><span x-text="q.prompt"></span></p>
                         <template x-if="getQuestionBreakdown(activeQuizResult, q.id)">
-                            <p class="text-xs leading-relaxed" :class="getQuestionBreakdown(activeQuizResult, q.id).is_correct ? 'text-[#1E40AF]' : 'text-[#DC2626]'">
+                            <p class="text-xs leading-relaxed" :class="getQuestionBreakdown(activeQuizResult, q.id).is_correct ? 'text-[#065F46]' : 'text-[#DC2626]'">
                                 <strong x-text="getQuestionBreakdown(activeQuizResult, q.id).is_correct ? 'Benar:' : `Salah (Benar: ${getQuestionBreakdown(activeQuizResult, q.id).correct.toUpperCase()}):`"></strong>
                                 <span class="text-slate-700" x-text="getQuestionBreakdown(activeQuizResult, q.id).explanation"></span>
                             </p>
@@ -266,7 +266,7 @@
                 <button type="button"
                         x-show="activeQuizResult"
                         @click="quizShowAllReview = !quizShowAllReview"
-                        class="text-xs font-semibold text-[#132238] hover:underline px-2">
+                        class="text-xs font-semibold text-[#0F3D3E] hover:underline px-2">
                     <span x-text="quizShowAllReview ? 'Kembali ke Mode 1 Soal' : 'Lihat Ringkasan Pembahasan'"></span>
                 </button>
             </div>
@@ -297,9 +297,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <h3 class="text-lg font-bold text-slate-900">Intisari 3 Buku Klasik Investasi</h3>
             <div class="flex flex-wrap gap-1.5">
-                <button type="button" @click="activeBookTab = 'graham'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="activeBookTab === 'graham' ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-700'">Intelligent Investor</button>
-                <button type="button" @click="activeBookTab = 'buffett'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="activeBookTab === 'buffett' ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-700'">Warren Buffett</button>
-                <button type="button" @click="activeBookTab = 'housel'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="activeBookTab === 'housel' ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-700'">Psychology of Money</button>
+                <button type="button" @click="activeBookTab = 'graham'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="activeBookTab === 'graham' ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-700'">Intelligent Investor</button>
+                <button type="button" @click="activeBookTab = 'buffett'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="activeBookTab === 'buffett' ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-700'">Warren Buffett</button>
+                <button type="button" @click="activeBookTab = 'housel'" class="h-9 rounded-lg px-3 text-xs font-semibold transition" :class="activeBookTab === 'housel' ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-700'">Psychology of Money</button>
             </div>
         </div>
 
@@ -315,7 +315,7 @@
                 </div>
                 <input type="range" min="-50" max="50" step="5" x-model.number="mrMarketMood" class="range-slider">
                 <div class="rounded-lg border p-2.5 text-xs"
-                     :class="mrMarketAdvice.tone === 'safe' ? 'border-blue-200 bg-[#EFF6FF] text-[#1E40AF]' : (mrMarketAdvice.tone === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : 'border-amber-200 bg-amber-50 text-amber-900')">
+                     :class="mrMarketAdvice.tone === 'safe' ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : (mrMarketAdvice.tone === 'danger' ? 'border-red-200 bg-red-50 text-red-900' : 'border-amber-200 bg-amber-50 text-amber-900')">
                     <p class="font-semibold" x-text="mrMarketAdvice.badge"></p>
                     <p class="mt-0.5 text-slate-700" x-text="mrMarketAdvice.advice"></p>
                 </div>

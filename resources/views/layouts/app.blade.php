@@ -7,11 +7,11 @@
     <title>@yield('title', 'The Compounding — Rencana Investasi & Ketahanan Finansial')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col bg-[#F4F6FA] text-slate-900">
+<body class="min-h-screen flex flex-col bg-[#F3F6F5] text-slate-900">
     <header class="no-print sticky top-0 z-40 border-b border-slate-200/60 bg-white/95 backdrop-blur-sm">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#132238] text-white">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F3D3E] text-white">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 19h18" />
                         <path d="M4 16c4.5 0 7.5-2.2 10.5-6.5 1.5-2.2 3-3.8 4.5-4.5" />
@@ -48,8 +48,8 @@
     </header>
 
     @if (session('status'))
-        <div class="no-print border-b border-blue-200 bg-[#EFF6FF]">
-            <div class="mx-auto max-w-7xl px-5 py-2.5 sm:px-8 flex items-center gap-2 text-sm font-medium text-[#1E40AF]">
+        <div class="no-print border-b border-emerald-200 bg-[#ecfdf5]">
+            <div class="mx-auto max-w-7xl px-5 py-2.5 sm:px-8 flex items-center gap-2 text-sm font-medium text-[#065f46]">
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>{{ session('status') }}</span>
             </div>

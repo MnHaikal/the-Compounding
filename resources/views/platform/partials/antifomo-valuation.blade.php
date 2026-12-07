@@ -6,9 +6,9 @@
         </div>
 
         <div class="inline-flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 gap-1">
-            <button type="button" @click="antiFomoTab = 'konsumtif'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="antiFomoTab === 'konsumtif' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Barang vs Aset</button>
-            <button type="button" @click="antiFomoTab = 'mos'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="antiFomoTab === 'mos' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Uji Harga Wajar</button>
-            <button type="button" @click="antiFomoTab = 'ponzi'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="antiFomoTab === 'ponzi' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Cek Penipuan</button>
+            <button type="button" @click="antiFomoTab = 'konsumtif'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="antiFomoTab === 'konsumtif' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Barang vs Aset</button>
+            <button type="button" @click="antiFomoTab = 'mos'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="antiFomoTab === 'mos' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Uji Harga Wajar</button>
+            <button type="button" @click="antiFomoTab = 'ponzi'" class="h-10 rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition" :class="antiFomoTab === 'ponzi' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Cek Penipuan</button>
         </div>
     </div>
 
@@ -60,7 +60,7 @@
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Jika Diinvestasikan (<span x-text="assetVsLiability.years"></span> Thn)</p>
-                    <p class="mt-0.5 num-tabular text-xl font-bold text-[#1D4ED8]" x-text="formatCompactIDR(assetVsLiability.endAsset)"></p>
+                    <p class="mt-0.5 num-tabular text-xl font-bold text-[#059669]" x-text="formatCompactIDR(assetVsLiability.endAsset)"></p>
                 </div>
             </div>
 
@@ -83,7 +83,7 @@
 
             <div class="wealth-subpanel p-3.5 space-y-2">
                 <div class="flex justify-between text-xs">
-                    <span class="font-semibold text-[#132238]">Hitung Cepat Nilai Wajar (EPS &times; PER)</span>
+                    <span class="font-semibold text-[#0F3D3E]">Hitung Cepat Nilai Wajar (EPS &times; PER)</span>
                     <span class="num-tabular font-bold" x-text="formatIDR(estimatedFairValue)"></span>
                 </div>
                 <div class="grid grid-cols-3 gap-2 items-end">
@@ -109,7 +109,7 @@
             </div>
 
             <div class="rounded-xl border p-4 space-y-1"
-                 :class="marginOfSafetyResult.verdictTone === 'safe' ? 'border-blue-300 bg-[#EFF6FF]' : (marginOfSafetyResult.verdictTone === 'warning' ? 'border-amber-300 bg-amber-50' : 'border-red-300 bg-red-50')">
+                 :class="marginOfSafetyResult.verdictTone === 'safe' ? 'border-emerald-300 bg-[#ecfdf5]' : (marginOfSafetyResult.verdictTone === 'warning' ? 'border-amber-300 bg-amber-50' : 'border-red-300 bg-red-50')">
                 <div class="flex items-center justify-between text-sm font-bold">
                     <span x-text="`Margin of Safety: ${marginOfSafetyResult.mosPct}%`"></span>
                     <span class="num-tabular text-xs" x-text="`Risk : Reward = 1 : ${marginOfSafetyResult.rrRatio}`"></span>
@@ -122,8 +122,8 @@
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-bold text-slate-900">Studi Kasus BEI: FCA vs. Bisnis Sehat</h3>
                 <div class="flex gap-1.5">
-                    <button type="button" @click="selectedCasePair = 0" class="rounded-lg px-2.5 py-1 text-xs font-semibold" :class="selectedCasePair === 0 ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-700'">Contoh 1</button>
-                    <button type="button" @click="selectedCasePair = 1" class="rounded-lg px-2.5 py-1 text-xs font-semibold" :class="selectedCasePair === 1 ? 'bg-[#132238] text-white' : 'bg-slate-100 text-slate-700'">Contoh 2</button>
+                    <button type="button" @click="selectedCasePair = 0" class="rounded-lg px-2.5 py-1 text-xs font-semibold" :class="selectedCasePair === 0 ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-700'">Contoh 1</button>
+                    <button type="button" @click="selectedCasePair = 1" class="rounded-lg px-2.5 py-1 text-xs font-semibold" :class="selectedCasePair === 1 ? 'bg-[#0F3D3E] text-white' : 'bg-slate-100 text-slate-700'">Contoh 2</button>
                 </div>
             </div>
 
@@ -132,7 +132,7 @@
                     <div class="rounded-xl border border-red-200 bg-red-50/50 p-4 space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold uppercase text-[#DC2626]">Jebakan Papan FCA (Exit Liquidity)</span>
-                            <button type="button" @click="loadCaseIntoMos(activeCaseComparison.trap)" class="text-xs font-semibold text-[#132238] hover:underline">Uji Angka &larr;</button>
+                            <button type="button" @click="loadCaseIntoMos(activeCaseComparison.trap)" class="text-xs font-semibold text-[#0F3D3E] hover:underline">Uji Angka &larr;</button>
                         </div>
                         <p class="text-sm font-semibold text-slate-900 num-tabular">
                             Nilai Asli <span x-text="formatIDR(activeCaseComparison.trap.fair_value_estimate)"></span> vs Puncak <span class="text-[#DC2626]" x-text="formatIDR(activeCaseComparison.trap.market_price_peak)"></span>
@@ -142,15 +142,15 @@
                 </template>
 
                 <template x-if="activeCaseComparison.compounder">
-                    <div class="rounded-xl border border-blue-200 bg-[#EFF6FF]/70 p-4 space-y-1.5">
+                    <div class="rounded-xl border border-emerald-200 bg-[#ecfdf5]/70 p-4 space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase text-[#1D4ED8]">Bisnis Fundamental Sehat</span>
-                            <button type="button" @click="loadCaseIntoMos(activeCaseComparison.compounder)" class="text-xs font-semibold text-[#132238] hover:underline">Uji Angka &larr;</button>
+                            <span class="text-xs font-bold uppercase text-[#059669]">Bisnis Fundamental Sehat</span>
+                            <button type="button" @click="loadCaseIntoMos(activeCaseComparison.compounder)" class="text-xs font-semibold text-[#0F3D3E] hover:underline">Uji Angka &larr;</button>
                         </div>
                         <p class="text-sm font-semibold text-slate-900 num-tabular">
-                            Nilai Asli <span class="text-[#1D4ED8]" x-text="formatIDR(activeCaseComparison.compounder.fair_value_estimate)"></span> vs Beli <span x-text="formatIDR(activeCaseComparison.compounder.market_price_peak)"></span>
+                            Nilai Asli <span class="text-[#059669]" x-text="formatIDR(activeCaseComparison.compounder.fair_value_estimate)"></span> vs Beli <span x-text="formatIDR(activeCaseComparison.compounder.market_price_peak)"></span>
                         </p>
-                        <p class="text-xs font-medium text-[#1D4ED8]" x-text="activeCaseComparison.compounder.financial_outcome_metrics.three_year_outcome"></p>
+                        <p class="text-xs font-medium text-[#059669]" x-text="activeCaseComparison.compounder.financial_outcome_metrics.three_year_outcome"></p>
                     </div>
                 </template>
             </div>
@@ -205,9 +205,9 @@
         <div class="lg:col-span-6 space-y-4">
             <div class="wealth-panel p-6">
                 <div class="rounded-xl border p-5 space-y-2"
-                     :class="redFlagResult.status === 'danger' ? 'border-red-300 bg-red-50' : (redFlagResult.status === 'warning' ? 'border-amber-300 bg-amber-50' : 'border-blue-200 bg-[#EFF6FF]')">
+                     :class="redFlagResult.status === 'danger' ? 'border-red-300 bg-red-50' : (redFlagResult.status === 'warning' ? 'border-amber-300 bg-amber-50' : 'border-emerald-200 bg-[#ecfdf5]')">
                     <div class="flex items-center justify-between text-xs font-bold uppercase">
-                        <span :class="redFlagResult.status === 'danger' ? 'text-[#DC2626]' : (redFlagResult.status === 'warning' ? 'text-[#D97706]' : 'text-[#1D4ED8]')">Hasil Evaluasi</span>
+                        <span :class="redFlagResult.status === 'danger' ? 'text-[#DC2626]' : (redFlagResult.status === 'warning' ? 'text-[#D97706]' : 'text-[#059669]')">Hasil Evaluasi</span>
                         <span class="num-tabular text-slate-700" x-text="`~${redFlagResult.monthlyEquivalent}% / bulan`"></span>
                     </div>
                     <p class="text-xl font-bold text-slate-900" x-text="redFlagResult.level"></p>
@@ -216,7 +216,7 @@
             </div>
 
             <div class="wealth-panel p-5 space-y-2.5">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#132238]">Cek Legalitas 30 Detik (OJK &amp; Satgas PASTI)</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0F3D3E]">Cek Legalitas 30 Detik (OJK &amp; Satgas PASTI)</p>
                 <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
                     <li><strong class="text-slate-800">1. Prinsip 2L:</strong> Pastikan selalu <em>Legal</em> (izin resmi) dan <em>Logis</em> (hasil masuk akal).</li>
                     <li><strong class="text-slate-800">2. Kontak OJK 157:</strong> Verifikasi nama perusahaan lewat telepon 157 atau WhatsApp <span class="font-semibold num-tabular">081-157-157-157</span>.</li>

@@ -100,12 +100,12 @@
 
 <script type="application/json" id="compounding-boot-data" nonce="{{ $cspNonce }}">@json($bootPayload)</script>
 
-<div x-data="compoundingEngine" x-cloak class="transition-colors duration-200" :class="activeModule === 'beranda' ? 'bg-white' : 'bg-[#F4F6FA]'">
+<div x-data="compoundingEngine" x-cloak class="transition-colors duration-200" :class="activeModule === 'beranda' ? 'bg-white' : 'bg-[#F3F6F5]'">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 py-6 sm:py-8 space-y-8">
         <div x-show="toastMessage" x-transition
              role="status"
              class="fixed bottom-5 right-5 z-50 max-w-md rounded-xl border px-4 py-3 text-sm font-medium shadow-lg"
-             :class="toastType === 'error' ? 'border-red-300 bg-red-50 text-red-900' : 'border-[#132238] bg-[#132238] text-white'">
+             :class="toastType === 'error' ? 'border-red-300 bg-red-50 text-red-900' : 'border-[#0F3D3E] bg-[#0F3D3E] text-white'">
             <span x-text="toastMessage"></span>
         </div>
 
@@ -115,7 +115,7 @@
                     <button type="button"
                             @click="setModule(mod.id)"
                             class="flex h-11 items-center justify-center sm:justify-start gap-2 rounded-xl px-3.5 text-center sm:text-left transition"
-                            :class="activeModule === mod.id ? 'bg-[#132238] text-white shadow-sm' : 'bg-transparent text-slate-600 hover:bg-white hover:text-slate-900'">
+                            :class="activeModule === mod.id ? 'bg-[#0F3D3E] text-white shadow-sm' : 'bg-transparent text-slate-600 hover:bg-white hover:text-slate-900'">
                         <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold num-tabular"
                               :class="activeModule === mod.id ? 'bg-white/20 text-white' : 'bg-white text-slate-700 border border-slate-200/80'"
                               x-text="mod.step"></span>

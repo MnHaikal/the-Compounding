@@ -21,9 +21,9 @@
     }
 
     body {
-        background-color: #F4F6FA;
+        background-color: #F3F6F5;
         color: #0F172A;
-        @apply font-sans text-base antialiased selection:bg-[#DBEAFE] selection:text-[#132238];
+        @apply font-sans text-base antialiased selection:bg-[#d9ebeb] selection:text-[#0F3D3E];
     }
 }
 
@@ -42,12 +42,12 @@
     }
 
     .wealth-input {
-        @apply h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition placeholder:text-slate-400 focus:border-[#132238] focus:ring-2 focus:ring-[#132238]/20;
+        @apply h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition placeholder:text-slate-400 focus:border-[#0F3D3E] focus:ring-2 focus:ring-[#0F3D3E]/20;
     }
 
     .wealth-btn-primary {
-        background-color: #132238;
-        @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition hover:bg-[#1E3352] focus:outline-none focus:ring-2 focus:ring-[#132238]/40 disabled:opacity-50;
+        background-color: #0F3D3E;
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition hover:bg-[#0c3132] focus:outline-none focus:ring-2 focus:ring-[#0F3D3E]/40 disabled:opacity-50;
     }
 
     .wealth-btn-secondary {
@@ -55,7 +55,7 @@
     }
 
     .wealth-chip {
-        @apply inline-flex h-9 items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 text-xs sm:text-sm font-medium text-slate-700 transition hover:border-[#132238] hover:bg-[#EEF2F7] hover:text-[#132238];
+        @apply inline-flex h-9 items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 text-xs sm:text-sm font-medium text-slate-700 transition hover:border-[#0F3D3E] hover:bg-[#f0f7f7] hover:text-[#0F3D3E];
     }
 
     .range-slider {
@@ -69,7 +69,7 @@
         height: 22px;
         border-radius: 9999px;
         background: #ffffff;
-        border: 2.5px solid #132238;
+        border: 2.5px solid #0F3D3E;
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
         cursor: pointer;
     }
@@ -79,7 +79,7 @@
         height: 22px;
         border-radius: 9999px;
         background: #ffffff;
-        border: 2.5px solid #132238;
+        border: 2.5px solid #0F3D3E;
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
         cursor: pointer;
     }
@@ -89,7 +89,7 @@
     }
 
     .insight-box {
-        @apply rounded-xl border border-blue-200/80 bg-[#EFF6FF] p-4 text-sm sm:text-base leading-relaxed text-slate-800;
+        @apply rounded-xl border border-emerald-200/80 bg-[#F0FDF7] p-4 text-sm sm:text-base leading-relaxed text-slate-800;
     }
 }
 

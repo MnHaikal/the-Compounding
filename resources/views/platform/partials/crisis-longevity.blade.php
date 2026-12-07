@@ -6,8 +6,8 @@
         </div>
 
         <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 gap-1">
-            <button type="button" @click="krisisTab = 'sabar'" class="h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition" :class="krisisTab === 'sabar' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Sabar 30–50 Tahun</button>
-            <button type="button" @click="krisisTab = 'mesinwaktu'" class="h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition" :class="krisisTab === 'mesinwaktu' ? 'bg-[#132238] text-white' : 'text-slate-600 hover:bg-slate-50'">Mesin Waktu Krisis</button>
+            <button type="button" @click="krisisTab = 'sabar'" class="h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition" :class="krisisTab === 'sabar' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Sabar 30–50 Tahun</button>
+            <button type="button" @click="krisisTab = 'mesinwaktu'" class="h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition" :class="krisisTab === 'mesinwaktu' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:bg-slate-50'">Mesin Waktu Krisis</button>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
             <div>
                 <div class="flex justify-between text-sm mb-1">
                     <label for="pat-years" class="font-medium text-slate-700">Durasi</label>
-                    <span class="num-tabular font-bold text-[#132238]" x-text="`${disciplineHorizonYears} Tahun`"></span>
+                    <span class="num-tabular font-bold text-[#0F3D3E]" x-text="`${disciplineHorizonYears} Tahun`"></span>
                 </div>
                 <input id="pat-years" type="range" min="30" max="50" step="1" x-model.number="disciplineHorizonYears" class="range-slider">
             </div>
@@ -50,9 +50,9 @@
             </div>
 
             <div class="wealth-subpanel p-3.5 space-y-1.5 text-sm num-tabular">
-                <div class="flex justify-between"><span class="text-slate-600">Investor Sabar:</span><strong class="text-[#1D4ED8]" x-text="formatCompactIDR(patientVsHastyResult.endPatient)"></strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Investor Sabar:</span><strong class="text-[#059669]" x-text="formatCompactIDR(patientVsHastyResult.endPatient)"></strong></div>
                 <div class="flex justify-between"><span class="text-slate-600">Trader Tergesa:</span><strong class="text-[#DC2626]" x-text="formatCompactIDR(patientVsHastyResult.endHasty)"></strong></div>
-                <div class="flex justify-between border-t border-slate-200 pt-1.5 font-bold"><span>Selisih:</span><span class="text-[#132238]" x-text="`+${formatCompactIDR(patientVsHastyResult.wealthDifference)}`"></span></div>
+                <div class="flex justify-between border-t border-slate-200 pt-1.5 font-bold"><span>Selisih:</span><span class="text-[#0F3D3E]" x-text="`+${formatCompactIDR(patientVsHastyResult.wealthDifference)}`"></span></div>
             </div>
         </div>
 
@@ -75,7 +75,7 @@
                 <template x-for="(crisis, idx) in historicalCrises" :key="crisis.id">
                     <button type="button" @click="selectCrisisPeriod(idx)"
                             class="h-11 rounded-xl border text-xs font-semibold transition"
-                            :class="selectedCrisisIndex === idx ? 'border-[#132238] bg-[#132238] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+                            :class="selectedCrisisIndex === idx ? 'border-[#0F3D3E] bg-[#0F3D3E] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
                             x-text="crisis.period_year"></button>
                 </template>
             </div>
@@ -88,10 +88,10 @@
             </template>
 
             <div class="space-y-2">
-                <p class="text-xs font-semibold uppercase text-[#132238]">Jika Portofoliomu Merah, Apa Pilihanmu?</p>
+                <p class="text-xs font-semibold uppercase text-[#0F3D3E]">Jika Portofoliomu Merah, Apa Pilihanmu?</p>
                 <button type="button" @click="chooseCrisisReaction('stay_dca')"
                         class="w-full h-11 rounded-xl border px-3 text-xs sm:text-sm font-semibold transition text-left"
-                        :class="crisisChoiceMade && crisisStrategy === 'stay_dca' ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1E40AF]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">
+                        :class="crisisChoiceMade && crisisStrategy === 'stay_dca' ? 'border-[#059669] bg-[#ecfdf5] text-[#065f46]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">
                     Tetap Tenang &amp; Lanjut DCA
                 </button>
                 <button type="button" @click="chooseCrisisReaction('panic_sell')"
@@ -101,7 +101,7 @@
                 </button>
                 <template x-if="crisisChoiceMade && activeCrisis">
                     <p class="rounded-lg border p-2.5 text-xs font-medium"
-                       :class="crisisStrategy === 'stay_dca' ? 'border-blue-200 bg-[#EFF6FF] text-[#1E40AF]' : 'border-red-200 bg-red-50 text-red-900'"
+                       :class="crisisStrategy === 'stay_dca' ? 'border-emerald-200 bg-[#ecfdf5] text-[#065f46]' : 'border-red-200 bg-red-50 text-red-900'"
                        x-text="crisisStrategy === 'stay_dca' ? 'Tepat: Kamu membeli unit di harga diskon krisis.' : 'Terjebak Panik: Kerugian terkunci permanen.'"></p>
                 </template>
             </div>
@@ -111,8 +111,8 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <span class="text-xs font-semibold text-slate-600" x-text="crisisUseMyPortfolio ? `Menggunakan alokasi profilmu: ${allocationProfile.equityPct}% Saham + ${allocationProfile.fixedPct + allocationProfile.cashPct}% SBN/RDPU` : 'Menggunakan simulasi 100% Ekuitas IHSG'"></span>
                 <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs">
-                    <button type="button" @click="crisisUseMyPortfolio = true" class="rounded-lg px-2.5 py-1 font-semibold transition" :class="crisisUseMyPortfolio ? 'bg-white text-[#132238] shadow-sm' : 'text-slate-600'">Portofolio Profilku</button>
-                    <button type="button" @click="crisisUseMyPortfolio = false" class="rounded-lg px-2.5 py-1 font-semibold transition" :class="!crisisUseMyPortfolio ? 'bg-white text-[#132238] shadow-sm' : 'text-slate-600'">100% Saham</button>
+                    <button type="button" @click="crisisUseMyPortfolio = true" class="rounded-lg px-2.5 py-1 font-semibold transition" :class="crisisUseMyPortfolio ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">Portofolio Profilku</button>
+                    <button type="button" @click="crisisUseMyPortfolio = false" class="rounded-lg px-2.5 py-1 font-semibold transition" :class="!crisisUseMyPortfolio ? 'bg-white text-[#0F3D3E] shadow-sm' : 'text-slate-600'">100% Saham</button>
                 </div>
             </div>
 
@@ -123,11 +123,11 @@
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Tetap DCA</p>
-                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#1D4ED8]" x-text="formatCompactIDR(crisisSimulation.endDca)"></p>
+                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#059669]" x-text="formatCompactIDR(crisisSimulation.endDca)"></p>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Selisih vs Panik</p>
-                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#132238]" x-text="`+${formatCompactIDR(crisisSimulation.recoveryAlpha)}`"></p>
+                    <p class="mt-0.5 text-sm sm:text-base font-bold text-[#0F3D3E]" x-text="`+${formatCompactIDR(crisisSimulation.recoveryAlpha)}`"></p>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">Drop Portofolio</p>
