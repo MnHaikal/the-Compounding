@@ -227,7 +227,7 @@
 
                 <div class="pt-1" x-show="cashflowSummary.surplus >= 100000">
                     <button type="button" @click="applyCashflowToInvestment()" class="wealth-btn-secondary w-full border-[#0F3D3E]/30 text-[#0F3D3E] hover:bg-[#f0f7f7]">
-                        Jadikan Sisa <span class="num-tabular font-bold" x-text="formatIDR(cashflowSummary.surplus)"></span> Sebagai Budget Investasi &rarr;
+                        <span>Jadikan Sisa <span class="num-tabular font-bold whitespace-nowrap" x-text="formatIDR(cashflowSummary.surplus)"></span> Sebagai Budget Investasi &rarr;</span>
                     </button>
                 </div>
             </div>
