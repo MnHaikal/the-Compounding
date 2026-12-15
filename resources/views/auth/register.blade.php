@@ -35,7 +35,7 @@
 
             <div>
                 <label for="password" class="block text-sm font-medium text-slate-800 mb-1.5">Kata Sandi</label>
-                <input id="password" name="password" type="password" required autocomplete="new-password" class="wealth-input" placeholder="Minimal 8 karakter (huruf & angka)">
+                <input id="password" name="password" type="password" required autocomplete="new-password" class="wealth-input" placeholder="Min. 8 karakter (huruf besar, kecil & angka)">
             </div>
 
             <div>

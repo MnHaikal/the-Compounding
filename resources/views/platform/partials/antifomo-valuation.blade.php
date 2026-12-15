@@ -86,14 +86,14 @@
                     <span class="font-semibold text-[#0F3D3E]">Hitung Cepat Nilai Wajar (EPS &times; PER)</span>
                     <span class="num-tabular font-bold" x-text="formatIDR(estimatedFairValue)"></span>
                 </div>
-                <div class="grid grid-cols-3 gap-2 items-end">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end">
                     <input type="number" min="1" step="10" x-model.number="estEps" class="wealth-input num-tabular text-sm" placeholder="EPS">
                     <input type="number" min="1" max="30" step="1" x-model.number="estFairPer" class="wealth-input num-tabular text-sm" placeholder="PER">
-                    <button type="button" @click="applyEstimatedFairValue()" class="wealth-btn-secondary w-full text-xs">Pakai</button>
+                    <button type="button" @click="applyEstimatedFairValue()" class="wealth-btn-secondary w-full text-xs col-span-2 sm:col-span-1">Pakai</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                     <label for="mos-fair" class="block text-xs font-medium text-slate-600 mb-1">Nilai Wajar</label>
                     <input id="mos-fair" type="number" min="1" step="50" x-model.number="mosFairValue" class="wealth-input num-tabular font-semibold">

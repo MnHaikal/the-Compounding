@@ -180,7 +180,7 @@
             </div>
 
             <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
-                <div class="grid grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="rounded-xl border border-emerald-200/80 bg-[#F0FDF7] p-3.5">
                         <p class="text-[11px] font-semibold uppercase tracking-wide text-[#065f46]">Pemasukan</p>
                         <p class="mt-1 num-tabular text-base sm:text-lg font-bold text-[#059669]" x-text="formatCompactIDR(cashflowSummary.totalIncome)"></p>

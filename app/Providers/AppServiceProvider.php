@@ -26,11 +26,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(DisciplineLog::class, DisciplineLogPolicy::class);
 
         Password::defaults(function () {
-            $rule = Password::min(8)->letters()->numbers();
-
-            return $this->app->isProduction()
-                ? $rule->mixedCase()->uncompromised()
-                : $rule;
+            return Password::min(8)->letters()->numbers()->mixedCase();
         });
 
         RateLimiter::for('auth', function (Request $request) {

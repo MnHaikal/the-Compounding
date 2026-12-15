@@ -6,7 +6,7 @@
             <p class="mt-1 text-sm text-slate-600">Compounding = bunga berbunga saat keuntungan ikut menghasilkan keuntungan baru.</p>
         </div>
 
-        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shrink-0">
+        <div class="grid grid-cols-1 sm:inline-flex rounded-xl border border-slate-200 bg-white p-1 gap-1 shrink-0">
             <button type="button" @click="plannerMode = 'forward'" class="h-10 rounded-lg px-4 text-sm font-semibold transition" :class="plannerMode === 'forward' ? 'bg-[#0F3D3E] text-white' : 'text-slate-600 hover:text-slate-900'">
                 Jika Saya Rutin Menabung (DCA)
             </button>
@@ -144,7 +144,7 @@
             </div>
 
             <div class="wealth-panel p-6 space-y-4">
-                <div class="grid grid-cols-3 gap-3 border-b border-slate-200 pb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 border-b border-slate-200 pb-4">
                     <div>
                         <p class="text-xs text-slate-500">Modal Sendiri</p>
                         <p class="mt-0.5 num-tabular text-lg font-bold text-[#0F3D3E]" x-text="formatCompactIDR(forwardSimulation.finalPrincipal)"></p>
@@ -163,16 +163,16 @@
                     <canvas x-ref="forwardChart"></canvas>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5 rounded-xl bg-[#F8FAFB] border border-slate-200/80 p-3 text-xs num-tabular">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 rounded-xl bg-[#F8FAFB] border border-slate-200/80 p-3 text-xs num-tabular">
                     <div>
                         <p class="text-slate-500">Konservatif (<span x-text="`${forwardSimulation.conservativePct}%`"></span>)</p>
                         <p class="mt-0.5 font-bold text-slate-700" x-text="formatCompactIDR(forwardSimulation.conservativeNominal)"></p>
                     </div>
-                    <div class="border-x border-slate-200 px-2.5">
+                    <div class="border-y sm:border-y-0 sm:border-x border-slate-200 py-2 sm:py-0 sm:px-2.5">
                         <p class="text-[#0F3D3E] font-semibold">Target Utama (<span x-text="`${Number(expectedReturnPct).toFixed(1)}%`"></span>)</p>
                         <p class="mt-0.5 font-bold text-[#059669]" x-text="formatCompactIDR(forwardSimulation.finalNominal)"></p>
                     </div>
-                    <div class="pl-1">
+                    <div class="sm:pl-1">
                         <p class="text-slate-500">Optimis (<span x-text="`${forwardSimulation.optimisticPct}%`"></span>)</p>
                         <p class="mt-0.5 font-bold text-[#0F3D3E]" x-text="formatCompactIDR(forwardSimulation.optimisticNominal)"></p>
                     </div>

@@ -19,7 +19,26 @@ class SecurityHeadersMiddleware
         $response = $next($request);
 
         $isViteHot = app()->environment('local') && file_exists(public_path('hot'));
-        $viteOrigins = $isViteHot ? ' http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173' : '';
+        $viteOrigins = '';
+        if ($isViteHot) {
+            $hotUrl = trim((string) @file_get_contents(public_path('hot')));
+            $hotHost = parse_url($hotUrl, PHP_URL_HOST);
+            $hotPort = parse_url($hotUrl, PHP_URL_PORT);
+            $origins = [
+                'http://127.0.0.1:5173',
+                'http://localhost:5173',
+                'http://[::1]:5173',
+                'ws://127.0.0.1:5173',
+                'ws://localhost:5173',
+                'ws://[::1]:5173',
+            ];
+            if ($hotHost) {
+                $hostAuthority = $hotPort ? "{$hotHost}:{$hotPort}" : $hotHost;
+                $origins[] = "http://{$hostAuthority}";
+                $origins[] = "ws://{$hostAuthority}";
+            }
+            $viteOrigins = ' ' . implode(' ', array_unique($origins));
+        }
 
         $cspDirectives = [
             "default-src 'self'",

@@ -116,7 +116,7 @@
                     </div>
 
                     <div class="wealth-subpanel p-4 space-y-2.5">
-                        <div class="grid grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <input type="date" x-model="newLog.log_date" class="wealth-input text-xs">
                             <input type="number" min="10000" step="50000" x-model.number="newLog.nominal_invested" class="wealth-input num-tabular text-xs" placeholder="Nominal Rp">
                             <select x-model="newLog.target_asset_class" class="wealth-input text-xs">
