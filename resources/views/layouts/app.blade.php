@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'The Compounding — Rencana Investasi & Ketahanan Finansial')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="icon" type="image/png" href="{{ asset('logowebb.png') }}?v=1">
 </head>
 <body class="min-h-screen flex flex-col bg-[#F3F6F5] text-slate-900">
     <header class="no-print sticky top-0 z-40 border-b border-slate-200/60 bg-white/95 backdrop-blur-sm">

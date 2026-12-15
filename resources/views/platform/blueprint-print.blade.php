@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Blueprint Peta Finansial — The Compounding</title>
     @vite(['resources/css/app.css'])
+    <link rel="icon" type="image/png" href="{{ asset('logowebb.png') }}?v=1">
+
 </head>
 <body class="bg-[#F3F6F5] text-slate-900 py-6 sm:py-8 px-3 sm:px-6 print:bg-white print:p-0">
     @php
